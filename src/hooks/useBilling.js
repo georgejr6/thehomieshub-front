@@ -36,7 +36,7 @@ export function useBilling() {
       if (data?.url) window.open(data.url, '_blank', 'noopener,noreferrer');
     } catch {
       // portal unavailable — redirect to CB site
-      window.open('https://viddy.cloud/billing', '_blank', 'noopener,noreferrer');
+      window.open('https://portal.thehomies.app/billing', '_blank', 'noopener,noreferrer');
     }
   }, []);
 

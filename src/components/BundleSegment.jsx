@@ -47,7 +47,7 @@ export default function BundleSegment() {
           <div className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">Bundles starting at</div>
           <div className="text-4xl font-extrabold text-foreground">$29<span className="text-lg font-semibold text-muted-foreground">/mo</span></div>
           <div className="text-xs font-semibold text-primary mb-3">Most popular: all 3 apps for $49/mo</div>
-          <a href="https://www.viddy.cloud/bundles" target="_blank" rel="noopener noreferrer"
+          <a href="https://portal.thehomies.app/bundles" target="_blank" rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-primary text-primary-foreground font-bold px-7 py-3.5 rounded-xl hover:bg-primary/90 shadow-glow-gold transition">
             View bundles &amp; pricing <ArrowRight className="h-4 w-4" />
           </a>
