@@ -118,6 +118,7 @@ const WatchPage = lazyWithReload(() => import('./pages/WatchPage'));
 const OAuthCallbackPage = lazyWithReload(() => import('@/pages/OAuthCallbackPage'));
 const JoinGatePage = lazyWithReload(() => import('@/pages/JoinGatePage'));
 const FundyPage = lazyWithReload(() => import('@/pages/FundyPage'));
+const AlbumPage = lazyWithReload(() => import('@/pages/AlbumPage'));
 import EmailVerifyGate from '@/components/EmailVerifyGate';
 import RouteTracker from '@/components/RouteTracker';
 import HelpAssistant from '@/components/HelpAssistant';
@@ -341,6 +342,13 @@ const AppContent = React.memo(() => {
   const [isImmersiveMode, setIsImmersiveMode] = useState(false);
   const [showJoinInvite, setShowJoinInvite] = useState(false);
 
+  // Pages outside the shell (e.g. /album votes) can ask for the sign-in modal.
+  useEffect(() => {
+    const open = () => setAuthModalState({ isOpen: true, view: 'main', tab: 'signin' });
+    window.addEventListener('homies:open-auth', open);
+    return () => window.removeEventListener('homies:open-auth', open);
+  }, []);
+
   const { user, loading, isLockedModalOpen, setIsLockedModalOpen, isPremium, showOnboarding, stopTutorial, showDiscordPrompt, dismissDiscordPrompt } = useAuth();
   const { orderedStories, viewingIndex, closeStory } = useStory();
   const navigate = useNavigate();
@@ -534,6 +542,7 @@ const AppContent = React.memo(() => {
 
             {/* --- Fundraiser (public, standalone full-bleed) --- */}
             <Route path="/fundy" element={<FundyPage />} />
+            <Route path="/album" element={<AlbumPage />} />
 
             {/* --- Homies Chat (Discord-style community chat, full-screen) ---
                  /discord and /community are friendly aliases. */}
