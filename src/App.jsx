@@ -35,6 +35,7 @@ const MyAIPage = lazyWithReload(() => import('@/pages/MyAIPage'));
 const MyClipsPage = lazyWithReload(() => import('@/pages/MyClipsPage'));
 const MyAppsPage = lazyWithReload(() => import('@/pages/MyAppsPage'));
 import AuthModal from '@/components/AuthModal';
+import ConnectMulticamPage from '@/pages/ConnectMulticamPage';
 import PostModal from '@/components/PostModal';
 import FeatureLockedModal from '@/components/FeatureLockedModal';
 import PlaceView from '@/components/PlaceView';
@@ -584,6 +585,7 @@ const AppContent = React.memo(() => {
                 web app's own session, and mobile opens this in a fresh browser
                 context with no session of its own yet. */}
             <Route path="/pay" element={<PayPage />} />
+            <Route path="/connect/multicam" element={<ConnectMulticamPage />} />
             {/* Homies Ask (ask.thehomies.app) sign-in bridge: handoff code -> Ask */}
             <Route path="/ask-login" element={<AskLoginPage />} />
             {/* Claim pending points earned from tips in other creators' public chats (homies-chat-listener) */}
