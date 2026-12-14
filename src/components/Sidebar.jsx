@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Home, Compass, Users, Clapperboard, PanelLeft, PanelRight, Plus, Radio, Library, ShieldCheck, LayoutDashboard, FolderKanban, Zap, Crown, Menu, Music, ChevronLeft, ChevronRight, Bot, X, Maximize, Swords, DollarSign, Settings, UserPlus, Play, CreditCard, LayoutGrid, ShoppingBag, Store, Wallet, Package, Smartphone, MapPin, MessagesSquare, Shirt } from 'lucide-react';
+import { Home, Compass, Users, Clapperboard, PanelLeft, PanelRight, Plus, Radio, Library, ShieldCheck, LayoutDashboard, FolderKanban, Zap, Crown, Menu, Music, ChevronLeft, ChevronRight, Bot, X, Maximize, Swords, DollarSign, Settings, UserPlus, Play, CreditCard, LayoutGrid, ShoppingBag, Store, Wallet, Package, Smartphone, MapPin, MessagesSquare, Shirt, Music2 } from 'lucide-react';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
@@ -213,6 +213,7 @@ const Sidebar = ({ isMobileOpen, onMobileClose, isCollapsed, setIsCollapsed, onP
         { to: '/explore', icon: Compass, label: 'Explore', featureKey: 'explore' },
         { to: liveLink, icon: Radio, label: 'Live', featureKey: 'live_streaming', liveDot: hasActiveLive, activeFor: '/live' },
         { to: '/library', icon: Library, label: 'Library', featureKey: 'library' },
+        { to: '/challenge', icon: Music2, label: 'Sound Challenge' },
         ...(merchOpen ? [{ to: '/shop', icon: Shirt, label: 'Merch', onIntent: prefetchShop }] : []),
       ],
     },

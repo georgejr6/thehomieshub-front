@@ -76,6 +76,7 @@ import LandingPage from '@/pages/LandingPage';
 const MembershipsPage = lazyWithReload(() => import('@/pages/MembershipsPage'));
 const BillingPage = lazyWithReload(() => import('@/pages/BillingPage'));
 const ConsultationPage = lazyWithReload(() => import('@/pages/ConsultationPage'));
+import ChallengeBanner from '@/components/ChallengeBanner';
 import ConnectMembershipBanner from '@/components/ConnectMembershipBanner';
 const MarketplacePage = lazyWithReload(() => import('@/pages/MarketplacePage'));
 const PurchasesPage = lazyWithReload(() => import('@/pages/PurchasesPage'));
@@ -95,6 +96,8 @@ const ProposePoolPage = lazyWithReload(() => import('@/pages/ProposePoolPage'));
 const JudgePoolPage = lazyWithReload(() => import('@/pages/JudgePoolPage'));
 const AdminPools = lazyWithReload(() => import('@/pages/admin/AdminPools'));
 const AdminMerch = lazyWithReload(() => import('@/pages/admin/AdminMerch'));
+const AdminClipReview = lazyWithReload(() => import('@/pages/admin/AdminClipReview'));
+const ChallengePage = lazyWithReload(() => import('@/pages/ChallengePage'));
 // Homies Shop mode (own full-screen layout, like Media Mode) — src/shop/
 import ShopShellFallback from '@/shop/ShopShellFallback';
 const ShopLayout = lazyWithReload(() => import('@/shop/ShopLayout'));
@@ -236,6 +239,7 @@ const MainLayout = ({
         )}>
           {!isImmersiveMode && <ConnectMembershipBanner />}
           {!isImmersiveMode && <GetAppBanner />}
+          {!isImmersiveMode && <ChallengeBanner />}
           {!isImmersiveMode && <GetAppSignedOutModal />}
           <div className="flex-1">
              <Suspense fallback={<RouteFallback />}>
@@ -614,6 +618,7 @@ const AppContent = React.memo(() => {
             <Route path="/admin/banners" element={user?.isAdmin ? <AdminRouteWrapper><AdminBanners /></AdminRouteWrapper> : <Navigate to="/admin/dashboard" />} />
             <Route path="/admin/pools" element={user?.isAdmin ? <AdminRouteWrapper><AdminPools /></AdminRouteWrapper> : <Navigate to="/admin/dashboard" />} />
             <Route path="/admin/merch" element={user?.isAdmin ? <AdminRouteWrapper><AdminMerch /></AdminRouteWrapper> : <Navigate to="/admin/dashboard" />} />
+            <Route path="/admin/clip-review" element={<AdminRouteWrapper><AdminClipReview /></AdminRouteWrapper>} />
 
             {/* --- Main App Routes --- */}
             <Route element={<MainLayout 
@@ -641,6 +646,8 @@ const AppContent = React.memo(() => {
                 <Route path="/bets/new" element={<ProposePoolPage />} />
                 <Route path="/bets/:id" element={<FightPoolPage />} />
                 <Route path="/bets/:id/judge" element={<JudgePoolPage />} />
+                {/* Weekly sound challenge: one Mwosa song, short clips from any account. */}
+                <Route path="/challenge" element={<ChallengePage onLoginRequest={handleLoginRequest} />} />
                 <Route path="/browse" element={<HomePage onLoginRequest={handleLoginRequest} isImmersiveMode={isImmersiveMode} toggleImmersiveMode={() => setIsImmersiveMode(!isImmersiveMode)} />} />
                 <Route path="/memberships" element={<MembershipsPage />} />
                 <Route path="/consultation" element={<ConsultationPage />} />

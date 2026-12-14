@@ -18,6 +18,7 @@ import {
     Check, Plane, Users, Globe
 } from 'lucide-react';
 import UploadMomentModal from '@/components/UploadReelModal';
+import ClipUploadModal from '@/components/ClipUploadModal';
 import { useToast } from '@/components/ui/use-toast';
 import { useAuth } from '@/contexts/AuthContext';
 import { useContent } from '@/contexts/ContentContext';
@@ -1811,14 +1812,22 @@ const TripForm = ({ onChange }) => {
 const PostModal = ({ isOpen, onOpenChange, initialPostType }) => {
     const [postType, setPostType] = useState(initialPostType);
     const [mediaUploadOpen, setMediaUploadOpen] = useState(false);
+    const [clipUploadOpen, setClipUploadOpen] = useState(false);
     const { user, isPremium } = useAuth();
     const navigate = useNavigate();
-    // Threads/polls/trips/events are open to every account; video uploads,
+    const isMember = !!(isPremium || user?.isAdmin);
+    // Threads/polls/trips/events are open to every account; long video uploads,
     // going live and minting stay with members (the server enforces it too).
+    // Free accounts post short clips (<= 60 s) through ClipUploadModal.
     const membersOnly = (fn) => () => {
-        if (isPremium || user?.isAdmin) return fn();
+        if (isMember) return fn();
         onOpenChange(false);
         navigate('/memberships');
+    };
+    const handleMoment = () => {
+        if (isMember) { setPostType('moments'); return; }
+        onOpenChange(false);
+        setClipUploadOpen(true);
     };
 
     useEffect(() => { if (isOpen) setPostType(initialPostType); }, [isOpen, initialPostType]);
@@ -1830,6 +1839,7 @@ const PostModal = ({ isOpen, onOpenChange, initialPostType }) => {
     return (
         <>
         <UploadMomentModal isOpen={mediaUploadOpen} onOpenChange={setMediaUploadOpen} />
+        <ClipUploadModal isOpen={clipUploadOpen} onOpenChange={setClipUploadOpen} />
         <Dialog open={isOpen} onOpenChange={(open) => { if (!open) setPostType(null); onOpenChange(open); }}>
             <DialogContent className="sm:max-w-3xl p-0 gap-0 data-[state=open]:h-[90vh] data-[state=open]:max-h-[900px] flex flex-col overflow-hidden bg-background">
                 <AnimatePresence mode="wait">
@@ -1839,7 +1849,7 @@ const PostModal = ({ isOpen, onOpenChange, initialPostType }) => {
                                 <DialogTitle className="text-2xl text-center text-primary">Create a Post</DialogTitle>
                             </DialogHeader>
                             <div className="grid grid-cols-3 gap-4 mt-6">
-                                <PostTypeButton icon={Film} label="Upload Moment" onClick={membersOnly(() => setPostType('moments'))} active={postType === 'moments'} />
+                                <PostTypeButton icon={Film} label={isMember ? "Upload Moment" : "Post a Clip"} onClick={handleMoment} active={postType === 'moments'} />
                                 <PostTypeButton icon={Radio} label="Go Live" onClick={membersOnly(handleGoLive)} />
                                 <PostTypeButton icon={MessageSquare} label="Thread" onClick={() => setPostType('thread')} active={postType === 'thread'} />
                                 <PostTypeButton icon={BarChart2} label="Poll" onClick={() => setPostType('poll')} active={postType === 'poll'} />
