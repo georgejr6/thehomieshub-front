@@ -11,7 +11,13 @@ import { decideClip, getCurrentChallenge, listClipReview, muxThumb, pickChalleng
 const TABS = [
   { key: 'pending', label: 'Pending' },
   { key: 'flagged', label: 'Flagged' },
+  { key: 'approved', label: 'Approved' },
 ];
+
+const ago = (d) => {
+  const t = d ? new Date(d) : null;
+  return t && !Number.isNaN(t.getTime()) ? formatDistanceToNow(t, { addSuffix: true }) : null;
+};
 
 const flagLabel = (f) => {
   if (!f) return '';
@@ -21,10 +27,12 @@ const flagLabel = (f) => {
   return detail ? `${name}: ${detail}` : name;
 };
 
-const ClipCard = ({ clip, busy, onDecide }) => {
+const ClipCard = ({ clip, busy, onDecide, approvedView }) => {
   const [playing, setPlaying] = useState(false);
   const thumb = clip.thumbnailUrl || muxThumb(clip.muxPlaybackId, 360);
-  const creator = clip.creator || {};
+  const uploader = clip.uploader || clip.creator || {};
+  const joined = ago(uploader.joinedAt || uploader.createdAt);
+  const challengeTitle = clip.challenge?.title || clip.challengeTitle || null;
   const flags = Array.isArray(clip.review?.flags) ? clip.review.flags : [];
   return (
     <GlassPanel className="overflow-hidden flex flex-col">
@@ -59,10 +67,16 @@ const ClipCard = ({ clip, busy, onDecide }) => {
           <p className="text-sm font-semibold text-white line-clamp-2">{clip.title || 'Untitled'}</p>
           {clip.caption && <p className="text-xs text-white/60 line-clamp-3 mt-0.5">{clip.caption}</p>}
         </div>
-        <p className="text-xs text-white/60">
-          @{creator.username || 'unknown'}
-          {clip.createdAt ? ` · ${formatDistanceToNow(new Date(clip.createdAt), { addSuffix: true })}` : ''}
-        </p>
+        <div className="text-xs text-white/60 space-y-0.5">
+          <p className="truncate">
+            @{uploader.username || 'unknown'}
+            {ago(clip.createdAt) ? ` · posted ${ago(clip.createdAt)}` : ''}
+          </p>
+          {joined && <p>Account joined {joined}</p>}
+          {challengeTitle && (
+            <p className="flex items-center gap-1 text-primary/90 truncate"><Trophy className="w-3 h-3 shrink-0" /> {challengeTitle}</p>
+          )}
+        </div>
         {flags.length > 0 && (
           <div className="flex flex-wrap gap-1">
             {flags.map((f, i) => (
@@ -72,14 +86,22 @@ const ClipCard = ({ clip, busy, onDecide }) => {
             ))}
           </div>
         )}
-        <div className="mt-auto grid grid-cols-2 gap-2 pt-1">
-          <Button size="sm" disabled={busy} onClick={() => onDecide(clip, 'approve')} className="bg-emerald-600 hover:bg-emerald-500 text-white">
-            {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <><Check className="w-4 h-4 mr-1" /> Approve</>}
-          </Button>
-          <Button size="sm" variant="outline" disabled={busy} onClick={() => onDecide(clip, 'reject')} className="border-red-500/40 text-red-300 hover:bg-red-500/10">
-            <X className="w-4 h-4 mr-1" /> Reject
-          </Button>
-        </div>
+        {approvedView ? (
+          <div className="mt-auto pt-1">
+            <Button size="sm" variant="outline" disabled={busy} onClick={() => onDecide(clip, 'reject')} className="w-full border-red-500/40 text-red-300 hover:bg-red-500/10">
+              {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <><X className="w-4 h-4 mr-1" /> Take down</>}
+            </Button>
+          </div>
+        ) : (
+          <div className="mt-auto grid grid-cols-2 gap-2 pt-1">
+            <Button size="sm" disabled={busy} onClick={() => onDecide(clip, 'approve')} className="bg-emerald-600 hover:bg-emerald-500 text-white">
+              {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <><Check className="w-4 h-4 mr-1" /> Approve</>}
+            </Button>
+            <Button size="sm" variant="outline" disabled={busy} onClick={() => onDecide(clip, 'reject')} className="border-red-500/40 text-red-300 hover:bg-red-500/10">
+              <X className="w-4 h-4 mr-1" /> Reject
+            </Button>
+          </div>
+        )}
       </div>
     </GlassPanel>
   );
@@ -160,11 +182,13 @@ const AdminClipReview = () => {
   useEffect(() => { load(tab); }, [tab, load]);
 
   const decide = async (clip, action) => {
+    if (tab === 'approved' && action === 'reject'
+      && !window.confirm('Take this clip down? It stops being public right away.')) return;
     setBusyId(clip._id);
     try {
       await decideClip(clip._id, action);
       setClips((list) => list.filter((c) => c._id !== clip._id));
-      toast({ title: action === 'approve' ? 'Approved, now public' : 'Rejected' });
+      toast({ title: action === 'approve' ? 'Approved, now public' : tab === 'approved' ? 'Taken down' : 'Rejected' });
     } catch (err) {
       toast({ title: 'Action failed', description: err?.response?.data?.message || err.message, variant: 'destructive' });
     } finally { setBusyId(null); }
@@ -175,7 +199,7 @@ const AdminClipReview = () => {
       <div className="flex items-start justify-between gap-3 flex-wrap">
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold flex items-center gap-2"><ShieldCheck className="w-7 h-7 text-primary" /> Clip review</h1>
-          <p className="text-sm text-white/60 mt-1">Clips from free accounts wait here until they're approved. Flagged ones tripped an automatic check.</p>
+          <p className="text-sm text-white/60 mt-1">Clips from free accounts and challenge entries wait here until they're approved. Flagged ones tripped an automatic check. Approved clips can be taken down.</p>
         </div>
         <Button variant="outline" size="sm" onClick={() => load(tab)} disabled={loading} className="border-white/15">
           <RefreshCw className={cn('w-4 h-4 mr-1.5', loading && 'animate-spin')} /> Refresh
@@ -204,7 +228,7 @@ const AdminClipReview = () => {
         <GlassPanel className="p-8 text-center text-white/60">Nothing {tab} right now.</GlassPanel>
       ) : (
         <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
-          {clips.map((c) => <ClipCard key={c._id} clip={c} busy={busyId === c._id} onDecide={decide} />)}
+          {clips.map((c) => <ClipCard key={c._id} clip={c} busy={busyId === c._id} onDecide={decide} approvedView={tab === 'approved'} />)}
         </div>
       )}
 

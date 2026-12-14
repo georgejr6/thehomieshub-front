@@ -618,7 +618,7 @@ const AppContent = React.memo(() => {
             <Route path="/admin/banners" element={user?.isAdmin ? <AdminRouteWrapper><AdminBanners /></AdminRouteWrapper> : <Navigate to="/admin/dashboard" />} />
             <Route path="/admin/pools" element={user?.isAdmin ? <AdminRouteWrapper><AdminPools /></AdminRouteWrapper> : <Navigate to="/admin/dashboard" />} />
             <Route path="/admin/merch" element={user?.isAdmin ? <AdminRouteWrapper><AdminMerch /></AdminRouteWrapper> : <Navigate to="/admin/dashboard" />} />
-            <Route path="/admin/clip-review" element={<AdminRouteWrapper><AdminClipReview /></AdminRouteWrapper>} />
+            <Route path="/admin/clip-review" element={user?.isAdmin ? <AdminRouteWrapper><AdminClipReview /></AdminRouteWrapper> : <Navigate to="/admin/dashboard" />} />
 
             {/* --- Main App Routes --- */}
             <Route element={<MainLayout 

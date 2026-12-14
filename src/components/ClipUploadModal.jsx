@@ -14,13 +14,12 @@ import api from '@/api/homieshub';
 import { useAuth } from '@/contexts/AuthContext';
 import { apiErrorCode } from '@/lib/apiErrors';
 import {
-  CLIP_MAX_SECONDS, DAILY_CLIP_LIMIT, clipResultState, createClipUpload, getUgcEligibility, getUploadStatus,
+  CLIP_MAX_SECONDS, MAX_UPLOAD_BYTES, RULES_TEXT, clipResultState, createClipUpload, getUgcEligibility, getUploadStatus,
   isTooLong, readVideoDuration, ugcBlockMessage, uploadErrorMessage,
 } from '@/lib/ugc';
 
 const POLL_MS = 3000;
 const POLL_MAX_MS = 4 * 60 * 1000;
-const RULES_TEXT = 'This is my own content. Music: only my own music or sounds from The Homies app.';
 
 const fmtDuration = (s) => {
   if (!Number.isFinite(s)) return '';
@@ -100,7 +99,8 @@ const BlockPanel = ({ eligibility, email, onRetry }) => {
         <Icon className="w-6 h-6 text-zinc-300" />
       </div>
       <p className="text-white font-semibold">
-        {ugcBlockMessage(reason, { daysLeft: eligibility?.daysLeft, maxSeconds: eligibility?.maxSeconds }) || "You can't post clips right now."}
+        {ugcBlockMessage(reason, { daysLeft: eligibility?.daysLeft, maxSeconds: eligibility?.maxSeconds, serverMessage: eligibility?.message })
+          || eligibility?.message || "You can't post clips right now."}
       </p>
       {reason === 'ugc_verify_email' && <VerifyEmailInline email={email} onVerified={onRetry} />}
       {reason === 'ugc_daily_limit' && <p className="text-xs text-zinc-500">The count resets every day.</p>}
@@ -160,6 +160,10 @@ const ClipUploadModal = ({ isOpen, onOpenChange, challenge = null, onPosted }) =
   const fileRef = useRef(null);
   const pollRef = useRef(null);
   const aliveRef = useRef(true);
+  // Bumped on reset/close: a poll loop (or upload) from an older generation stops.
+  const genRef = useRef(0);
+  const reviewedRef = useRef(true);
+  const resetTimerRef = useRef(null);
 
   const maxSeconds = eligibility?.maxSeconds || CLIP_MAX_SECONDS;
   const challengeTag = (challenge?.hashtag || '').replace(/^#/, '').trim();
@@ -168,7 +172,7 @@ const ClipUploadModal = ({ isOpen, onOpenChange, challenge = null, onPosted }) =
     if (!user) return;
     setEligLoading(true); setEligError(false);
     try {
-      const e = await getUgcEligibility();
+      const e = await getUgcEligibility(challenge?._id || null);
       if (aliveRef.current) setEligibility(e);
     } catch (err) {
       if (!aliveRef.current) return;
@@ -178,32 +182,40 @@ const ClipUploadModal = ({ isOpen, onOpenChange, challenge = null, onPosted }) =
     } finally {
       if (aliveRef.current) setEligLoading(false);
     }
-  }, [user, isMember]);
+  }, [user, isMember, challenge?._id]);
 
   useEffect(() => {
     aliveRef.current = true;
-    return () => { aliveRef.current = false; clearTimeout(pollRef.current); };
+    return () => { aliveRef.current = false; genRef.current += 1; clearTimeout(pollRef.current); clearTimeout(resetTimerRef.current); };
   }, []);
 
-  useEffect(() => { if (isOpen) loadEligibility(); }, [isOpen, loadEligibility]);
-
-  useEffect(() => {
-    if (isOpen && challengeTag) setHashtags((h) => (h.includes(challengeTag) ? h : [challengeTag, ...h]));
-  }, [isOpen, challengeTag]);
 
   useEffect(() => () => { if (previewUrl) URL.revokeObjectURL(previewUrl); }, [previewUrl]);
 
-  // Reset after closing (unless an upload is running).
+  const resetAll = useCallback(() => {
+    genRef.current += 1;
+    clearTimeout(pollRef.current);
+    setPhase('pick'); setKind('reel'); setShowUpsell(false);
+    setFile(null); setPreviewUrl(null); setDuration(null); setFileError(''); setChecking(false);
+    setTitle(''); setCaption(''); setHashtags(challengeTag ? [challengeTag] : []); setHashInput(''); setRules(false);
+    setProgress(0); setResult(null); setEligibility(null); setEligError(false);
+    if (fileRef.current) fileRef.current.value = '';
+  }, [challengeTag]);
+
+  // Closing stops any poll right away; the visible reset waits for the close
+  // animation. Reopening (even within that window) starts from a clean state.
   useEffect(() => {
-    if (isOpen) return undefined;
-    const t = setTimeout(() => {
-      clearTimeout(pollRef.current);
-      setPhase('pick'); setKind('reel'); setShowUpsell(false);
-      setFile(null); setPreviewUrl(null); setDuration(null); setFileError(''); setChecking(false);
-      setTitle(''); setCaption(''); setHashtags([]); setHashInput(''); setRules(false);
-      setProgress(0); setResult(null); setEligibility(null); setEligError(false);
-    }, 300);
-    return () => clearTimeout(t);
+    clearTimeout(resetTimerRef.current);
+    if (isOpen) {
+      resetAll();
+      loadEligibility();
+      return undefined;
+    }
+    genRef.current += 1;
+    clearTimeout(pollRef.current);
+    resetTimerRef.current = setTimeout(resetAll, 300);
+    return () => clearTimeout(resetTimerRef.current);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen]);
 
   const chooseVideo = () => {
@@ -217,9 +229,15 @@ const ClipUploadModal = ({ isOpen, onOpenChange, challenge = null, onPosted }) =
     setFileError('');
     if (!f) return;
     if (!f.type?.startsWith('video/')) { setFileError('Pick a video file (MP4, MOV, WebM).'); return; }
+    if (f.size > MAX_UPLOAD_BYTES) {
+      setFileError(ugcBlockMessage('too_large'));
+      if (fileRef.current) fileRef.current.value = '';
+      return;
+    }
+    const gen = genRef.current;
     setChecking(true);
     const d = await readVideoDuration(f);
-    if (!aliveRef.current) return;
+    if (!aliveRef.current || gen !== genRef.current) return;
     setChecking(false);
     if (kind === 'reel' && isTooLong(d, maxSeconds)) {
       setFileError(`This video is ${fmtDuration(d)} long. Clips can be up to ${maxSeconds} seconds — trim it and try again.`);
@@ -245,16 +263,18 @@ const ClipUploadModal = ({ isOpen, onOpenChange, challenge = null, onPosted }) =
     }
   };
 
-  const poll = useCallback((id, startedAt) => {
+  const poll = useCallback((id, startedAt, gen) => {
+    const stale = () => !aliveRef.current || gen !== genRef.current;
     const tick = async () => {
-      if (!aliveRef.current) return;
+      if (stale()) return;
       try {
         const s = await getUploadStatus(id);
-        if (!aliveRef.current) return;
-        const state = clipResultState(s, { reviewed: !isMember });
+        if (stale()) return;
+        const state = clipResultState(s, { reviewed: reviewedRef.current });
         setResult({ ...state, contentId: s.contentId });
         if (state.done) return;
       } catch { /* keep the last state; try again */ }
+      if (stale()) return;
       if (Date.now() - startedAt > POLL_MAX_MS) {
         setResult((r) => ({ ...(r || {}), done: true, timedOut: true }));
         return;
@@ -262,12 +282,14 @@ const ClipUploadModal = ({ isOpen, onOpenChange, challenge = null, onPosted }) =
       pollRef.current = setTimeout(tick, POLL_MS);
     };
     tick();
-  }, [isMember]);
+  }, []);
 
   const handleUpload = async () => {
     if (!file) return;
     if (!title.trim()) { toast({ title: 'Add a title', variant: 'destructive' }); return; }
     if (!rules) { toast({ title: 'Please confirm the content rules', variant: 'destructive' }); return; }
+    if (file.size > MAX_UPLOAD_BYTES) { toast({ title: 'File too large', description: ugcBlockMessage('too_large'), variant: 'destructive' }); return; }
+    const gen = genRef.current;
     setPhase('uploading'); setProgress(0);
     try {
       const body = {
@@ -280,6 +302,9 @@ const ClipUploadModal = ({ isOpen, onOpenChange, challenge = null, onPosted }) =
       };
       if (challenge?._id && kind === 'reel') body.challengeId = challenge._id;
       const upload = await createClipUpload(body);
+      // The server says whether this upload goes through clip review
+      // (free clips AND every challenge entry); older servers don't say.
+      reviewedRef.current = typeof upload.ugc === 'boolean' ? upload.ugc : (!isMember || !!body.challengeId);
       setProgress(2);
       await new Promise((resolve, reject) => {
         const xhr = new XMLHttpRequest();
@@ -290,14 +315,14 @@ const ClipUploadModal = ({ isOpen, onOpenChange, challenge = null, onPosted }) =
         xhr.onerror = () => reject(new Error('Network error during upload'));
         xhr.send(file);
       });
-      if (!aliveRef.current) return;
+      if (!aliveRef.current || gen !== genRef.current) return;
       setProgress(100);
       setResult({ kind: 'processing', done: false });
       setPhase('result');
       onPosted?.(upload);
-      poll(upload.id, Date.now());
+      poll(upload.id, Date.now(), gen);
     } catch (err) {
-      if (!aliveRef.current) return;
+      if (!aliveRef.current || gen !== genRef.current) return;
       setPhase('details');
       const msg = uploadErrorMessage(err);
       toast({ title: "Couldn't post", description: msg, variant: 'destructive' });
@@ -307,11 +332,9 @@ const ClipUploadModal = ({ isOpen, onOpenChange, challenge = null, onPosted }) =
   };
 
   const reset = () => {
-    clearTimeout(pollRef.current);
-    setPhase('pick'); setFile(null); setPreviewUrl(null); setDuration(null); setFileError('');
-    setTitle(''); setCaption(''); setRules(false); setProgress(0); setResult(null);
-    setHashtags(challengeTag ? [challengeTag] : []);
-    if (fileRef.current) fileRef.current.value = '';
+    const keepKind = kind;
+    resetAll();
+    setKind(keepKind);
     loadEligibility();
   };
 
@@ -362,7 +385,7 @@ const ClipUploadModal = ({ isOpen, onOpenChange, challenge = null, onPosted }) =
         </div>
       );
     }
-    const inReview = k === 'review' || (!isMember && kind === 'reel');
+    const inReview = k === 'review' || (reviewedRef.current && k === 'processing');
     return (
       <div className="flex flex-col items-center text-center gap-4 py-8">
         {inReview ? <ShieldCheck className="w-14 h-14 text-primary" /> : <Loader2 className="w-12 h-12 text-zinc-400 animate-spin" />}
@@ -465,7 +488,7 @@ const ClipUploadModal = ({ isOpen, onOpenChange, challenge = null, onPosted }) =
                     <p role="alert" className="text-sm text-red-400 flex items-start gap-2"><AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />{fileError}</p>
                   )}
                   {kind === 'reel' && !isMember && Number.isFinite(remaining) && (
-                    <p className="text-xs text-zinc-500">{remaining} of {DAILY_CLIP_LIMIT} clips left today.</p>
+                    <p className="text-xs text-zinc-500">{remaining} {remaining === 1 ? 'clip' : 'clips'} left today.</p>
                   )}
                 </>
               ) : (
@@ -515,7 +538,7 @@ const ClipUploadModal = ({ isOpen, onOpenChange, challenge = null, onPosted }) =
                   </label>
                   <p className="text-xs text-zinc-500 flex items-start gap-1.5">
                     <ShieldCheck className="w-3.5 h-3.5 mt-0.5 shrink-0" />
-                    {kind === 'reel' && !isMember ? 'Clips are checked before they go public.' : 'Uploads are checked for the rules above.'}
+                    {kind === 'reel' && (!isMember || challenge) ? 'Clips are checked before they go public.' : 'Uploads are checked for the rules above.'}
                   </p>
                 </>
               )}

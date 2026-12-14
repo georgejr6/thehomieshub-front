@@ -7,10 +7,17 @@ const DISMISS_KEY = 'hh_challenge_banner_dismissed';
 // Feed-type pages only; the challenge page itself never shows it.
 const SHOW_ON = ['/browse', '/reels', '/explore', '/library'];
 
-// One fetch per page load, shared by every mount.
+// One successful fetch per page load, shared by every mount. A failed fetch
+// is retried on a later mount once 60 s have passed (never cached for good).
+const RETRY_MS = 60 * 1000;
 let cached = null;
+let failedAt = 0;
 const loadOnce = () => {
-  if (!cached) cached = getCurrentChallenge().then((r) => r.challenge).catch(() => null);
+  if (cached) return cached;
+  if (failedAt && Date.now() - failedAt < RETRY_MS) return Promise.resolve(null);
+  cached = getCurrentChallenge()
+    .then((r) => (r.ended ? null : r.challenge))
+    .catch(() => { cached = null; failedAt = Date.now(); return null; });
   return cached;
 };
 

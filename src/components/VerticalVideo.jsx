@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
     Heart, MessageCircle, Share2, Music, Play, Pause, Volume2, VolumeX,
-    Bookmark, Plus, ShieldAlert, Lock, Eye, Check, Crown, MoreVertical, Trash2, EyeOff
+    Bookmark, Plus, ShieldAlert, Lock, Eye, Check, Crown, MoreVertical, Trash2, EyeOff, Flag
 } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSeparator } from '@/components/ui/dropdown-menu';
 import api from '@/api/homieshub';
@@ -25,6 +25,7 @@ import { trackEvent } from '@/lib/tracker';
 import { beginImpression, trackProgress, markImpression, endImpression } from '@/lib/feedEvents';
 import MuxPlayer from '@mux/mux-player-react';
 import AppOnlyCard from '@/components/AppOnlyCard';
+import ReportDialog from '@/components/ReportDialog';
 import Watermark from '@/components/Watermark';
 import { useNavigate } from 'react-router-dom';
 
@@ -464,6 +465,9 @@ const togglePlayPause = () => {
 
     // Owner: delete own post
     const isOwnPost = user && (user._id === post.user._id || user.username === post.user.username);
+    // Any signed-in viewer can report someone else's clip (reel).
+    const canReport = !!user && !isOwnPost && (post.backendType === 'reel' || post.type === 'reel');
+    const [reportOpen, setReportOpen] = useState(false);
 
     const handleOwnerDelete = async (e) => {
         e.stopPropagation();
@@ -838,7 +842,7 @@ const togglePlayPause = () => {
                     </div>
 
                     {/* Owner / Admin moderation — at the bottom so it's out of the way */}
-                    {(user?.isAdmin || isOwnPost) && (
+                    {(user?.isAdmin || isOwnPost || canReport) && (
                         <DropdownMenu>
                             <DropdownMenuTrigger asChild>
                                 <button className="flex flex-col items-center gap-1" onClick={(e) => e.stopPropagation()}>
@@ -846,6 +850,12 @@ const togglePlayPause = () => {
                                 </button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end" side="top" className="z-[200]">
+                                {canReport && (
+                                    <DropdownMenuItem onClick={(e) => { e.stopPropagation(); setReportOpen(true); }}>
+                                        <Flag className="mr-2 h-4 w-4" /> Report
+                                    </DropdownMenuItem>
+                                )}
+                                {canReport && user?.isAdmin && <DropdownMenuSeparator />}
                                 {isOwnPost && !user?.isAdmin && (
                                     <>
                                         <DropdownMenuItem onClick={handleOwnerHide}>
@@ -874,6 +884,12 @@ const togglePlayPause = () => {
                                 )}
                             </DropdownMenuContent>
                         </DropdownMenu>
+                    )}
+                    {canReport && (
+                        /* Portaled, but React events still bubble here: keep taps in the dialog off the player. */
+                        <div className="contents" onClick={(e) => e.stopPropagation()} onDoubleClick={(e) => e.stopPropagation()}>
+                            <ReportDialog isOpen={reportOpen} onOpenChange={setReportOpen} targetId={post.id} targetKind="reel" />
+                        </div>
                     )}
 
                 </div>{/* end side controls */}

@@ -16,8 +16,7 @@ const useNow = (ms = 1000) => {
   return now;
 };
 
-const Countdown = ({ endsAt }) => {
-  const now = useNow();
+const Countdown = ({ endsAt, now }) => {
   const t = timeLeft(endsAt, now);
   if (!t) return null;
   if (t.ended) return <span className="text-zinc-300">Entries closed</span>;
@@ -90,13 +89,14 @@ const EntryCard = ({ entry, winner }) => {
 const ChallengePage = ({ onLoginRequest }) => {
   const { user } = useAuth();
   const [params, setParams] = useSearchParams();
-  const [state, setState] = useState({ loading: true, error: false, challenge: null, entries: [] });
+  const [state, setState] = useState({ loading: true, error: false, challenge: null, entries: [], ended: false });
+  const now = useNow();
   const [uploadOpen, setUploadOpen] = useState(false);
 
   const load = useCallback(async () => {
     try {
-      const { challenge, entries } = await getCurrentChallenge();
-      setState({ loading: false, error: false, challenge, entries });
+      const { challenge, entries, ended } = await getCurrentChallenge();
+      setState({ loading: false, error: false, challenge, entries, ended });
     } catch {
       setState((s) => ({ ...s, loading: false, error: true }));
     }
@@ -105,7 +105,8 @@ const ChallengePage = ({ onLoginRequest }) => {
   useEffect(() => { load(); }, [load]);
 
   const { challenge, entries } = state;
-  const ended = challenge ? timeLeft(challenge.endsAt)?.ended : false;
+  // Ended by the server (recently finished challenge) or by the clock ticking past endsAt.
+  const ended = !!challenge && (state.ended || !!timeLeft(challenge.endsAt, now)?.ended);
 
   // Back from sign-up with ?make=1: open the upload straight away.
   useEffect(() => {
@@ -128,6 +129,7 @@ const ChallengePage = ({ onLoginRequest }) => {
   }, [winnerId, entries, challenge]);
 
   const makeClip = () => {
+    if (ended) return;
     if (!user) {
       onLoginRequest?.({ tab: 'signup', redirect: '/challenge?make=1' });
       return;
@@ -167,7 +169,7 @@ const ChallengePage = ({ onLoginRequest }) => {
               {/* Hero */}
               <section className="relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-primary/25 via-zinc-950 to-black p-5 sm:p-8">
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary flex items-center gap-2">
-                  <Music2 className="w-4 h-4" /> Weekly sound challenge
+                  <Music2 className="w-4 h-4" /> {ended ? 'Challenge ended' : 'Weekly sound challenge'}
                 </p>
                 <h1 className="mt-2 text-2xl sm:text-4xl font-extrabold leading-tight">{challenge.title}</h1>
 
@@ -198,7 +200,7 @@ const ChallengePage = ({ onLoginRequest }) => {
                   )}
                   <div className="rounded-xl bg-white/5 border border-white/10 p-3">
                     <p className="text-[11px] uppercase tracking-wider text-zinc-400 flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> {ended ? 'Ended' : 'Ends in'}</p>
-                    <div className="mt-1"><Countdown endsAt={challenge.endsAt} /></div>
+                    <div className="mt-1">{ended ? <span className="text-zinc-300">Entries closed</span> : <Countdown endsAt={challenge.endsAt} now={now} />}</div>
                   </div>
                   {tag && (
                     <div className="rounded-xl bg-white/5 border border-white/10 p-3">
@@ -208,19 +210,24 @@ const ChallengePage = ({ onLoginRequest }) => {
                   )}
                 </div>
 
-                <div className="mt-5 flex flex-col sm:flex-row gap-2 sm:items-center">
-                  <Button
-                    size="lg"
-                    onClick={makeClip}
-                    disabled={ended}
-                    className="h-12 px-6 font-bold bg-primary text-primary-foreground hover:bg-primary/90"
-                  >
-                    <Film className="w-5 h-5 mr-2" /> {ended ? 'Entries closed' : 'Make your clip'}
-                  </Button>
-                  <p className="text-xs text-zinc-400">
-                    {user ? 'Clips up to 60 seconds. Use this song or your own sound.' : 'Free account, clips up to 60 seconds.'}
-                  </p>
-                </div>
+                {challenge.rules && (
+                  <p className="mt-3 text-xs text-zinc-400 whitespace-pre-line">{challenge.rules}</p>
+                )}
+
+                {!ended && (
+                  <div className="mt-5 flex flex-col sm:flex-row gap-2 sm:items-center">
+                    <Button
+                      size="lg"
+                      onClick={makeClip}
+                      className="h-12 px-6 font-bold bg-primary text-primary-foreground hover:bg-primary/90"
+                    >
+                      <Film className="w-5 h-5 mr-2" /> Make your clip
+                    </Button>
+                    <p className="text-xs text-zinc-400">
+                      {user ? 'Clips up to 60 seconds, made with this song.' : 'Free account. Clips up to 60 seconds, made with this song.'}
+                    </p>
+                  </div>
+                )}
               </section>
 
               {winner && (
@@ -263,6 +270,7 @@ const ChallengePage = ({ onLoginRequest }) => {
           isOpen={uploadOpen}
           onOpenChange={setUploadOpen}
           challenge={challenge}
+          onPosted={load}
         />
       )}
     </>

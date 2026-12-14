@@ -5,7 +5,11 @@ import api from '@/api/homieshub';
 import { apiErrorCode } from '@/lib/apiErrors';
 
 export const CLIP_MAX_SECONDS = 60;
-export const DAILY_CLIP_LIMIT = 3;
+export const MAX_UPLOAD_BYTES = 300 * 1024 * 1024;
+
+export const RULES_TEXT = 'This is my own content. Music: only my own music or sounds from The Homies app. '
+  + 'No nudity or sexual content, nothing sexual or unsafe involving minors, no hate or violence. '
+  + 'We can remove clips, and may feature challenge entries when promoting the challenge.';
 
 // Responses come wrapped ({status, message, result}); accept a bare body too.
 export const unwrap = (resp) => {
@@ -14,8 +18,8 @@ export const unwrap = (resp) => {
   return d ?? null;
 };
 
-export async function getUgcEligibility() {
-  const r = unwrap(await api.get('/mux/ugc-eligibility'));
+export async function getUgcEligibility(challengeId = null) {
+  const r = unwrap(await api.get('/mux/ugc-eligibility', challengeId ? { params: { challengeId } } : undefined));
   if (!r || typeof r !== 'object') return null;
   return {
     allowed: !!r.allowed,
@@ -23,6 +27,7 @@ export async function getUgcEligibility() {
     daysLeft: Number.isFinite(Number(r.daysLeft)) ? Number(r.daysLeft) : null,
     remainingToday: Number.isFinite(Number(r.remainingToday)) ? Number(r.remainingToday) : null,
     maxSeconds: Number(r.maxSeconds) > 0 ? Number(r.maxSeconds) : CLIP_MAX_SECONDS,
+    message: typeof r.message === 'string' ? r.message : null,
   };
 }
 
@@ -31,6 +36,8 @@ export async function getCurrentChallenge() {
   return {
     challenge: r?.challenge || null,
     entries: Array.isArray(r?.entries) ? r.entries : [],
+    // A recently ended challenge still comes back (winner + entries) with ended: true.
+    ended: r?.ended === true,
   };
 }
 
@@ -49,7 +56,7 @@ export async function getUploadStatus(id) {
     status: upload.status || null,
     contentId: upload.contentId || null,
     contentType: upload.contentType || null,
-    reviewStatus: review?.status || null,
+    reviewStatus: review?.status || (upload.status === 'rejected' ? 'rejected' : null),
     rejectedReason: review?.rejectedReason || upload.rejectedReason || r?.rejectedReason || null,
   };
 }
@@ -74,8 +81,11 @@ export async function pickChallengeWinner(challengeId, reelId) {
 
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
-/** Friendly line for a "not allowed" eligibility answer or an upload error code. */
-export function ugcBlockMessage(reason, { daysLeft, maxSeconds = CLIP_MAX_SECONDS } = {}) {
+/**
+ * Friendly line for a "not allowed" eligibility answer or an upload error code.
+ * serverMessage: the server's own text, used for limits it owns (daily count).
+ */
+export function ugcBlockMessage(reason, { daysLeft, maxSeconds = CLIP_MAX_SECONDS, serverMessage } = {}) {
   switch (reason) {
     case 'ugc_verify_email':
       return 'Verify your email to post clips.';
@@ -84,13 +94,15 @@ export function ugcBlockMessage(reason, { daysLeft, maxSeconds = CLIP_MAX_SECOND
         ? `New accounts can post clips after a few days. You can post clips in ${plural(Number(daysLeft), 'day')}.`
         : 'New accounts can post clips after a few days. Check back soon.';
     case 'ugc_daily_limit':
-      return `${DAILY_CLIP_LIMIT}/${DAILY_CLIP_LIMIT} clips today. Try again tomorrow.`;
+      return serverMessage || "You've posted all your clips for today. Try again tomorrow.";
     case 'ugc_disabled':
       return 'Clip posting is paused right now. Check back soon.';
     case 'ugc_members_only_video':
       return `Long videos are for members. Free accounts can post clips up to ${maxSeconds} seconds.`;
     case 'too_long':
       return `That clip is longer than ${maxSeconds} seconds, so it wasn't posted. Trim it and try again.`;
+    case 'too_large':
+      return 'That file is over 300 MB. Export a smaller version (720p or 1080p is plenty for a clip) and try again.';
     default:
       return null;
   }
@@ -98,8 +110,11 @@ export function ugcBlockMessage(reason, { daysLeft, maxSeconds = CLIP_MAX_SECOND
 
 export function uploadErrorMessage(err) {
   const code = apiErrorCode(err);
-  return ugcBlockMessage(code, { daysLeft: err?.response?.data?.daysLeft ?? err?.response?.data?.result?.daysLeft })
-    || err?.response?.data?.message
+  const d = err?.response?.data || {};
+  const daysLeft = d.daysLeft ?? d.result?.daysLeft ?? (d.error && typeof d.error === 'object' ? d.error.daysLeft : undefined);
+  const serverMessage = typeof d.message === 'string' && d.message ? d.message : null;
+  return ugcBlockMessage(code, { daysLeft, serverMessage })
+    || serverMessage
     || err?.message
     || 'Upload failed';
 }
@@ -107,17 +122,17 @@ export function uploadErrorMessage(err) {
 /**
  * What to tell the uploader after the file is in.
  * kind: 'processing' | 'review' | 'approved' | 'rejected' | 'error'
+ * reviewed: the upload goes through clip review (create response `upload.ugc`).
+ * done: stop polling.
  */
 export function clipResultState({ status, reviewStatus, rejectedReason, contentId } = {}, { reviewed = true } = {}) {
+  if (status === 'rejected' || reviewStatus === 'rejected') return { kind: 'rejected', done: true, reason: rejectedReason || null };
   if (status === 'errored' || status === 'cancelled') return { kind: 'error', done: true };
-  if (reviewStatus === 'rejected') return { kind: 'rejected', done: true, reason: rejectedReason || null };
-  if (reviewStatus === 'approved') {
-    const live = status === 'ready' || !!contentId;
-    return { kind: live ? 'approved' : 'processing', done: live };
-  }
-  if (reviewStatus === 'pending' || reviewStatus === 'flagged') return { kind: 'review', done: status === 'ready' };
-  // No review info (members, or an older backend).
-  if (status === 'ready') return { kind: reviewed ? 'review' : 'approved', done: true };
+  const exists = !!contentId;
+  if (reviewStatus === 'approved') return { kind: exists ? 'approved' : 'processing', done: exists };
+  if (reviewStatus === 'pending' || reviewStatus === 'flagged') return { kind: 'review', done: exists };
+  if (!reviewed && status === 'ready') return { kind: 'approved', done: true };
+  // Reviewed upload with no verdict yet (or ready but not saved): keep polling.
   return { kind: 'processing', done: false };
 }
 
@@ -190,4 +205,23 @@ export function safeHref(raw) {
     const u = new URL(raw);
     return u.protocol === 'https:' || u.protocol === 'http:' ? u.toString() : null;
   } catch { return null; }
+}
+
+// ── Reports ───────────────────────────────────────────────────────────────
+
+export const REPORT_REASONS = [
+  { value: 'sexual_content', label: 'Sexual content' },
+  { value: 'minor_safety', label: 'Minor safety' },
+  { value: 'violence_hate', label: 'Violence or hate' },
+  { value: 'spam', label: 'Spam' },
+  { value: 'stolen_content', label: 'Stolen content' },
+  { value: 'other', label: 'Other' },
+];
+
+/** The ONE place the report request shape lives. */
+export async function reportContent({ targetKind = 'reel', targetId, reason, details }) {
+  const body = { targetKind, targetId, reason };
+  const d = typeof details === 'string' ? details.trim().slice(0, 1000) : '';
+  if (d) body.details = d;
+  return unwrap(await api.post('/auth/report', body));
 }

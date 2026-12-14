@@ -27,7 +27,7 @@ const AdminLayout = ({ children }) => {
       heading: 'Content',
       items: [
         { to: '/admin/content', icon: FolderKanban, label: 'Content', roles: ['admin', 'moderator'] },
-        { to: '/admin/clip-review', icon: ShieldCheck, label: 'Clip review', roles: ['admin', 'moderator'] },
+        { to: '/admin/clip-review', icon: ShieldCheck, label: 'Clip review', roles: ['admin'] },
         { to: '/admin/media', icon: Film, label: 'Media Manager', roles: ['admin'] },
         { to: '/admin/music', icon: Music, label: 'Music Manager', roles: ['admin'] },
       ],
