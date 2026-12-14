@@ -220,8 +220,9 @@ export const REPORT_REASONS = [
 
 /** The ONE place the report request shape lives. */
 export async function reportContent({ targetKind = 'reel', targetId, reason, details }) {
-  const body = { targetKind, targetId, reason };
-  const d = typeof details === 'string' ? details.trim().slice(0, 1000) : '';
-  if (d) body.details = d;
+  // Backend shape: { targetType, targetId, reason (<= 500 chars) }.
+  const d = typeof details === 'string' ? details.trim() : '';
+  const fullReason = (d ? `${reason || 'other'}: ${d}` : (reason || 'other')).slice(0, 500);
+  const body = { targetType: targetKind, targetId, reason: fullReason };
   return unwrap(await api.post('/auth/report', body));
 }
