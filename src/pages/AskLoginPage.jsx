@@ -9,10 +9,15 @@ import { setAskReturn, clearAskReturn } from '@/lib/askReturn';
 // HttpOnly cookie on Ask). Everyone goes through the same /join gate as the rest of
 // the community (connect -> email -> location -> admitted); once admitted we mint a
 // 60s single-use handoff code and send them back to Ask. Only redirects to ASK_ORIGIN.
-const ASK_ORIGIN = 'https://ask.thehomies.app';
+// Also the bridge for The Homies React (react.thehomies.app, send Mwosa videos to react to): /react-login.
+const TARGETS = {
+  ask: { origin: 'https://ask.thehomies.app', path: '/ask-login', title: 'Homies Ask', wait: 'Getting your cheat sheet ready…' },
+  react: { origin: 'https://react.thehomies.app', path: '/react-login', title: 'The Homies React', wait: 'Signing you in…' },
+};
 const STATE_RE = /^[a-f0-9]{32}$/;
 
-export default function AskLoginPage() {
+export default function AskLoginPage({ target = 'ask' }) {
+  const T = TARGETS[target] || TARGETS.ask, ASK_ORIGIN = T.origin;
   const { user, loading } = useAuth();
   const navigate = useNavigate();
   const [params] = useSearchParams();
@@ -24,7 +29,7 @@ export default function AskLoginPage() {
     // Opened without a valid state (e.g. a shared link): start properly from Ask.
     if (!STATE_RE.test(state)) { window.location.replace(`${ASK_ORIGIN}/api/sso-start`); return; }
     if (loading || sent.current) return;
-    const here = `/ask-login?state=${state}`;
+    const here = `${T.path}?state=${state}`;
     // Not signed up / signed in yet: the normal join gate, then back here.
     if (!user) { setAskReturn(here); navigate('/join', { replace: true }); return; }
     sent.current = true;
@@ -40,16 +45,16 @@ export default function AskLoginPage() {
         window.location.replace(`${ASK_ORIGIN}/api/sso?code=${encodeURIComponent(code)}&state=${state}`);
       } catch {
         sent.current = false;
-        setErr("Couldn't sign you in to Ask. Try again.");
+        setErr(`Couldn't sign you in to ${T.title}. Try again.`);
       }
     })();
-  }, [user, loading, state, navigate]);
+  }, [user, loading, state, navigate, ASK_ORIGIN, T.path]);
 
   return (
     <div className="min-h-screen bg-black text-white flex items-center justify-center p-6">
       <div className="text-center max-w-sm">
-        <h1 className="text-2xl font-bold mb-2">Homies Ask</h1>
-        <p className="text-gray-400 mb-6">{err || 'Getting your cheat sheet ready…'}</p>
+        <h1 className="text-2xl font-bold mb-2">{T.title}</h1>
+        <p className="text-gray-400 mb-6">{err || T.wait}</p>
         {err && (
           <button type="button" className="bg-yellow-500 text-black font-semibold rounded-full px-6 py-2" onClick={() => window.location.reload()}>
             Try again

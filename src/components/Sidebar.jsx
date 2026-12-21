@@ -214,6 +214,7 @@ const Sidebar = ({ isMobileOpen, onMobileClose, isCollapsed, setIsCollapsed, onP
         { to: liveLink, icon: Radio, label: 'Live', featureKey: 'live_streaming', liveDot: hasActiveLive, activeFor: '/live' },
         { to: '/library', icon: Library, label: 'Library', featureKey: 'library' },
         { to: '/challenge', icon: Music2, label: 'Sound Challenge' },
+        { to: '/react', icon: Clapperboard, label: 'Send Mwosa a video' },
         ...(merchOpen ? [{ to: '/shop', icon: Shirt, label: 'Merch', onIntent: prefetchShop }] : []),
       ],
     },

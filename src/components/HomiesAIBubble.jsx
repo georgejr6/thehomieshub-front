@@ -15,7 +15,7 @@ import { cn } from '@/lib/utils';
 // can't run inside a frame.
 const ASK_URL = (import.meta.env.VITE_ASK_URL || 'https://ask.thehomies.app').replace(/\/$/, '');
 const OFF_KEY = 'hh_ai_bubble_off';
-const HIDE_ON = ['/chat', '/live', '/ask-login', '/join', '/auth', '/admin', '/appeal', '/pay'];
+const HIDE_ON = ['/chat', '/live', '/ask-login', '/react-login', '/join', '/auth', '/admin', '/appeal', '/pay'];
 
 const readOff = () => { try { return sessionStorage.getItem(OFF_KEY) === '1'; } catch { return false; } };
 const writeOff = () => { try { sessionStorage.setItem(OFF_KEY, '1'); } catch { /* private mode */ } };

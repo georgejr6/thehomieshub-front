@@ -85,6 +85,7 @@ import OnboardingFlow from '@/components/OnboardingFlow';
 import DiscordConnectPrompt from '@/components/DiscordConnectPrompt';
 const PayPage = lazyWithReload(() => import('@/pages/PayPage'));
 const AskLoginPage = lazyWithReload(() => import('@/pages/AskLoginPage'));
+const ReactRedirect = lazyWithReload(() => import('@/pages/ReactRedirect'));
 const ClaimPage = lazyWithReload(() => import('@/pages/ClaimPage'));
 const SponsorPage = lazyWithReload(() => import('@/pages/SponsorPage'));
 const DonatePage = lazyWithReload(() => import('@/pages/DonatePage'));
@@ -592,6 +593,8 @@ const AppContent = React.memo(() => {
             <Route path="/connect/multicam" element={<ConnectMulticamPage />} />
             {/* Homies Ask (ask.thehomies.app) sign-in bridge: handoff code -> Ask */}
             <Route path="/ask-login" element={<AskLoginPage />} />
+            <Route path="/react-login" element={<AskLoginPage target="react" />} />
+            <Route path="/react" element={<ReactRedirect />} />
             {/* Claim pending points earned from tips in other creators' public chats (homies-chat-listener) */}
             <Route path="/claim" element={<ClaimPage />} />
 

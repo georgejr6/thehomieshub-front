@@ -4,7 +4,7 @@
 // the FIRST time this state was saved: Ask's own sign-in state cookie lives 15 minutes.
 const KEY = 'hh_ask_return';
 const TTL_MS = 14 * 60 * 1000;
-const PATH_RE = /^\/ask-login\?state=[a-f0-9]{32}$/;
+const PATH_RE = /^\/(?:ask|react)-login\?state=[a-f0-9]{32}$/;
 
 export function setAskReturn(path) {
   if (!PATH_RE.test(path)) return;

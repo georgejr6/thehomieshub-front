@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Hash, Megaphone, MessagesSquare, ChevronDown, CornerDownRight, Home, Settings, Globe, CheckCheck, Bell, BellOff, Link2, Copy, Timer, Check, Mic } from 'lucide-react';
+import { Hash, Megaphone, MessagesSquare, ChevronDown, CornerDownRight, Home, Settings, Globe, CheckCheck, Bell, BellOff, Link2, Copy, Timer, Check, Mic, Clapperboard } from 'lucide-react';
 import ContextMenu from './ContextMenu';
 import { Link } from 'react-router-dom';
 import { cn } from '@/lib/utils';
@@ -123,6 +123,11 @@ export default function ChannelSidebar({ state, actions, onToast, activeChannelI
             {spaces.replays?.length > 0 && <span className="shrink-0 text-[11px] text-[#80848E]">Replays</span>}
           </Link>
         )}
+        <a href="https://react.thehomies.app" target="_blank" rel="noopener noreferrer"
+          className="mx-2 mb-1 flex items-center gap-2 rounded-md px-2 py-1.5 text-[15px] font-medium text-[#949BA4] transition-colors hover:bg-[#35373C] hover:text-[#DBDEE1]">
+          <Clapperboard className="h-4 w-4 shrink-0 text-[#F0B94D]" />
+          <span className="min-w-0 flex-1 truncate">Send Mwosa a video</span>
+        </a>
         <DmSection onNavigate={onClose} />
         {groups.map((g) => {
           const isCollapsed = collapsed[g.name];
