@@ -15,6 +15,9 @@
 
 ## Key Architecture
 
+### 2026-12-21 - The Homies React sign-in bridge (react.thehomies.app)
+- `/react-login` = `AskLoginPage target="react"` (same join gate + 60 s handoff code as /ask-login; redirect only to the fixed origins in `TARGETS`), `askReturn` PATH_RE accepts both. `/react` (`pages/ReactRedirect.jsx`) -> https://react.thehomies.app (keeps `?share=`). "Send Mwosa a video" in the Sidebar primary group + chat ChannelSidebar. React app = repo homies-intros (Railway): owner account (sub in OWNER_SUBS) gets the owner feed, everyone else can send links (10/day) that land in his Requests tab.
+
 ### 2026-12-13 - UGC clips for free accounts + weekly sound challenge (branch `feat/ugc-clips`)
 - Owner decision: any signed-in account can post SHORT clips (<= 60 s, contentType `reel`); long videos + go-live stay members-only. Backend contract (homieshub-backend `feat/ugc-clips`): `GET /mux/ugc-eligibility` -> `{allowed, reason, daysLeft, remainingToday, maxSeconds}` (reasons `ugc_verify_email | ugc_account_too_new | ugc_daily_limit | ugc_disabled`), `POST /mux/uploads {contentType, title, caption, hashtags, challengeId?, rulesAccepted:true}`, `GET /mux/uploads/:id` + `review.status` (pending|approved|flagged|rejected) / `rejectedReason: "too_long"`, `GET /challenges/current`, admin `GET /admin/ugc-review?status=`, `POST /admin/ugc-review/:id {action}`, `POST /admin/challenges/:id/winner {reelId}`.
 - `lib/ugc.js` (API calls + pure helpers: messages per reason, `readVideoDuration` via a hidden `<video>`, `isTooLong` (+0.5 s rounding slack), `clipResultState`, `timeLeft`, `safeHref`). Test `lib/ugc.test.js`.
