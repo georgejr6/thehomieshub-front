@@ -1,6 +1,6 @@
-// Homies Ask (ask.thehomies.app) sends new people through the same /join gate as everyone
+// Homies Ask (ask.thehomies.app) and The Homies React (react.thehomies.app) send new people through the same /join gate as everyone
 // else; this remembers where to send them once they're admitted. Only ever an
-// /ask-login?state=<32 hex> path (never a full URL). Expires after 14 minutes, counted from
+// /ask-login or /react-login ?state=<32 hex> path (never a full URL). Expires after 14 minutes, counted from
 // the FIRST time this state was saved: Ask's own sign-in state cookie lives 15 minutes.
 const KEY = 'hh_ask_return';
 const TTL_MS = 14 * 60 * 1000;

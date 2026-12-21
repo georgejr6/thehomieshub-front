@@ -547,7 +547,7 @@ export default function JoinGatePage() {
           </p>
           {askReturn && (
             <Button size="lg" onClick={goAsk} className="w-full h-14 mb-4 text-base font-bold text-black bg-yellow-400 hover:bg-yellow-300">
-              Continue to Homies Ask: your cheat sheet <ArrowRight className="w-5 h-5 ml-2" />
+              {String(askReturn).startsWith('/react-login') ? 'Continue to The Homies React' : 'Continue to Homies Ask: your cheat sheet'} <ArrowRight className="w-5 h-5 ml-2" />
             </Button>
           )}
           <NoDiscordNeeded delay={0.1} />
