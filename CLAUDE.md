@@ -15,6 +15,10 @@
 
 ## Key Architecture
 
+### 2026-12-25 - New Discord joins in /chat (staff)
+- `MemberList`: "New in the Discord" group on top (max 10, last 30 days) from `discordJoinedAt`, which the backend sends to staff only; `members.changed` socket event refreshes it. Everything else that happens on Discord shows in the admin-only #discord-activity channel (backend `utils/chat/discordActivity.js`), no web code needed.
+- /podcast pages have a "Listen on Spotify" button (`SPOTIFY_URL` in `src/lib/podcast.js`).
+
 ### 2026-12-25 - Podcast (The Homies Hub)
 - `/podcast` (show) + `/podcast/:slug` (episode, chapters, notes) = `pages/PodcastPage.jsx` in MediaLayout, public; Media Mode "Podcast" tab (`/media/podcast`) and a Home row render the same `components/podcast/PodcastShow.jsx`. Sidebar "Podcast". For You feed: `PodcastFeedCard` via the `podcast` prop of `VerticalVideoFeed` (first card ~6th, then one per episode every 15 posts).
 - Data: `/podcast/episodes.json` (vercel.json -> DO Spaces), written by homies-podcast `publish.py` with the RSS feed. New episodes need no app change. Link previews: backend `/og/podcast/:slug`.

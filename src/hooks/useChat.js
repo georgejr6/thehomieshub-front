@@ -355,6 +355,9 @@ export function useChat({ enabled, activeChannelId }) {
           loadBootstrap().catch(() => {});
           scheduleMemberReload();
           break;
+        case 'members.changed': // someone joined or left the Discord (staff only)
+          scheduleMemberReload();
+          break;
         case 'channels.changed':
         case 'channel.created':
           loadBootstrap().catch(() => {});

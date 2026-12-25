@@ -6,7 +6,7 @@ import PodcastShow, { useEpisodePlayer } from '@/components/podcast/PodcastShow'
 import { useMedia } from '@/contexts/MediaContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/components/ui/use-toast';
-import { chapterAt, episodePath, fmtClock, fmtLength, PODCAST_PATH, safeLink, savedPosition, usePodcast } from '@/lib/podcast';
+import { chapterAt, episodePath, fmtClock, fmtLength, PODCAST_PATH, safeLink, savedPosition, SPOTIFY_URL, usePodcast } from '@/lib/podcast';
 import { cn } from '@/lib/utils';
 
 const SITE = 'https://www.thehomies.app';
@@ -76,6 +76,7 @@ function Episode({ ep }) {
               {player.loadingNow(ep) && !playing ? <Loader2 className="h-5 w-5 animate-spin" /> : playing ? <Pause className="h-5 w-5 fill-black" /> : <Play className="h-5 w-5 fill-black" />}
               {playing ? 'Pause' : !current && resumeAt > 0 ? `Resume at ${fmtClock(resumeAt)}` : 'Play episode'}
             </button>
+            <a href={SPOTIFY_URL} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-full bg-[#1DB954] px-4 py-3 text-sm font-bold text-black hover:brightness-110">Listen on Spotify</a>
             <button type="button" onClick={share} className="flex items-center gap-2 rounded-full bg-white/10 px-4 py-3 text-sm font-semibold hover:bg-white/20"><Share2 className="h-4 w-4" /> Share</button>
           </div>
           {!user && <p className="mt-4 text-sm text-zinc-500">Free to listen. Sign in with a free account to hear the whole episode.</p>}

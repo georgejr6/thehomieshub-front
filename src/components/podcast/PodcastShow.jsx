@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Loader2, Mic, Pause, Play, Rss } from 'lucide-react';
 import { useMedia } from '@/contexts/MediaContext';
-import { episodePath, fmtClock, fmtLength, isPodcast, savedPosition, toTrack, usePodcast } from '@/lib/podcast';
+import { episodePath, fmtClock, fmtLength, isPodcast, savedPosition, SPOTIFY_URL, toTrack, usePodcast } from '@/lib/podcast';
 
 const dateLabel = (d) => {
   const t = new Date(d);
@@ -53,6 +53,7 @@ export default function PodcastShow() {
               {player.playingNow(latest) ? <Pause className="h-5 w-5 fill-black" /> : <Play className="h-5 w-5 fill-black" />}
               {player.playingNow(latest) ? 'Pause' : 'Play latest'}
             </button>
+            <a href={SPOTIFY_URL} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-full bg-[#1DB954] px-4 py-3 text-sm font-bold text-black hover:brightness-110">Listen on Spotify</a>
             <a href="/podcast/feed.xml" target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-full bg-white/10 px-4 py-3 text-sm font-semibold text-white hover:bg-white/20"><Rss className="h-4 w-4" /> RSS</a>
           </div>
         </div>

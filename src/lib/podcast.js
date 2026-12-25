@@ -9,6 +9,7 @@ import { useEffect, useState } from 'react';
 // then it pauses and asks them to sign in. Any account = everything, in full.
 export const GUEST_SEC = 180;
 export const PODCAST_PATH = '/podcast';
+export const SPOTIFY_URL = 'https://open.spotify.com/show/4r9QwzW92pfdTXed3DjZAX';
 const HEARD_KEY = 'hh_pod_guest_sec';
 const POS_KEY = 'hh_pod_pos';
 
