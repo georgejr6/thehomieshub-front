@@ -39,6 +39,7 @@ import ConnectMulticamPage from '@/pages/ConnectMulticamPage';
 import PostModal from '@/components/PostModal';
 import FeatureLockedModal from '@/components/FeatureLockedModal';
 import PlaceView from '@/components/PlaceView';
+const PodcastPage = lazyWithReload(() => import('@/pages/PodcastPage'));
 const MediaApp = lazyWithReload(() => import('@/components/MediaMode/MediaApp'));
 import MusicPlayer from '@/components/MediaMode/MusicPlayer';
 const SongPage = lazyWithReload(() => import('@/components/MediaMode/SongPage'));
@@ -377,7 +378,7 @@ const AppContent = React.memo(() => {
     if (user) return;
     let cancelled = false;
     const timer = setTimeout(() => {
-      if (cancelled || location.pathname === '/join' || location.pathname === '/my-dr-itinerary' || location.pathname === '/live' || location.pathname === '/fight' || location.pathname === '/sponsor' || location.pathname === '/sponsor/guide' || location.pathname === '/donate' || location.pathname === '/payx' || location.pathname.startsWith('/bets')) return; // these have their own join prompts
+      if (cancelled || location.pathname === '/join' || location.pathname === '/my-dr-itinerary' || location.pathname === '/live' || location.pathname.startsWith('/podcast') || location.pathname === '/fight' || location.pathname === '/sponsor' || location.pathname === '/sponsor/guide' || location.pathname === '/donate' || location.pathname === '/payx' || location.pathname.startsWith('/bets')) return; // these have their own join prompts
       if (!isLocationVerified()) return;
       try {
         const last = Number(localStorage.getItem(JOIN_INVITE_KEY) || 0);
@@ -500,6 +501,7 @@ const AppContent = React.memo(() => {
                 <Route path="home" element={<MediaApp />} />
                 <Route path="videos" element={<MediaApp />} />
                 <Route path="music" element={<MediaApp />} />
+                <Route path="podcast" element={<MediaApp />} />
                 <Route path="likes" element={<MediaApp />} />
                 <Route path="purchased" element={<MediaApp />} />
                 <Route path="admin" element={<MediaApp />} />
@@ -510,6 +512,12 @@ const AppContent = React.memo(() => {
             <Route path="/music" element={<MediaLayout />}>
                 <Route index element={<MediaApp musicOnly />} />
                 <Route path="liked" element={<MediaApp musicOnly />} />
+            </Route>
+
+            {/* --- /podcast: The Homies Hub podcast (public; signed out = a few minutes, then sign in) --- */}
+            <Route path="/podcast" element={<MediaLayout />}>
+                <Route index element={<PodcastPage />} />
+                <Route path=":slug" element={<PodcastPage />} />
             </Route>
 
             {/* /store is an alias of the shop (owner 2026-10-21); vercel.json 301s it too */}

@@ -145,6 +145,7 @@ const HomePage = ({ onLoginRequest, isImmersiveMode, toggleImmersiveMode }) => {
                 aspectRatio="vertical"
                 merch
                 spaces
+                podcast
                 onTopChange={(atTop) => { setIsAtTop(atTop); if (!atTop) setShowStories(false); }}
             />
         </div>

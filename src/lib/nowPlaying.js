@@ -27,6 +27,7 @@ export function pillLabel(track) {
 
 /** Where tapping the title goes: the song page (keeps playing — SongPage won't restart the current track). */
 export function songPath(track) {
+  if (track?.type === 'podcast') return `/podcast/${encodeURIComponent(track.slug)}`;
   const id = trackKey(track);
   return id ? `/song/${encodeURIComponent(id)}` : null;
 }

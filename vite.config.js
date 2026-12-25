@@ -251,6 +251,8 @@ export default defineConfig({
 		// Same-origin path for merch images on DO Spaces (no CORS there) so the
 		// shop Studio canvas can export them; vercel.json does the same in prod.
 		proxy: {
+			// Podcast files live on DO Spaces; vercel.json does the same in prod.
+			'^/podcast/(episodes\\.json|feed\\.xml|audio/|covers/|chapters/)': { target: 'https://homies-podcast.nyc3.digitaloceanspaces.com', changeOrigin: true, rewrite: (p) => p.replace(/^\/podcast/, '') },
 			'/merch-cdn': { target: 'https://homieshub-media.nyc3.cdn.digitaloceanspaces.com', changeOrigin: true, rewrite: (p) => p.replace(/^\/merch-cdn/, '/merch') },
 			// Printful garment templates have no CORS either (Studio canvas + previews).
 			'^/pf-cdn/(m|products)/': { target: 'https://files.cdn.printful.com', changeOrigin: true, rewrite: (p) => p.replace(/^\/pf-cdn/, '') },

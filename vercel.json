@@ -3,6 +3,7 @@
   "redirects": [
     { "source": "/store", "destination": "/shop", "permanent": true },
     { "source": "/store/:path*", "destination": "/shop/:path*", "permanent": true },
+    { "source": "/podcasts", "destination": "/podcast", "permanent": true },
     { "source": "/podcast/audio/:file", "destination": "https://homies-podcast.nyc3.cdn.digitaloceanspaces.com/audio/:file", "permanent": false }
   ],
   "rewrites": [
@@ -29,9 +30,14 @@
     { "source": "/song/:id",  "destination": "https://backend.thehomies.app/og/song/:id" },
     { "source": "/music/:artist/:song", "destination": "https://backend.thehomies.app/og/music/:artist/:song" },
     { "source": "/shop/:slug", "destination": "https://backend.thehomies.app/og/shop/:slug" },
+    { "source": "/podcast/episodes.json", "destination": "https://homies-podcast.nyc3.digitaloceanspaces.com/episodes.json" },
     { "source": "/podcast/feed.xml", "destination": "https://homies-podcast.nyc3.digitaloceanspaces.com/feed.xml" },
     { "source": "/podcast/covers/:file", "destination": "https://homies-podcast.nyc3.digitaloceanspaces.com/covers/:file" },
     { "source": "/podcast/chapters/:file", "destination": "https://homies-podcast.nyc3.digitaloceanspaces.com/chapters/:file" },
+    { "source": "/podcast", "has": [{"type": "query", "key": "_direct"}], "destination": "/app.html" },
+    { "source": "/podcast", "destination": "https://backend.thehomies.app/og/podcast" },
+    { "source": "/podcast/:slug", "has": [{"type": "query", "key": "_direct"}], "destination": "/app.html" },
+    { "source": "/podcast/:slug", "destination": "https://backend.thehomies.app/og/podcast/:slug" },
     { "source": "/merch-cdn/:path*", "destination": "https://homieshub-media.nyc3.cdn.digitaloceanspaces.com/merch/:path*" },
     { "source": "/pf-cdn/m/:path*", "destination": "https://files.cdn.printful.com/m/:path*" },
     { "source": "/pf-cdn/products/:path*", "destination": "https://files.cdn.printful.com/products/:path*" },
@@ -47,7 +53,7 @@
       ]
     },
     {
-      "source": "/podcast/(.*)",
+      "source": "/podcast/(feed\\.xml|episodes\\.json|audio/.*|covers/.*|chapters/.*)",
       "headers": [
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "Content-Security-Policy", "value": "default-src 'none'; sandbox" }

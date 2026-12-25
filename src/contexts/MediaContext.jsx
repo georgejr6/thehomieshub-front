@@ -4,6 +4,7 @@ import { musicApi, videoApi } from '@/lib/digitvlApi';
 import { useAuth } from '@/contexts/AuthContext';
 import api from '@/api/homieshub';
 import { trackEvent } from '@/lib/tracker';
+import { addGuestHeard, askToSignIn, guestDone, isGuest, isPodcast, playedDelta, savePosition } from '@/lib/podcast';
 
 const MediaContext = createContext();
 export const useMedia = () => useContext(MediaContext);
@@ -75,6 +76,8 @@ export const MediaProvider = ({ children }) => {
   const rankedRef    = useRef([]);
   const playedRef    = useRef(new Set());
   const repeatRef    = useRef(false);
+  const loadSeqRef   = useRef(0); // newest _loadTrack call; older ones' listeners must not seek or play
+  const podGateRef   = useRef(false); // podcast paused by the sign-in prompt: resume after they sign in
   useEffect(() => { repeatRef.current = repeatOne; }, [repeatOne]);
 
   // Pending video to play after login (set by gate's "Sign In" / "Create Account" buttons)
@@ -272,6 +275,8 @@ export const MediaProvider = ({ children }) => {
       // A 30s preview finished. Signed out → ask them to join (SignupPrompt);
       // signed in since it started → carry on with the full song from 0:30.
       const cur = trackRef.current;
+      // Podcast episode finished: stop there and start from the top next time.
+      if (isPodcast(cur)) { savePosition(cur.slug, 0); return; }
       if (cur?.access === 'preview') {
         const at = cur.previewSeconds || 30;
         const full = userRef.current && tracksRef.current.find((t) => t.id === cur.id && t.access !== 'preview');
@@ -299,8 +304,32 @@ export const MediaProvider = ({ children }) => {
 
     audio.addEventListener('ended',          onEnded);
 
+    // Podcasts: remember the spot, and give signed-out listeners a few minutes
+    // before pausing for sign-in (lib/podcast.js). Lives here, not in MusicPlayer,
+    // because the chat pages play audio without that bar. Sets no state per tick.
+    let lastT = 0;
+    let sinceSave = 0;
+    const onPodTime = () => {
+      const t = audio.currentTime || 0;
+      const d = playedDelta(lastT, t);
+      lastT = t;
+      const cur = trackRef.current;
+      if (!d || !isPodcast(cur)) return;
+      sinceSave += d;
+      const stop = isGuest(userRef.current) && addGuestHeard(d);
+      if (stop || sinceSave >= 5) { sinceSave = 0; savePosition(cur.slug, t); }
+      if (stop && !audio.paused) {
+        audio.pause();
+        setIsPlaying(false);
+        podGateRef.current = true;
+        askToSignIn(cur, false);
+      }
+    };
+    audio.addEventListener('timeupdate', onPodTime);
+
     return () => {
       audio.pause();
+      audio.removeEventListener('timeupdate', onPodTime);
       audio.removeEventListener('ended',          onEnded);
     };
   }, []); // eslint-disable-line
@@ -333,12 +362,14 @@ export const MediaProvider = ({ children }) => {
     setCurrentTrack(track);
     setIsLoading(true);
     setIsPlaying(false);
+    const seq = ++loadSeqRef.current;
     audio.src = track.audioUrl;
     audio.load();
 
     const onCanPlay = () => {
       audio.removeEventListener('canplay', onCanPlay);
       audio.removeEventListener('error',   onError);
+      if (seq !== loadSeqRef.current) return;
       setIsLoading(false);
       if (startAt > 0) { try { audio.currentTime = startAt; } catch { /* not seekable yet */ } }
       // Skip if the user already started it by tapping (togglePlay) or paused
@@ -349,6 +380,7 @@ export const MediaProvider = ({ children }) => {
     const onError = () => {
       audio.removeEventListener('canplay', onCanPlay);
       audio.removeEventListener('error',   onError);
+      if (seq !== loadSeqRef.current) return;
       setIsLoading(false);
     };
     audio.addEventListener('canplay', onCanPlay);
@@ -363,7 +395,13 @@ export const MediaProvider = ({ children }) => {
     if (isPlaying) {
       audio.pause();
       setIsPlaying(false);
+      if (isPodcast(trackRef.current)) savePosition(trackRef.current.slug, audio.currentTime);
     } else {
+      if (isPodcast(trackRef.current) && isGuest(userRef.current) && guestDone()) {
+        podGateRef.current = true;
+        askToSignIn(trackRef.current);
+        return;
+      }
       // No isLoading guard: iOS/Safari won't fetch audio that was loaded without
       // a tap (song-page autoplay), so 'canplay' never fires and we'd be stuck
       // "loading" forever. play() from this tap starts the download itself.
@@ -378,6 +416,8 @@ export const MediaProvider = ({ children }) => {
   }, []);
 
   const skipForward = useCallback(() => {
+    const a = audioRef.current;
+    if (a && isPodcast(trackRef.current)) { a.currentTime = Math.min(a.currentTime + 30, (a.duration || Infinity) - 1); return; }
     const tks = tracksRef.current;
     const cur = trackRef.current;
     if (!tks.length) return;
@@ -387,6 +427,7 @@ export const MediaProvider = ({ children }) => {
 
   const skipBack = useCallback(() => {
     const audio = audioRef.current;
+    if (audio && isPodcast(trackRef.current)) { audio.currentTime = Math.max(0, audio.currentTime - 15); return; }
     if (audio && audio.currentTime > 3) { audio.currentTime = 0; return; }
     const tks = tracksRef.current;
     const cur = trackRef.current;
@@ -403,6 +444,14 @@ export const MediaProvider = ({ children }) => {
     // when playback actually starts so the MusicPlayer bar renders regardless of how
     // the user got into media mode.
     setHasEnteredMediaMode(true);
+    if (isPodcast(track)) {
+      const gated = isGuest(userRef.current) && guestDone();
+      podGateRef.current = gated;
+      _loadTrack(track, !gated, opts?.startAt || 0);
+      if (gated) askToSignIn(track);
+      else trackEvent('custom', { meta: { action: 'podcast_play' }, target: { kind: 'podcast', id: track.slug, title: track.title } });
+      return;
+    }
     _loadTrack(track, true, opts?.startAt || 0);
     if (track) trackEvent('music_play', { target: { kind: 'music', id: track.id || track._id, title: track.title || track.name } });
   }, [_loadTrack]);
@@ -446,6 +495,13 @@ export const MediaProvider = ({ children }) => {
     prevUserRef.current = user;
   }, [user]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Signed in from the podcast prompt: carry on from the same second.
+  useEffect(() => {
+    if (!user || !podGateRef.current) return;
+    podGateRef.current = false;
+    if (isPodcast(trackRef.current)) audioRef.current?.play().then(() => setIsPlaying(true)).catch(() => {});
+  }, [user]);
+
   const closeVideo = useCallback(() => setCurrentVideo(null), []);
 
   // ── Navigation ─────────────────────────────────────────────────────────────
@@ -458,6 +514,7 @@ export const MediaProvider = ({ children }) => {
 
   // Close just the player bar without navigating away
   const closePlayer = useCallback(() => {
+    podGateRef.current = false;
     if (audioRef.current) { audioRef.current.pause(); }
     setIsPlaying(false);
     setHasEnteredMediaMode(false);

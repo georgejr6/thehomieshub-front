@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   Play, Info, Search, X, Minimize2, ListMusic,
   Maximize, Loader2, ArrowLeft, Film, Music2, Settings2, CheckCircle2, ShoppingBag,
-  LayoutGrid, List,
+  LayoutGrid, List, Mic,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/use-toast';
@@ -20,6 +20,8 @@ import { Helmet } from 'react-helmet';
 import StreamingLinks from '@/components/music/StreamingLinks';
 import { useStreamingLinks } from '@/lib/streamingLinks';
 import { openSignupPrompt } from '@/components/SignupPrompt';
+import PodcastShow from '@/components/podcast/PodcastShow';
+import { episodePath, isPodcast, toTrack, usePodcast } from '@/lib/podcast';
 
 // ── Auto-categorize videos into binge-worthy rows ────────────────────────────
 function buildSmartRows(allVideos) {
@@ -114,11 +116,11 @@ const HeroBackground = ({ slides, staticFallback }) => {
 // `activeCategory === '…'` checks in the render branches below. Display labels
 // come from TAB_LABELS. (Using capitalized values here silently broke tab
 // switching because the render branches compare against lowercase.)
-const BASE_TABS = ['home', 'videos', 'music', 'likes'];
+const BASE_TABS = ['home', 'videos', 'music', 'podcast', 'likes'];
 const PURCHASED_TAB = 'purchased';
 const ADMIN_TAB = 'admin';
 const TAB_LABELS = {
-  home: 'Home', videos: 'Videos', music: 'Music', likes: 'Likes',
+  home: 'Home', videos: 'Videos', music: 'Music', podcast: 'Podcast', likes: 'Likes',
   purchased: 'Purchased', admin: 'Admin',
 };
 
@@ -134,7 +136,7 @@ const SectionHeading = ({ icon: Icon, title, subtitle }) => (
   </div>
 );
 
-const ROUTABLE_TABS = ['home', 'videos', 'music', 'likes', 'purchased', 'admin'];
+const ROUTABLE_TABS = ['home', 'videos', 'music', 'podcast', 'likes', 'purchased', 'admin'];
 
 // thehomies.app/music = Media Mode with only the music (owner 2026-10-14):
 // Browse + Liked tabs, search over songs only. Music is free: signed-out
@@ -176,6 +178,9 @@ const MediaApp = ({ musicOnly = false }) => {
     refreshHhVideos,
     purchases, fetchPurchases,
   } = useMedia();
+
+  const { episodes } = usePodcast(!musicOnly);
+  const podcastItems = useMemo(() => episodes.map(toTrack), [episodes]);
 
   // Keep the active tab in the URL (/media/<tab>) so a refresh or shared link
   // lands on the same tab (music stays music, videos stays videos).
@@ -281,7 +286,7 @@ const MediaApp = ({ musicOnly = false }) => {
   };
 
   // ── Unified search ────────────────────────────────────────────────────────
-  const allContent = useMemo(() => (musicOnly ? allTracks : [...allTracks, ...newVideos, ...trendingVideos, ...movies, ...series, ...hhVideos]), [musicOnly, allTracks, newVideos, trendingVideos, movies, series, hhVideos]);
+  const allContent = useMemo(() => (musicOnly ? allTracks : [...allTracks, ...podcastItems, ...newVideos, ...trendingVideos, ...movies, ...series, ...hhVideos]), [musicOnly, allTracks, podcastItems, newVideos, trendingVideos, movies, series, hhVideos]);
   const searchResults = useMemo(() => searchQuery
     ? allContent.filter(item =>
         item.title?.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -418,7 +423,7 @@ const MediaApp = ({ musicOnly = false }) => {
           </ul>
 
           {/* Mobile tabs */}
-          <div className="flex md:hidden items-center gap-3 text-xs font-medium overflow-x-auto scrollbar-hide">
+          <div className="flex md:hidden items-center gap-3 text-xs font-medium max-w-[calc(100vw-180px)] overflow-x-auto scrollbar-hide">
             {TABS.map(tab => (
               <button key={tab}
                 className={cn("whitespace-nowrap transition-colors flex items-center gap-1",
@@ -485,12 +490,12 @@ const MediaApp = ({ musicOnly = false }) => {
               <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
                 {searchResults.map(item => (
                   <div key={item.id} className="cursor-pointer group"
-                    onClick={() => item.mediaKind === 'video' ? playVideo(item) : playMedia(item)}>
+                    onClick={() => isPodcast(item) ? navigate(episodePath(item.slug)) : item.mediaKind === 'video' ? playVideo(item) : playMedia(item)}>
                     <div className="aspect-video relative rounded-md overflow-hidden bg-zinc-800 mb-2">
                       <img src={item.cover} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         onError={e => e.target.src = "https://images.unsplash.com/photo-1516280440614-6697288d5d38"} />
                       <div className="absolute top-2 right-2">
-                        {item.mediaKind === 'video' ? <Film className="w-3 h-3 text-white/70" /> : <Music2 className="w-3 h-3 text-white/70" />}
+                        {item.mediaKind === 'video' ? <Film className="w-3 h-3 text-white/70" /> : isPodcast(item) ? <Mic className="w-3 h-3 text-white/70" /> : <Music2 className="w-3 h-3 text-white/70" />}
                       </div>
                     </div>
                     <h3 className="font-bold text-sm truncate">{item.title}</h3>
@@ -500,6 +505,9 @@ const MediaApp = ({ musicOnly = false }) => {
               </div>
             ) : <p className="text-zinc-500 mt-4">No matches found.</p>}
           </div>
+
+        ) : category === 'podcast' ? (
+          <div className="min-h-screen pt-16"><PodcastShow /></div>
 
         ) : category === 'likes' ? (
           /* ── LIKES — liked videos and music, kept separate ───────────── */
@@ -650,6 +658,25 @@ const MediaApp = ({ musicOnly = false }) => {
                       {smartVideoRows.map(({ title, items }) => (
                         <MediaRow key={title} title={title} items={items} onPlay={playVideo} />
                       ))}
+                    </>
+                  )}
+
+                  {/* ── PODCAST ─────────────────────────────────────────────── */}
+                  {podcastItems.length > 0 && (
+                    <>
+                      <div className="flex items-end justify-between">
+                        <SectionHeading icon={Mic} title="Podcast" subtitle="The Homies Hub: a show for the homies by the homies" />
+                        <button onClick={() => goTab('podcast')} className="text-sm font-semibold text-red-500 hover:text-red-400 shrink-0 pb-1">All episodes →</button>
+                      </div>
+                      <div className="flex gap-4 overflow-x-auto scrollbar-hide">
+                        {podcastItems.slice(0, 12).map((ep) => (
+                          <button key={ep.id} type="button" onClick={() => navigate(episodePath(ep.slug))} className="w-[180px] shrink-0 text-left md:w-[220px]">
+                            <img src={ep.cover} alt="" loading="lazy" className="aspect-square w-full rounded-md object-cover" />
+                            <p className="mt-2 line-clamp-2 text-sm font-semibold text-white">{ep.title}</p>
+                            <p className="text-xs text-zinc-500">{ep.duration}</p>
+                          </button>
+                        ))}
+                      </div>
                     </>
                   )}
 

@@ -15,6 +15,13 @@
 
 ## Key Architecture
 
+### 2026-12-25 - Podcast (The Homies Hub)
+- `/podcast` (show) + `/podcast/:slug` (episode, chapters, notes) = `pages/PodcastPage.jsx` in MediaLayout, public; Media Mode "Podcast" tab (`/media/podcast`) and a Home row render the same `components/podcast/PodcastShow.jsx`. Sidebar "Podcast". For You feed: `PodcastFeedCard` via the `podcast` prop of `VerticalVideoFeed` (first card ~6th, then one per episode every 15 posts).
+- Data: `/podcast/episodes.json` (vercel.json -> DO Spaces), written by homies-podcast `publish.py` with the RSS feed. New episodes need no app change. Link previews: backend `/og/podcast/:slug`.
+- Free for all: signed out = 180 s of real listening in total (`GUEST_SEC` in `lib/podcast.js`, localStorage, shared by player + feed card), then pause + SignupPrompt kind `podcast`; resumes at the same second after sign-in (in page, or `?resume=1` after an OAuth reload). Free accounts are never walled (MembershipWall OPEN).
+- Same player as music (`MediaContext`, track `type: 'podcast'`): -15 / +30, position saved per episode, stops at the end. Analytics: `custom` events `podcast_play` / `podcast_listen`.
+- vercel.json: the sandbox CSP covers only the raw podcast files, never the pages. Tests: `lib/podcast.test.jsx`.
+
 ### 2026-12-21 - The Homies React sign-in bridge (react.thehomies.app)
 - `/react-login` = `AskLoginPage target="react"` (same join gate + 60 s handoff code as /ask-login; redirect only to the fixed origins in `TARGETS`), `askReturn` PATH_RE accepts both. `/react` (`pages/ReactRedirect.jsx`) -> https://react.thehomies.app (keeps `?share=`). "Send Mwosa a video" in the Sidebar primary group + chat ChannelSidebar. React app = repo homies-intros (Railway): owner account (sub in OWNER_SUBS) gets the owner feed, everyone else can send links (10/day) that land in his Requests tab.
 

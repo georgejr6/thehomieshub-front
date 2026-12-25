@@ -1,6 +1,8 @@
 import React, { useRef, useState, useEffect, useCallback, useMemo } from 'react';
 import VerticalVideo from '@/components/VerticalVideo';
 import MusicFeedCard from '@/components/music/MusicFeedCard';
+import PodcastFeedCard from '@/components/podcast/PodcastFeedCard';
+import { usePodcast } from '@/lib/podcast';
 import SpacesFeedCards from '@/components/spaces/SpacesFeedCards';
 import { useLiveSpacesFeed } from '@/hooks/useLiveSpacesNow';
 import { useVideoPlaybackDisabled } from '@/lib/videoPlaybackStatus';
@@ -8,6 +10,8 @@ import { MerchReelCard, useMerchReelProducts, merchReelsLeft, FEED_EVERY } from 
 
 // How many posts from the end before we append more
 const REFILL_THRESHOLD = 3;
+// Podcast cards: newest episode first, one card per episode, this many posts apart
+const PODCAST_EVERY = 15;
 
 // Shuffle an array (Fisher-Yates)
 function shuffle(arr) {
@@ -30,7 +34,7 @@ function wrapPosts(posts, loopIndex) {
 
 // onNeedMore (optional, For You): async () => posts[] | null, the next ranked page. null/empty
 // falls back to the old reshuffled loop of `posts`.
-const VerticalVideoFeed = ({ posts, onLoginRequest, aspectRatio, onTopChange, initialIndex = 0, merch = false, spaces = false, onNeedMore }) => {
+const VerticalVideoFeed = ({ posts, onLoginRequest, aspectRatio, onTopChange, initialIndex = 0, merch = false, spaces = false, podcast = false, onNeedMore }) => {
   const playbackDisabled = useVideoPlaybackDisabled();
   const containerRef = useRef(null);
   const [visibleIndex, setVisibleIndex] = useState(initialIndex);
@@ -65,18 +69,27 @@ const VerticalVideoFeed = ({ posts, onLoginRequest, aspectRatio, onTopChange, in
     if (!spaces || spacesSlot != null || !(spacesFeed.live.length || spacesFeed.replays.length)) return;
     setSpacesSlot(Math.max(3, visibleIndexRef.current + 3));
   }, [spaces, spacesSlot, spacesFeed]);
+  // Podcast cards (podcast prop, For You only). First slot fixed ahead of the viewer.
+  const { episodes } = usePodcast(podcast);
+  const [podcastSlot, setPodcastSlot] = useState(null);
+  useEffect(() => {
+    if (!podcast || podcastSlot != null || !episodes.length) return;
+    setPodcastSlot(Math.max(5, visibleIndexRef.current + 5));
+  }, [podcast, podcastSlot, episodes]);
   const displayItems = useMemo(() => {
-    if (!merchSlots && spacesSlot == null) return items;
+    if (!merchSlots && spacesSlot == null && podcastSlot == null) return items;
     const out = [];
     items.forEach((it, i) => {
       out.push(it);
       if (spacesSlot === i + 1) out.push({ post: { type: 'spaces', id: 'spaces-card' }, instanceKey: 'spaces-card' });
+      const p = podcastSlot != null && i + 1 >= podcastSlot && (i + 1 - podcastSlot) % PODCAST_EVERY === 0 ? episodes[(i + 1 - podcastSlot) / PODCAST_EVERY] : null;
+      if (p) out.push({ post: { type: 'podcast', id: `podcast-${p.slug}`, episode: p }, instanceKey: `podcast-${p.slug}` });
       const k = merchSlots ? merchSlots.indexOf(i + 1) : -1;
       const product = k >= 0 ? merchProducts[k] : null;
       if (product && !merchHidden.has(product.slug)) out.push({ post: { type: 'merch', id: `merch-${product.slug}`, product }, instanceKey: `merch-${k}-${product.slug}` });
     });
     return out;
-  }, [items, merchSlots, merchProducts, merchHidden, spacesSlot]);
+  }, [items, merchSlots, merchProducts, merchHidden, spacesSlot, podcastSlot, episodes]);
   const hideMerch = useCallback((slug) => setMerchHidden((prev) => new Set(prev).add(slug)), []);
 
   // Scroll to initialIndex once the feed container has mounted (it only
@@ -189,6 +202,8 @@ const VerticalVideoFeed = ({ posts, onLoginRequest, aspectRatio, onTopChange, in
     >
       {displayItems.map(({ post, instanceKey }, index) => post.type === 'spaces' ? (
         <SpacesFeedCards key={instanceKey} live={spacesFeed.live} replays={spacesFeed.replays} index={index} />
+      ) : post.type === 'podcast' ? (
+        <PodcastFeedCard key={instanceKey} episode={post.episode} index={index} isVisible={index === visibleIndex} />
       ) : post.type === 'merch' ? (
         <MerchReelCard
           key={instanceKey}

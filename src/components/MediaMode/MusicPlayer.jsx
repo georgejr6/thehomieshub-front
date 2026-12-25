@@ -9,16 +9,27 @@ import { Slider } from '@/components/ui/slider';
 import { useMedia } from '@/contexts/MediaContext';
 import { trackEvent } from '@/lib/tracker';
 import { musicApi } from '@/lib/digitvlApi';
+import { useNavigate } from 'react-router-dom';
+import { episodePath, fmtClock, isPodcast } from '@/lib/podcast';
 import LicenseModal from './LicenseModal';
 
 const MusicPlayer = () => {
   const {
     audioRef, currentTrack, isPlaying, isLoading,
     volume, isMuted, setVolume, setIsMuted,
-    togglePlay, seek, skipForward, skipBack, fmtTime,
+    togglePlay, seek, skipForward, skipBack, fmtTime: fmtSong,
     isLiked, toggleLike, exitMediaMode, closePlayer, hasEnteredMediaMode, currentVideo,
     repeatOne, toggleRepeat,
   } = useMedia();
+
+  // A podcast episode plays in this same bar: back 15 s / forward 30 s instead
+  // of previous / next song, hours in the clock, no like / loop / license.
+  const navigate = useNavigate();
+  const pod = isPodcast(currentTrack);
+  const phoneHide = pod ? 'max-sm:hidden' : ''; // phones have volume keys; keeps the podcast bar readable
+  const fmtTime = pod ? fmtClock : fmtSong;
+  const backLabel = pod ? 'Back 15 seconds' : 'Previous song';
+  const forwardLabel = pod ? 'Forward 30 seconds' : 'Next song';
 
   // Playback position is tracked HERE (not in the media context) so the ~4×/sec
   // ticks re-render only this bar, never the media card grid. Source of truth =
@@ -30,7 +41,7 @@ const MusicPlayer = () => {
   // Accumulate ACTUAL time played for the current track (ignoring seeks) and
   // emit a `music_listen` event when the track changes or the tab hides. This is
   // what powers "how long did each person listen" in the admin song analytics.
-  const measuredRef = useRef({ id: null, title: null, ms: 0 });
+  const measuredRef = useRef({ id: null, title: null, ms: 0, pod: false });
   // Signed-out 30s preview: show 0:30 as the length and stop exactly there
   // (the ended handler in MediaContext then shows the sign-up prompt). A ref,
   // because the same track id reloads as the full song after signing in.
@@ -40,7 +51,8 @@ const MusicPlayer = () => {
   const flushListen = useCallback(() => {
     const m = measuredRef.current;
     if (m.id && m.ms >= 3000) {
-      trackEvent('music_listen', { target: { kind: 'music', id: m.id, title: m.title }, durationMs: Math.round(m.ms) });
+      if (m.pod) trackEvent('custom', { meta: { action: 'podcast_listen' }, target: { kind: 'podcast', id: m.id, title: m.title }, durationMs: Math.round(m.ms) });
+      else trackEvent('music_listen', { target: { kind: 'music', id: m.id, title: m.title }, durationMs: Math.round(m.ms) });
     }
     m.ms = 0;
   }, []);
@@ -88,7 +100,7 @@ const MusicPlayer = () => {
   // the new one. Also reset the position readout.
   useEffect(() => {
     flushListen();
-    measuredRef.current = { id: currentTrack?.id || null, title: currentTrack?.title || null, ms: 0 };
+    measuredRef.current = { id: (pod ? currentTrack.slug : currentTrack?.id) || null, title: currentTrack?.title || null, ms: 0, pod };
     lastTRef.current = 0;
     setCurrentTime(0); setDuration(0);
   }, [currentTrack?.id]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -112,7 +124,7 @@ const MusicPlayer = () => {
     let cancelled = false;
     setListing(null);
     const id = currentTrack?.id;
-    if (id) musicApi.getListing(id).then((l) => { if (!cancelled) setListing(l); });
+    if (id && !pod) musicApi.getListing(id).then((l) => { if (!cancelled) setListing(l); });
     return () => { cancelled = true; };
   }, [currentTrack?.id]);
 
@@ -226,7 +238,7 @@ const MusicPlayer = () => {
     const origin = (typeof window !== 'undefined' && window.location.origin) || 'https://www.thehomies.app';
     // /track/<id> serves a rich OG preview (cover + title) then bounces real
     // listeners into the player at /media?track=<id>.
-    const url = `${origin}/track/${currentTrack.id}`;
+    const url = pod ? `${origin}${episodePath(currentTrack.slug)}` : `${origin}/track/${currentTrack.id}`;
     const title = `${currentTrack.title}${currentTrack.artist ? ` by ${currentTrack.artist}` : ''} · The Homies`;
     if (navigator.share) navigator.share({ title, url }).catch(() => {});
     else navigator.clipboard.writeText(url).catch(() => {});
@@ -256,8 +268,8 @@ const MusicPlayer = () => {
               <p className="text-white text-2xl font-bold truncate">{currentTrack.title}</p>
               <p className="text-gray-400 text-lg">{currentTrack.artist}</p>
               <div className="flex items-center justify-center gap-6 pt-2">
-                <button onClick={skipBack} className="text-white/70 hover:text-white transition-colors">
-                  <SkipBack className="w-6 h-6" />
+                <button onClick={skipBack} title={backLabel} aria-label={backLabel} className="text-white/70 hover:text-white transition-colors">
+                  {pod ? <span className="font-bold">-15</span> : <SkipBack className="w-6 h-6" />}
                 </button>
                 <button
                   onClick={togglePlay}
@@ -268,8 +280,8 @@ const MusicPlayer = () => {
                     : isPlaying ? <Pause className="w-6 h-6 fill-black" /> : <Play className="w-6 h-6 fill-black ml-0.5" />
                   }
                 </button>
-                <button onClick={skipForward} className="text-white/70 hover:text-white transition-colors">
-                  <SkipForward className="w-6 h-6" />
+                <button onClick={skipForward} title={forwardLabel} aria-label={forwardLabel} className="text-white/70 hover:text-white transition-colors">
+                  {pod ? <span className="font-bold">+30</span> : <SkipForward className="w-6 h-6" />}
                 </button>
               </div>
             </div>
@@ -356,7 +368,7 @@ const MusicPlayer = () => {
         {/* Mini bar */}
         <div className="bg-zinc-950/95 backdrop-blur-md border-t border-white/10 p-4">
           <div className="max-w-7xl mx-auto">
-            <div className="flex items-center justify-between gap-4">
+            <div className={`flex items-center justify-between gap-4 ${pod ? 'max-sm:flex-wrap max-sm:gap-y-3' : ''}`}>
 
               {/* Track info */}
               <div className="flex items-center gap-3 flex-1 min-w-0">
@@ -364,20 +376,20 @@ const MusicPlayer = () => {
                   className="w-14 h-14 rounded object-cover flex-shrink-0 cursor-pointer"
                   onClick={() => setIsExpanded(e => !e)}
                   onError={e => { e.target.src = `https://picsum.photos/seed/${currentTrack.id}/300/300`; }} />
-                <div className="flex flex-col min-w-0">
+                <div className={`flex flex-col min-w-0 ${pod ? 'cursor-pointer' : ''}`} onClick={pod ? () => navigate(episodePath(currentTrack.slug)) : undefined}>
                   <span className="text-white font-semibold truncate text-sm">{currentTrack.title}</span>
                   <span className="text-gray-400 text-xs truncate">{currentTrack.artist}</span>
                 </div>
-                <button onClick={() => toggleLike(currentTrack)} className="ml-2 flex-shrink-0 text-gray-400 hover:text-white transition-colors p-1">
+                {!pod && <button onClick={() => toggleLike(currentTrack)} className="ml-2 flex-shrink-0 text-gray-400 hover:text-white transition-colors p-1">
                   <Heart className={`w-5 h-5 ${isLiked(currentTrack.id) ? 'text-red-500 fill-current' : ''}`} />
-                </button>
+                </button>}
               </div>
 
               {/* Controls + progress */}
-              <div className="flex flex-col items-center gap-2 flex-1">
+              <div className={`flex flex-col items-center gap-2 flex-1 ${pod ? 'max-sm:order-last max-sm:basis-full' : ''}`}>
                 <div className="flex items-center gap-4">
-                  <button onClick={skipBack} className="text-white hover:text-gray-300 transition-colors">
-                    <SkipBack className="w-5 h-5" />
+                  <button onClick={skipBack} title={backLabel} aria-label={backLabel} className="text-white hover:text-gray-300 transition-colors">
+                    {pod ? <span className="text-xs font-bold tabular-nums">-15</span> : <SkipBack className="w-5 h-5" />}
                   </button>
                   <button
                     onClick={togglePlay}
@@ -390,33 +402,33 @@ const MusicPlayer = () => {
                         : <Play  className="w-5 h-5 fill-black ml-0.5" />
                     }
                   </button>
-                  <button onClick={skipForward} className="text-white hover:text-gray-300 transition-colors">
-                    <SkipForward className="w-5 h-5" />
+                  <button onClick={skipForward} title={forwardLabel} aria-label={forwardLabel} className="text-white hover:text-gray-300 transition-colors">
+                    {pod ? <span className="text-xs font-bold tabular-nums">+30</span> : <SkipForward className="w-5 h-5" />}
                   </button>
-                  <button onClick={toggleRepeat}
+                  {!pod && <button onClick={toggleRepeat}
                     className={`transition-colors ${repeatOne ? 'text-primary' : 'text-gray-400 hover:text-white'}`}
                     title={repeatOne ? 'Looping this song' : 'Loop this song'}>
                     <Repeat className="w-4 h-4" />
-                  </button>
+                  </button>}
                 </div>
                 <div className="flex items-center gap-2 w-full max-w-md">
-                  <span className="text-xs text-gray-400 w-8 text-right">{fmtTime(currentTime)}</span>
+                  <span className={`text-xs text-gray-400 text-right ${pod ? 'w-12' : 'w-8'}`}>{fmtTime(currentTime)}</span>
                   <Slider value={[currentTime]} onValueChange={seek} max={duration || 100} step={1} className="flex-1" />
-                  <span className="text-xs text-gray-400 w-8">{fmtTime(duration)}</span>
+                  <span className={`text-xs text-gray-400 ${pod ? 'w-12' : 'w-8'}`}>{fmtTime(duration)}</span>
                 </div>
               </div>
 
               {/* Volume + viz + exit */}
-              <div className="flex items-center gap-3 flex-1 justify-end min-w-0">
+              <div className={`flex items-center gap-3 justify-end min-w-0 ${pod ? 'sm:flex-1' : 'flex-1'}`}>
                 <button onClick={() => setVizMode(v => !v)}
-                  className={`p-2 rounded transition-colors ${vizMode ? 'text-cyan-400' : 'text-gray-400 hover:text-white'}`}
+                  className={`p-2 rounded transition-colors ${phoneHide} ${vizMode ? 'text-cyan-400' : 'text-gray-400 hover:text-white'}`}
                   title="Visualizer">
                   <Activity className="w-4 h-4" />
                 </button>
-                <button onClick={() => setIsMuted(m => !m)} className="text-white hover:text-gray-300 transition-colors">
+                <button onClick={() => setIsMuted(m => !m)} className={`${phoneHide} text-white hover:text-gray-300 transition-colors`}>
                   {isMuted || volume[0] === 0 ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
                 </button>
-                <Slider value={isMuted ? [0] : volume} onValueChange={setVolume} max={100} step={1} className="w-24" />
+                <Slider value={isMuted ? [0] : volume} onValueChange={setVolume} max={100} step={1} className={`w-24 ${phoneHide}`} />
                 <button onClick={() => setIsExpanded(e => !e)} className="text-white hover:text-gray-300 transition-colors">
                   {isExpanded ? <ChevronDown className="w-5 h-5" /> : <ChevronUp className="w-5 h-5" />}
                 </button>

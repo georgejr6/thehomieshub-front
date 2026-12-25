@@ -7,7 +7,7 @@ import { useAuth } from '@/contexts/AuthContext';
 // One bottom sheet for every "preview ended" moment (8s video teaser, 60s
 // sample, 30s song preview). Anything can open it:
 //   window.dispatchEvent(new CustomEvent('hh:signup-prompt', { detail: {
-//     kind: 'video' | 'music', title, cover, redirect: '/watch/<id>' } }))
+//     kind: 'video' | 'music' | 'podcast', title, cover, redirect: '/watch/<id>' } }))
 // Signed out → free sign-up / sign-in, and after auth they land back on
 // `redirect` (App.jsx post_auth_redirect). Signed in (free) → membership.
 export const openSignupPrompt = (detail) => window.dispatchEvent(new CustomEvent('hh:signup-prompt', { detail }));
@@ -56,7 +56,8 @@ export default function SignupPrompt({ onLoginRequest }) {
 
   const close = () => setPrompt(null);
   const auth = (tab) => { const redirect = prompt?.redirect; close(); onLoginRequest?.({ tab, redirect }); };
-  const isMusic = prompt?.kind === 'music';
+  const isPodcast = prompt?.kind === 'podcast';
+  const isMusic = prompt?.kind === 'music' || isPodcast; // listening, square cover
   const members = !!user; // a signed-in viewer only sees this for members-only videos
 
   return (
@@ -100,7 +101,7 @@ export default function SignupPrompt({ onLoginRequest }) {
               <>
                 <h2 id="signup-prompt-title" className="text-2xl font-extrabold text-white">{isMusic ? 'Keep listening' : 'Keep watching'}</h2>
                 <p className="mt-2 text-sm text-white/60">
-                  {isMusic ? 'Create a free account to hear the whole song, save it and comment.' : 'Create a free account to keep scrolling the feed, like and comment.'} It takes a few seconds.
+                  {isPodcast ? 'Sign in with a free account to hear the rest. It picks up right where you left off.' : isMusic ? 'Create a free account to hear the whole song, save it and comment.' : 'Create a free account to keep scrolling the feed, like and comment.'} It takes a few seconds.
                 </p>
                 <button type="button" onClick={() => auth('signup')} className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#F0B94D] py-3.5 text-base font-bold text-black active:scale-[0.99]">
                   <UserPlus className="h-5 w-5" /> Sign up free
