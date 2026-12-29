@@ -83,6 +83,7 @@ const MarketplacePage = lazyWithReload(() => import('@/pages/MarketplacePage'));
 const PurchasesPage = lazyWithReload(() => import('@/pages/PurchasesPage'));
 import BackButton from '@/components/BackButton';
 import OnboardingFlow from '@/components/OnboardingFlow';
+import PickUsernameGate from '@/components/PickUsernameGate';
 import DiscordConnectPrompt from '@/components/DiscordConnectPrompt';
 const PayPage = lazyWithReload(() => import('@/pages/PayPage'));
 const AskLoginPage = lazyWithReload(() => import('@/pages/AskLoginPage'));
@@ -762,8 +763,9 @@ const AppContent = React.memo(() => {
             isOpen={isLockedModalOpen} 
             onOpenChange={setIsLockedModalOpen}
         />
-        <OnboardingFlow isOpen={showOnboarding} onClose={stopTutorial} />
-        <DiscordConnectPrompt open={showDiscordPrompt && !showOnboarding && !location.pathname.startsWith('/chat')} onDismiss={dismissDiscordPrompt} />
+        <OnboardingFlow isOpen={showOnboarding && !user?.mustPickUsername} onClose={stopTutorial} />
+        <PickUsernameGate />
+        <DiscordConnectPrompt open={showDiscordPrompt && !showOnboarding && !user?.mustPickUsername && !location.pathname.startsWith('/chat')} onDismiss={dismissDiscordPrompt} />
         {showJoinInvite && <JoinInviteModal onClose={() => setShowJoinInvite(false)} />}
         <SignupPrompt onLoginRequest={handleLoginRequest} />
         {(location.pathname.startsWith('/chat') || location.pathname.startsWith('/live')) && <ChatUserCard onLoginRequest={handleLoginRequest} />}
