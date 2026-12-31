@@ -146,6 +146,7 @@ const HomePage = ({ onLoginRequest, isImmersiveMode, toggleImmersiveMode }) => {
                 merch
                 spaces
                 podcast
+                sponsors
                 onTopChange={(atTop) => { setIsAtTop(atTop); if (!atTop) setShowStories(false); }}
             />
         </div>
