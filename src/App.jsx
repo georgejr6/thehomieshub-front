@@ -92,6 +92,7 @@ const ClaimPage = lazyWithReload(() => import('@/pages/ClaimPage'));
 const SponsorPage = lazyWithReload(() => import('@/pages/SponsorPage'));
 const DonatePage = lazyWithReload(() => import('@/pages/DonatePage'));
 const PayXPage = lazyWithReload(() => import('@/pages/PayXPage'));
+const AdsPage = lazyWithReload(() => import('@/pages/AdsPage'));
 const SponsorGuidePage = lazyWithReload(() => import('@/pages/SponsorGuidePage'));
 const FightPoolPage = lazyWithReload(() => import('@/pages/FightPoolPage'));
 const BetsPage = lazyWithReload(() => import('@/pages/BetsPage'));
@@ -141,7 +142,7 @@ import { isLocationVerified } from '@/lib/tracker';
 // the entry point + legally-required pages so people can still learn what
 // the site is and reach required disclosures before being asked for it.
 const LOCATION_GATE_EXEMPT_PATHS = new Set([
-  '/', '/terms', '/privacy', '/community-guidelines', '/child-safety', '/support', '/appeal', '/donate', '/payx',
+  '/', '/terms', '/privacy', '/community-guidelines', '/child-safety', '/support', '/appeal', '/donate', '/payx', '/ads',
 ]);
 
 // chat.thehomies.app / community.thehomies.app / discord.thehomies.app all
@@ -379,7 +380,7 @@ const AppContent = React.memo(() => {
     if (user) return;
     let cancelled = false;
     const timer = setTimeout(() => {
-      if (cancelled || location.pathname === '/join' || location.pathname === '/my-dr-itinerary' || location.pathname === '/live' || location.pathname.startsWith('/podcast') || location.pathname === '/fight' || location.pathname === '/sponsor' || location.pathname === '/sponsor/guide' || location.pathname === '/donate' || location.pathname === '/payx' || location.pathname.startsWith('/bets')) return; // these have their own join prompts
+      if (cancelled || location.pathname === '/join' || location.pathname === '/my-dr-itinerary' || location.pathname === '/live' || location.pathname.startsWith('/podcast') || location.pathname === '/fight' || location.pathname === '/sponsor' || location.pathname === '/sponsor/guide' || location.pathname === '/donate' || location.pathname === '/payx' || location.pathname === '/ads' || location.pathname.startsWith('/bets')) return; // these have their own join prompts
       if (!isLocationVerified()) return;
       try {
         const last = Number(localStorage.getItem(JOIN_INVITE_KEY) || 0);
@@ -651,6 +652,8 @@ const AppContent = React.memo(() => {
                 <Route path="/sponsor" element={<SponsorPage />} />
                 <Route path="/donate" element={<DonatePage />} />
                 <Route path="/payx" element={<PayXPage />} />
+                {/* One-page advertiser summary; the full site is ads.thehomies.app. */}
+                <Route path="/ads" element={<AdsPage />} />
                 <Route path="/sponsor/guide" element={<SponsorGuidePage />} />
                 {/* Fight Pools: pari-mutuel USDC pools held by the HomiesPools contract, bets via x402 /bet. */}
                 <Route path="/fight" element={<FightPoolPage />} />
