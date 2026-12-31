@@ -99,6 +99,7 @@ const BetsPage = lazyWithReload(() => import('@/pages/BetsPage'));
 const ProposePoolPage = lazyWithReload(() => import('@/pages/ProposePoolPage'));
 const JudgePoolPage = lazyWithReload(() => import('@/pages/JudgePoolPage'));
 const AdminPools = lazyWithReload(() => import('@/pages/admin/AdminPools'));
+const AdminAds = lazyWithReload(() => import('@/pages/admin/AdminAds'));
 const AdminMerch = lazyWithReload(() => import('@/pages/admin/AdminMerch'));
 const AdminClipReview = lazyWithReload(() => import('@/pages/admin/AdminClipReview'));
 const ChallengePage = lazyWithReload(() => import('@/pages/ChallengePage'));
@@ -630,6 +631,7 @@ const AppContent = React.memo(() => {
             <Route path="/admin/push" element={user?.isAdmin ? <AdminRouteWrapper><AdminPushNotifications /></AdminRouteWrapper> : <Navigate to="/admin/dashboard" />} />
             <Route path="/admin/banners" element={user?.isAdmin ? <AdminRouteWrapper><AdminBanners /></AdminRouteWrapper> : <Navigate to="/admin/dashboard" />} />
             <Route path="/admin/pools" element={user?.isAdmin ? <AdminRouteWrapper><AdminPools /></AdminRouteWrapper> : <Navigate to="/admin/dashboard" />} />
+            <Route path="/admin/ads" element={user?.isAdmin ? <AdminRouteWrapper><AdminAds /></AdminRouteWrapper> : <Navigate to="/admin/dashboard" />} />
             <Route path="/admin/merch" element={user?.isAdmin ? <AdminRouteWrapper><AdminMerch /></AdminRouteWrapper> : <Navigate to="/admin/dashboard" />} />
             <Route path="/admin/clip-review" element={user?.isAdmin ? <AdminRouteWrapper><AdminClipReview /></AdminRouteWrapper> : <Navigate to="/admin/dashboard" />} />
 

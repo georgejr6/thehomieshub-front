@@ -46,6 +46,7 @@ const AdminLayout = ({ children }) => {
       items: [
         { to: '/admin/revenue', icon: Wallet, label: 'Revenue', roles: ['admin'] },
         { to: '/admin/monetization', icon: DollarSign, label: 'Monetization', roles: ['admin'] },
+        { to: '/admin/ads', icon: Megaphone, label: 'Ads', roles: ['admin'] },
         { to: '/admin/pools', icon: Trophy, label: 'Pools', roles: ['admin'] },
         { to: '/admin/merch', icon: Shirt, label: 'Merch', roles: ['admin'] },
         { to: '/admin/features', icon: Settings, label: 'Feature Control', roles: ['admin'] },

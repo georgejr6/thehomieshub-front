@@ -37,7 +37,7 @@ export default function AdsPage() {
             One ad. Three channels. {n(Math.floor(d.views30 / 10000) * 10000)}+ views a month.
           </h1>
           <p className="mt-5 max-w-md text-lg text-[#b9b0a1]">
-            Your business runs across The Homies Hub, Clips and Gaming, plus our app, Discord, podcast and socials. Packages start at $100.
+            Your business runs across The Homies Hub, Clips and Gaming, and in our app feed. Packages start at $100, and bigger ones add Discord, podcast and socials.
           </p>
           <Button className="mt-7 bg-[#ffc24a] text-[#17110a] hover:bg-[#ffd37a]" />
         </div>

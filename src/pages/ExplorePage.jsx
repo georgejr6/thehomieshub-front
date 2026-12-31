@@ -147,6 +147,7 @@ const ExplorePage = ({ onLoginRequest }) => {
                         onLoginRequest={onLoginRequest}
                         initialPostId={selectedVideo.id}
                         aspectRatio="vertical"
+                        sponsors
                       />
                     </DialogContent>
                   )}

@@ -7,6 +7,7 @@ import SpacesFeedCards from '@/components/spaces/SpacesFeedCards';
 import { useLiveSpacesFeed } from '@/hooks/useLiveSpacesNow';
 import { useVideoPlaybackDisabled } from '@/lib/videoPlaybackStatus';
 import { MerchReelCard, useMerchReelProducts, merchReelsLeft, FEED_EVERY } from '@/components/merch/MerchReel';
+import SponsorFeedCard, { useFeedAds, adAfter } from '@/components/ads/SponsorFeedCard';
 
 // How many posts from the end before we append more
 const REFILL_THRESHOLD = 3;
@@ -34,7 +35,7 @@ function wrapPosts(posts, loopIndex) {
 
 // onNeedMore (optional, For You): async () => posts[] | null, the next ranked page. null/empty
 // falls back to the old reshuffled loop of `posts`.
-const VerticalVideoFeed = ({ posts, onLoginRequest, aspectRatio, onTopChange, initialIndex = 0, merch = false, spaces = false, podcast = false, onNeedMore }) => {
+const VerticalVideoFeed = ({ posts, onLoginRequest, aspectRatio, onTopChange, initialIndex = 0, merch = false, spaces = false, podcast = false, sponsors = false, onNeedMore }) => {
   const playbackDisabled = useVideoPlaybackDisabled();
   const containerRef = useRef(null);
   const [visibleIndex, setVisibleIndex] = useState(initialIndex);
@@ -76,11 +77,21 @@ const VerticalVideoFeed = ({ posts, onLoginRequest, aspectRatio, onTopChange, in
     if (!podcast || podcastSlot != null || !episodes.length) return;
     setPodcastSlot(Math.max(5, visibleIndexRef.current + 5));
   }, [podcast, podcastSlot, episodes]);
+  // Sponsor ads (sponsors prop). Slots stay ahead of a viewer who already scrolled.
+  const feedAds = useFeedAds(sponsors);
+  const [adsFrom, setAdsFrom] = useState(null);
+  useEffect(() => {
+    if (!feedAds || adsFrom != null) return;
+    const at = visibleIndexRef.current;
+    setAdsFrom(at === 0 ? 0 : at + 2);
+    if (at === 0 && feedAds.first) requestAnimationFrame(() => containerRef.current?.scrollTo({ top: 0, behavior: 'instant' }));
+  }, [feedAds, adsFrom]);
   const displayItems = useMemo(() => {
-    if (!merchSlots && spacesSlot == null && podcastSlot == null) return items;
-    const out = [];
+    const ad = (count) => { const a = adsFrom == null ? null : adAfter(feedAds, count, adsFrom); return a ? [{ post: { type: 'sponsor', id: `sponsor-${a.id}`, ad: a }, instanceKey: `sponsor-${count}` }] : []; };
+    if (adsFrom == null && !merchSlots && spacesSlot == null && podcastSlot == null) return items;
+    const out = [...ad(0)];
     items.forEach((it, i) => {
-      out.push(it);
+      out.push(it, ...ad(i + 1));
       if (spacesSlot === i + 1) out.push({ post: { type: 'spaces', id: 'spaces-card' }, instanceKey: 'spaces-card' });
       const p = podcastSlot != null && i + 1 >= podcastSlot && (i + 1 - podcastSlot) % PODCAST_EVERY === 0 ? episodes[(i + 1 - podcastSlot) / PODCAST_EVERY] : null;
       if (p) out.push({ post: { type: 'podcast', id: `podcast-${p.slug}`, episode: p }, instanceKey: `podcast-${p.slug}` });
@@ -89,7 +100,7 @@ const VerticalVideoFeed = ({ posts, onLoginRequest, aspectRatio, onTopChange, in
       if (product && !merchHidden.has(product.slug)) out.push({ post: { type: 'merch', id: `merch-${product.slug}`, product }, instanceKey: `merch-${k}-${product.slug}` });
     });
     return out;
-  }, [items, merchSlots, merchProducts, merchHidden, spacesSlot, podcastSlot, episodes]);
+  }, [items, merchSlots, merchProducts, merchHidden, spacesSlot, podcastSlot, episodes, feedAds, adsFrom]);
   const hideMerch = useCallback((slug) => setMerchHidden((prev) => new Set(prev).add(slug)), []);
 
   // Scroll to initialIndex once the feed container has mounted (it only
@@ -197,11 +208,13 @@ const VerticalVideoFeed = ({ posts, onLoginRequest, aspectRatio, onTopChange, in
   return (
     <div
       ref={containerRef}
-      className="h-[100svh] w-full overflow-y-scroll snap-y snap-mandatory bg-black [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+      className="h-[100svh] w-full overflow-y-scroll snap-y snap-mandatory bg-black [overflow-anchor:none] [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
       style={{ scrollBehavior: 'smooth' }}
     >
       {displayItems.map(({ post, instanceKey }, index) => post.type === 'spaces' ? (
         <SpacesFeedCards key={instanceKey} live={spacesFeed.live} replays={spacesFeed.replays} index={index} />
+      ) : post.type === 'sponsor' ? (
+        <SponsorFeedCard key={instanceKey} ad={post.ad} index={index} isVisible={index === visibleIndex} />
       ) : post.type === 'podcast' ? (
         <PodcastFeedCard key={instanceKey} episode={post.episode} index={index} isVisible={index === visibleIndex} />
       ) : post.type === 'merch' ? (
