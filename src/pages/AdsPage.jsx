@@ -18,7 +18,7 @@ export default function AdsPage() {
   useEffect(() => {
     let alive = true;
     fetch(`${SITE}/api/network`).then((r) => (r.ok ? r.json() : Promise.reject())).then((x) => {
-      if (alive && x?.d30?.views && x?.d90?.hours) setD({ views30: x.d30.views, hours90: x.d90.hours, us: x.us, men: x.men2554 });
+      if (alive && x?.d30?.views && x?.d90?.hours) setD({ views30: x.d30.views, hours90: x.d90.hours, us: x.us, men: x.men2554, imp: x.impressions?.total || 0 });
     }).catch(() => {});
     return () => { alive = false; };
   }, []);
@@ -44,6 +44,13 @@ export default function AdsPage() {
         <img src="/ads-host.webp" alt="Mwosa, host of The Homies" width="720" height="720" className="mx-auto w-full max-w-md" />
       </div>
       <div className="bg-white text-[#17110a]">
+        {d.imp > 0 && (
+          <div className="mx-auto max-w-6xl px-5 pt-9">
+            <h2 className="text-xl font-bold">Impressions across the network</h2>
+            <p className="leading-[1.1]" style={{ ...display, fontSize: 'clamp(64px, 14vw, 190px)' }}>{n(d.imp)}</p>
+            <p className="text-[17px]">Every time our content has been shown, all platforms combined</p>
+          </div>
+        )}
         <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-5 py-9 md:grid-cols-4">
           {facts.map(([value, label]) => (
             <div key={label} className="flex flex-col-reverse justify-end">
