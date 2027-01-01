@@ -27,7 +27,7 @@ export default function AdsPage() {
     <div className="min-h-screen bg-[#0b0a09] text-[#f7f3ea]">
       <Helmet>
         <title>Advertise with The Homies</title>
-        <meta name="description" content="Put your business in front of The Homies Hub Network: three YouTube channels plus the app, Discord, podcast and socials. From $100." />
+        <meta name="description" content="Put your business in front of The Homies Hub Network: three YouTube channels plus the app, website, members chat, podcast and emails. From $100." />
         <link rel="canonical" href="https://www.thehomies.app/ads" />
       </Helmet>
       <style>{'@font-face{font-family:"Anton Ads";src:url(/fonts/anton-latin-400-normal.woff2) format("woff2");font-display:swap}'}</style>
@@ -37,7 +37,7 @@ export default function AdsPage() {
             One ad. Three channels. {n(Math.floor(d.views30 / 10000) * 10000)}+ views a month.
           </h1>
           <p className="mt-5 max-w-md text-lg text-[#b9b0a1]">
-            Your business runs across The Homies Hub, Clips and Gaming, and in our app feed. Packages start at $100, and bigger ones add Discord, podcast and socials.
+            Your business runs across The Homies Hub, Clips and Gaming, and in our app feed. Packages start at $100, and bigger ones add our website, members chat, podcast, emails and socials.
           </p>
           <Button className="mt-7 bg-[#D2B069] text-[#17110a] hover:bg-[#E4C686]" />
         </div>

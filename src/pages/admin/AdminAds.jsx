@@ -20,6 +20,9 @@ function AdRow({ ad, change, busy }) {
         <div><p className="font-semibold">{ad.brand}</p><p className="text-sm text-white/60">{ended ? 'Ended' : ad.active ? 'Showing' : 'Off'} · {ad.seen.toLocaleString()} views · {ad.clicks.toLocaleString()} taps</p></div>
         <Button variant="outline" size="sm" disabled={busy} onClick={() => change({ action: 'save', id: ad.id, active: !ad.active })}>{ad.active ? 'Turn off' : 'Turn on'}</Button>
       </div>
+      <div className="mt-2 flex flex-wrap gap-x-5">
+        {(ad.spots || []).map((s) => <Check key={s.key} label={`${s.label} (${s.seen.toLocaleString()} / ${s.clicks.toLocaleString()})`} checked={s.on} onChange={(on) => !busy && change({ action: 'save', id: ad.id, spots: ad.spots.filter((x) => (x.key === s.key ? on : x.on)).map((x) => x.key) })} />)}
+      </div>
       <div className="mt-3 grid gap-2 sm:grid-cols-[1fr_1fr_auto]">
         <Input aria-label={`Line for ${ad.brand}`} value={line} maxLength={90} onChange={(e) => setLine(e.target.value)} />
         <Input aria-label={`Where a tap goes for ${ad.brand}`} value={url} onChange={(e) => setUrl(e.target.value)} />
@@ -50,7 +53,7 @@ export default function AdminAds() {
   return (
     <div className="max-w-4xl space-y-6 p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div><h1 className="text-3xl font-black">Ads</h1><p className="text-white/60">Sponsor ads in the short video feed.</p></div>
+        <div><h1 className="text-3xl font-black">Ads</h1><p className="text-white/60">Sponsor ads across thehomies.app: feed, banner, chat and emails.</p></div>
         <Button onClick={openDesk}><ExternalLink className="mr-2 h-4 w-4" />Open the full ads desk</Button>
       </div>
       {error && <p role="alert" className="text-red-400">{error}</p>}
@@ -58,6 +61,7 @@ export default function AdminAds() {
       {data && form && (
         <>
           <section className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+            {[['banner', 'Show the banner across thehomies.app'], ['chat', 'Show the sponsor spot in Homies Chat'], ['email', 'Put a sponsor in member emails']].map(([k, label]) => <Check key={k} label={label} checked={!!form[k]} onChange={(v) => setForm({ ...form, [k]: v })} />)}
             <Check label="Show ads in the feed" checked={form.on} onChange={(on) => setForm({ ...form, on })} />
             <Check label="Always make an ad the first thing people see" checked={form.first} onChange={(first) => setForm({ ...form, first })} />
             <label className="mt-2 flex items-center gap-3">Show an ad after every <Input type="number" min={2} max={50} className="w-20" value={form.every} onChange={(e) => setForm({ ...form, every: e.target.value })} /> videos</label>
@@ -70,7 +74,7 @@ export default function AdminAds() {
               {[['brand', 'Name'], ['line', 'Line'], ['url', 'Where a tap goes']].map(([k, label]) => <Input key={k} aria-label={label} placeholder={label} value={fresh[k]} onChange={(e) => setFresh({ ...fresh, [k]: e.target.value })} />)}
               <Button disabled={busy} onClick={async () => { if (await change({ action: 'save', ...fresh })) setFresh({ brand: '', line: '', url: '' }); }}>Add ad</Button>
             </div>
-            <p className="mt-3 text-sm text-white/60">Upload a video, picture or logo from the full ads desk.</p>
+            <p className="mt-3 text-sm text-white/60">The numbers are times shown / clicks. Upload a video, picture, logo or podcast read from the full ads desk.</p>
           </section>
         </>
       )}
