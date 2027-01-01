@@ -146,9 +146,16 @@ function stripShellMeta(shell) {
     .replace(/<!--\s*(Open Graph|Twitter \/ X)\s*-->\s*/gi, '');
 }
 
-function spaPage(shell, meta, rootHtml) {
+// The static text inside #root is for crawlers and no-JS visitors. With JS on it used to flash on every
+// load until React replaced it, so hide it while the app boots (gold ring only if that takes > 0.5 s).
+// If the app hasn't taken over after 10 s, the text is shown again.
+const BOOT_HEAD = `<script>document.documentElement.classList.add('booting');setTimeout(function(){document.documentElement.classList.remove('booting')},10000)</script>
+    <style>html.booting,html.booting body{background:#0d0d0d}#root>.boot-ring{display:none}html.booting #root>main[data-seo]{display:none}html.booting #root>.boot-ring{display:block;position:fixed;top:50%;left:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;border:3px solid rgba(210,176,105,.2);border-top-color:#D2B069;opacity:0;animation:boot-in .2s .5s forwards,boot-spin .9s linear infinite}@keyframes boot-in{to{opacity:1}}@keyframes boot-spin{to{transform:rotate(360deg)}}</style>`;
+
+function spaPage(shell, meta, staticHtml) {
+  const rootHtml = `<div class="boot-ring" aria-hidden="true"></div>${staticHtml}`;
   let html = stripShellMeta(shell);
-  html = html.replace('</head>', `    ${headTags(meta)}\n  </head>`);
+  html = html.replace('</head>', `    ${BOOT_HEAD}\n    ${headTags(meta)}\n  </head>`);
   html = html.replace('<div id="root"></div>', `<div id="root">${rootHtml}</div>`);
   if (!html.includes(`<div id="root">${rootHtml.slice(0, 20)}`)) throw new Error('root placeholder not found in shell');
   return html;
@@ -185,7 +192,7 @@ function write(rel, content) {
 }
 
 function homeRoot(st) {
-  return `<main style="max-width:820px;margin:0 auto;padding:32px 16px;font-family:system-ui,sans-serif;color:#f4f1ea;background:#0b0b0e">
+  return `<main data-seo style="max-width:820px;margin:0 auto;padding:32px 16px;font-family:system-ui,sans-serif;color:#f4f1ea;background:#0b0b0e">
 <h1>${esc(HOME.h1)}</h1>
 <p>${esc(HOME.lead)}</p>
 <p><a href="/join">Join the chat</a> &middot; <a href="/browse">Browse clips</a> &middot; <a href="/shop">Shop merch</a> &middot; <a href="/community-chat-and-membership">Memberships</a></p>
@@ -205,7 +212,7 @@ function homeRoot(st) {
 }
 
 function shopRoot(st) {
-  return `<main style="max-width:1000px;margin:0 auto;padding:32px 16px;font-family:system-ui,sans-serif;color:#f4f1ea;background:#0b0b0e">
+  return `<main data-seo style="max-width:1000px;margin:0 auto;padding:32px 16px;font-family:system-ui,sans-serif;color:#f4f1ea;background:#0b0b0e">
 <h1>${esc(SHOP_PAGE.h1)}</h1>
 <p>${esc(SHOP_PAGE.lead)}</p>
 <p><a href="/shop/design">Design your own</a> &middot; <a href="/streetwear-merch">Merch guide</a> &middot; <a href="/shop/orders">My orders</a></p>
