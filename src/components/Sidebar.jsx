@@ -57,7 +57,7 @@ const NavItem = ({ to, icon: Icon, label, isCollapsed, featureKey, onClick, live
   }
 
   return (
-    <NavLink to={to} onClick={onClick} onMouseEnter={onIntent} onFocus={onIntent} onTouchStart={onIntent}>
+    <NavLink to={to} aria-label={label} title={isCollapsed ? label : undefined} onClick={onClick} onMouseEnter={onIntent} onFocus={onIntent} onTouchStart={onIntent}>
       <motion.div
         className={cn(
           "flex items-center w-full h-12 px-4 rounded-lg cursor-pointer transition-colors",
@@ -303,7 +303,7 @@ const Sidebar = ({ isMobileOpen, onMobileClose, isCollapsed, setIsCollapsed, onP
         {isMobile && (
             <div className="flex justify-between items-center p-4 border-b">
                  <img src="/logo.png" alt="The Homies Hub" className="h-8 w-auto object-contain" />
-                <Button variant="ghost" size="icon" onClick={onMobileClose}>
+                <Button variant="ghost" size="icon" aria-label="Close menu" onClick={onMobileClose}>
                     <X className="h-6 w-6" />
                 </Button>
             </div>
@@ -408,7 +408,7 @@ const Sidebar = ({ isMobileOpen, onMobileClose, isCollapsed, setIsCollapsed, onP
                     {!isCollapsed && <span className="font-medium">Immersive Mode</span>}
                 </Button>
                 
-                <Button variant="ghost" className="w-full justify-start text-muted-foreground hover:text-accent-foreground" onClick={() => setIsCollapsed(!isCollapsed)}>
+                <Button variant="ghost" className="w-full justify-start text-muted-foreground hover:text-accent-foreground" aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'} onClick={() => setIsCollapsed(!isCollapsed)}>
                     {isCollapsed ? <PanelRight className="h-6 w-6 mx-auto" /> : <div className="flex items-center"><PanelLeft className="mr-4 h-6 w-6" /><span>Collapse Sidebar</span></div>}
                 </Button>
             </div>

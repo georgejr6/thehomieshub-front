@@ -43,9 +43,9 @@ function AlertsFeed() {
     <GlassPanel className="p-5">
       <SectionTitle sub="New members, watched-visitor returns, and pending applications.">Recent activity</SectionTitle>
       {alerts === null ? (
-        <div className="flex justify-center py-8"><Loader2 className="w-6 h-6 animate-spin text-white/40" /></div>
+        <div className="flex justify-center py-8"><Loader2 className="w-6 h-6 animate-spin text-white/55" /></div>
       ) : alerts.length === 0 ? (
-        <p className="text-white/40 text-sm py-6 text-center">Nothing new right now.</p>
+        <p className="text-white/55 text-sm py-6 text-center">Nothing new right now.</p>
       ) : (
         <div className="space-y-1.5 max-h-96 overflow-y-auto">
           {alerts.map((a, i) => {
@@ -55,9 +55,9 @@ function AlertsFeed() {
                 <span className="w-8 h-8 rounded-lg bg-white/[0.06] flex items-center justify-center flex-shrink-0"><Icon className="w-4 h-4 text-white/60" /></span>
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-medium truncate">{a.title}</p>
-                  <p className="text-xs text-white/45 truncate">{a.detail}</p>
+                  <p className="text-xs text-white/55 truncate">{a.detail}</p>
                 </div>
-                <span className="text-xs text-white/35 flex-shrink-0">{timeAgo(a.ts)}</span>
+                <span className="text-xs text-white/55 flex-shrink-0">{timeAgo(a.ts)}</span>
               </div>
             );
           })}
@@ -227,33 +227,33 @@ const LiveSnapshot = ({ onOpenAnalytics }) => {
 
       <div className="grid sm:grid-cols-2 gap-3">
         <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
-          <p className="text-[10px] uppercase tracking-widest text-white/40 mb-1.5 flex items-center gap-1"><Music className="w-3 h-3" /> Top song · 7d</p>
+          <p className="text-[10px] uppercase tracking-widest text-white/55 mb-1.5 flex items-center gap-1"><Music className="w-3 h-3" /> Top song · 7d</p>
           {topSong ? (
             <>
               <p className="font-semibold truncate">{topSong.title || 'Untitled'}</p>
-              <p className="text-xs text-white/45">{topSong.plays} plays · {topSong.listeners} listeners · {fmtMs(topSong.listenMs)} listened</p>
+              <p className="text-xs text-white/55">{topSong.plays} plays · {topSong.listeners} listeners · {fmtMs(topSong.listenMs)} listened</p>
             </>
-          ) : <p className="text-sm text-white/40">No plays yet</p>}
+          ) : <p className="text-sm text-white/55">No plays yet</p>}
         </div>
         <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
-          <p className="text-[10px] uppercase tracking-widest text-white/40 mb-1.5 flex items-center gap-1"><Globe className="w-3 h-3" /> Top traffic · 30d</p>
+          <p className="text-[10px] uppercase tracking-widest text-white/55 mb-1.5 flex items-center gap-1"><Globe className="w-3 h-3" /> Top traffic · 30d</p>
           {topSource ? (
             <>
               <p className="font-semibold truncate">{topSource.source}</p>
-              <p className="text-xs text-white/45">{topSource.sessions} sessions · {topSource.visitors} visitors · {topSource.converted} signed up</p>
+              <p className="text-xs text-white/55">{topSource.sessions} sessions · {topSource.visitors} visitors · {topSource.converted} signed up</p>
             </>
-          ) : <p className="text-sm text-white/40">No traffic yet</p>}
+          ) : <p className="text-sm text-white/55">No traffic yet</p>}
         </div>
       </div>
 
       {nowPlaying.length > 0 && (
         <div className="mt-4 space-y-1.5">
-          <p className="text-[10px] uppercase tracking-widest text-white/40">Now playing</p>
+          <p className="text-[10px] uppercase tracking-widest text-white/55">Now playing</p>
           {nowPlaying.map((s) => (
             <div key={s.sessionId} className="flex items-center gap-2 text-sm">
-              <Headphones className="w-3.5 h-3.5 text-white/40 flex-shrink-0" />
+              <Headphones className="w-3.5 h-3.5 text-white/55 flex-shrink-0" />
               <span className="text-white/70 flex-shrink-0">{s.display}</span>
-              <span className="text-white/40">→</span>
+              <span className="text-white/55">→</span>
               <span className="truncate">{s.nowPlaying}</span>
             </div>
           ))}
@@ -282,7 +282,7 @@ const ActionTile = ({ icon: Icon, label, desc, onClick, accent = 'primary' }) =>
       <ArrowUpRight className="w-4 h-4 text-white/25 group-hover:text-white/70 transition-colors" />
     </div>
     <p className="font-semibold text-sm">{label}</p>
-    <p className="text-xs text-white/45 mt-0.5">{desc}</p>
+    <p className="text-xs text-white/55 mt-0.5">{desc}</p>
   </button>
 );
 
@@ -397,7 +397,7 @@ const AdminDashboard = () => {
               ['New Users · 7d', stats?.recentSignups, Users],
             ].map(([label, val, Icon]) => (
               <div key={label} className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
-                <div className="flex items-center gap-1.5 text-white/40 mb-1.5">
+                <div className="flex items-center gap-1.5 text-white/55 mb-1.5">
                   <Icon className="w-3.5 h-3.5" />
                   <span className="text-[11px] uppercase tracking-wider">{label}</span>
                 </div>

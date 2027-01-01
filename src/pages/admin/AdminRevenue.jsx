@@ -9,7 +9,7 @@ const SOURCE_ICON = { 'Video purchases': Film, 'Song licenses': Music, 'Marketpl
 
 // Tiny bar chart for the daily revenue series (values in cents).
 function RevBars({ series }) {
-  if (!series?.length) return <div className="h-32 flex items-center justify-center text-white/30 text-sm">No revenue in this window.</div>;
+  if (!series?.length) return <div className="h-32 flex items-center justify-center text-white/55 text-sm">No revenue in this window.</div>;
   const max = Math.max(...series.map(d => d.cents || 0), 1);
   return (
     <div className="h-32 flex items-end gap-0.5">
@@ -72,8 +72,8 @@ const AdminRevenue = () => {
             <p className="text-sm font-semibold">One-off revenue by source · {days}d</p>
             <InfoTip text="Marketplace shows OUR platform cut, not gross sales. Everything else is the full amount." />
           </div>
-          {loading ? <div className="h-40 flex items-center justify-center"><Loader2 className="w-6 h-6 animate-spin text-white/40" /></div>
-            : (data?.window?.bySource || []).every(s => !s.amountCents) ? <p className="text-white/40 text-sm py-10 text-center">No sales in this window.</p> : (
+          {loading ? <div className="h-40 flex items-center justify-center"><Loader2 className="w-6 h-6 animate-spin text-white/55" /></div>
+            : (data?.window?.bySource || []).every(s => !s.amountCents) ? <p className="text-white/55 text-sm py-10 text-center">No sales in this window.</p> : (
             <div className="space-y-3">
               {(data?.window?.bySource || []).map((s) => {
                 const Icon = SOURCE_ICON[s.source] || DollarSign;
@@ -81,7 +81,7 @@ const AdminRevenue = () => {
                   <div key={s.source}>
                     <div className="flex items-center justify-between text-sm mb-1">
                       <span className="flex items-center gap-2 text-white/80"><Icon className="w-4 h-4 text-white/50" />{s.source}</span>
-                      <span className="font-semibold">{money(s.amountCents)} <span className="text-white/40 text-xs">· {s.count}</span></span>
+                      <span className="font-semibold">{money(s.amountCents)} <span className="text-white/55 text-xs">· {s.count}</span></span>
                     </div>
                     <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
                       <div className="h-full bg-primary rounded-full" style={{ width: `${Math.round((s.amountCents / winMax) * 100)}%` }} />
@@ -99,14 +99,14 @@ const AdminRevenue = () => {
             <p className="text-sm font-semibold">Memberships by tier</p>
             <InfoTip text="Active subscriptions per plan and the recurring revenue each contributes (estimated from plan price)." />
           </div>
-          {loading ? <div className="h-40 flex items-center justify-center"><Loader2 className="w-6 h-6 animate-spin text-white/40" /></div>
-            : (data?.mrr?.byTier || []).length === 0 ? <p className="text-white/40 text-sm py-10 text-center">No active subscriptions.</p> : (
+          {loading ? <div className="h-40 flex items-center justify-center"><Loader2 className="w-6 h-6 animate-spin text-white/55" /></div>
+            : (data?.mrr?.byTier || []).length === 0 ? <p className="text-white/55 text-sm py-10 text-center">No active subscriptions.</p> : (
             <div className="space-y-2">
               {(data?.mrr?.byTier || []).map((t) => (
                 <div key={t.tier} className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3">
                   <div>
                     <p className="font-semibold capitalize">{t.tier}</p>
-                    <p className="text-xs text-white/45">{t.count} × {money(t.priceCents)}/mo</p>
+                    <p className="text-xs text-white/55">{t.count} × {money(t.priceCents)}/mo</p>
                   </div>
                   <p className="text-lg font-bold text-emerald-400">{money(t.mrrCents)}</p>
                 </div>
@@ -118,21 +118,21 @@ const AdminRevenue = () => {
 
       {/* revenue over time */}
       <GlassPanel className="p-5">
-        <p className="text-xs uppercase tracking-widest text-white/40 mb-3">One-off revenue per day · {days}d</p>
-        {loading ? <div className="h-32 flex items-center justify-center"><Loader2 className="w-6 h-6 animate-spin text-white/40" /></div> : <RevBars series={data?.series || []} />}
+        <p className="text-xs uppercase tracking-widest text-white/55 mb-3">One-off revenue per day · {days}d</p>
+        {loading ? <div className="h-32 flex items-center justify-center"><Loader2 className="w-6 h-6 animate-spin text-white/55" /></div> : <RevBars series={data?.series || []} />}
       </GlassPanel>
 
       {/* recent transactions */}
       <GlassPanel className="overflow-hidden">
         <p className="text-sm font-semibold px-4 py-3 border-b border-white/10">Recent transactions</p>
-        {loading ? <div className="flex justify-center py-12"><Loader2 className="h-6 w-6 animate-spin text-white/40" /></div>
-          : (data?.recent || []).length === 0 ? <p className="text-center text-white/40 py-12 text-sm">No transactions yet.</p> : (
+        {loading ? <div className="flex justify-center py-12"><Loader2 className="h-6 w-6 animate-spin text-white/55" /></div>
+          : (data?.recent || []).length === 0 ? <p className="text-center text-white/55 py-12 text-sm">No transactions yet.</p> : (
           <div className="divide-y divide-white/[0.06]">
             {(data?.recent || []).map((t, i) => (
               <div key={i} className="flex items-center gap-3 px-4 py-2.5 text-sm">
                 <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-lg bg-white/[0.06] text-white/60 w-14 text-center flex-shrink-0">{t.source}</span>
                 <span className="flex-1 truncate">{t.label}</span>
-                <span className="text-white/40 text-xs flex-shrink-0 hidden sm:block">{fmtTime(t.ts)}</span>
+                <span className="text-white/55 text-xs flex-shrink-0 hidden sm:block">{fmtTime(t.ts)}</span>
                 <span className="font-semibold text-emerald-400 flex-shrink-0 w-20 text-right">{money(t.amountCents)}</span>
               </div>
             ))}

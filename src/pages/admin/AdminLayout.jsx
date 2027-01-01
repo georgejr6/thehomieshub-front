@@ -87,7 +87,7 @@ const AdminLayout = ({ children }) => {
             if (!items.length) return null;
             return (
               <div key={group.heading}>
-                <p className="px-3 mb-1.5 text-[10px] font-bold uppercase tracking-widest text-white/30">{group.heading}</p>
+                <p className="px-3 mb-1.5 text-[10px] font-bold uppercase tracking-widest text-white/55">{group.heading}</p>
                 <div className="space-y-0.5">
                   {items.map((item) => (
                     <NavLink

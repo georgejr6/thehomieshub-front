@@ -116,14 +116,14 @@ function AudienceDialog({ item, kind, isOpen, onOpenChange }) {
               {rows.map((l, i) => (
                 <div key={i} className="flex items-center gap-3 text-sm p-2 rounded-lg border border-white/10 bg-white/[0.03]">
                   <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${l.authed ? 'bg-emerald-500/10' : 'bg-white/5'}`}>
-                    {l.authed ? <UserIcon className="w-4 h-4 text-emerald-400" /> : <Globe className="w-4 h-4 text-white/40" />}
+                    {l.authed ? <UserIcon className="w-4 h-4 text-emerald-400" /> : <Globe className="w-4 h-4 text-white/55" />}
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
                       <span className="font-semibold truncate">{l.authed ? `@${l.username || 'member'}` : 'Anonymous'}</span>
-                      <Sensitive className="font-mono text-xs text-white/40">{l.ip}</Sensitive>
+                      <Sensitive className="font-mono text-xs text-white/55">{l.ip}</Sensitive>
                     </div>
-                    <div className="flex items-center gap-3 text-xs text-white/45 mt-0.5 flex-wrap">
+                    <div className="flex items-center gap-3 text-xs text-white/55 mt-0.5 flex-wrap">
                       {kind === 'video' ? (
                         <>
                           <span className="flex items-center gap-1"><Eye className="w-3 h-3" /> {l.views} view(s)</span>
@@ -198,7 +198,7 @@ function MediaLeaderboard({ kind, days }) {
         <div className="flex items-center gap-2 px-4 py-3 border-b border-white/10">
           <BarChart3 className="w-4 h-4 text-primary" />
           <p className="text-sm font-semibold">{kind === 'video' ? 'Top videos' : 'Top songs'} · last {days} days</p>
-          <span className="text-xs text-white/40 ml-1 hidden sm:inline">click a row to see who + their IP</span>
+          <span className="text-xs text-white/55 ml-1 hidden sm:inline">click a row to see who + their IP</span>
           {rows.length > 0 && <CsvButton onClick={() => {
             const header = kind === 'video'
               ? ['Rank', 'Video', 'Kind', 'Views', 'Viewers', 'Members', 'Watch time (s)', 'Avg watch (s)', 'Last watched', 'ID']
@@ -210,14 +210,14 @@ function MediaLeaderboard({ kind, days }) {
           }} />}
         </div>
         {loading ? (
-          <div className="flex justify-center py-16"><Loader2 className="h-7 w-7 animate-spin text-white/40" /></div>
+          <div className="flex justify-center py-16"><Loader2 className="h-7 w-7 animate-spin text-white/55" /></div>
         ) : rows.length === 0 ? (
-          <p className="text-center text-white/40 py-16 text-sm">No {kind === 'video' ? 'views' : 'plays'} recorded in this window yet.</p>
+          <p className="text-center text-white/55 py-16 text-sm">No {kind === 'video' ? 'views' : 'plays'} recorded in this window yet.</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-[11px] uppercase tracking-wide text-white/40 border-b border-white/10">
+                <tr className="text-[11px] uppercase tracking-wide text-white/55 border-b border-white/10">
                   <th className="text-left font-semibold py-2.5 px-4">#</th>
                   <th className="text-left font-semibold py-2.5 px-2">{kind === 'video' ? 'Video' : 'Song'}</th>
                   <th className="text-right font-semibold py-2.5 px-3">{kind === 'video' ? 'Views' : 'Plays'}</th>
@@ -230,14 +230,14 @@ function MediaLeaderboard({ kind, days }) {
                 {rows.map((s, i) => (
                   <tr key={s._id} onClick={() => { setTarget({ id: s._id, title: s.title }); setOpen(true); }}
                     className="border-b border-white/[0.06] last:border-0 hover:bg-white/[0.04] cursor-pointer">
-                    <td className="py-2.5 px-4 text-white/40">{i + 1}</td>
+                    <td className="py-2.5 px-4 text-white/55">{i + 1}</td>
                     <td className="py-2.5 px-2 font-medium max-w-[260px] truncate">
-                      {s.title || <span className="text-white/40 font-mono text-xs">{s._id}</span>}
+                      {s.title || <span className="text-white/55 font-mono text-xs">{s._id}</span>}
                       {kind === 'video' && s.kind === 'reel' && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded bg-primary/15 text-primary">reel</span>}
                     </td>
                     <td className="py-2.5 px-3 text-right">{s[primaryCount]}</td>
                     <td className="py-2.5 px-3 text-right">
-                      {s[audienceCount]}{s.members > 0 && <span className="text-white/40 text-xs"> ({s.members} member)</span>}
+                      {s[audienceCount]}{s.members > 0 && <span className="text-white/55 text-xs"> ({s.members} member)</span>}
                     </td>
                     <td className="py-2.5 px-3 text-right text-white/50">{fmtMs(s[totalTimeKey])}</td>
                     <td className="py-2.5 px-4 text-right text-white/50">{fmtMs(s[avgTimeKey])}</td>
@@ -299,14 +299,14 @@ function TrafficSources({ days }) {
           )} />}
         </div>
         {loading ? (
-          <div className="flex justify-center py-16"><Loader2 className="h-7 w-7 animate-spin text-white/40" /></div>
+          <div className="flex justify-center py-16"><Loader2 className="h-7 w-7 animate-spin text-white/55" /></div>
         ) : !data.sources.length ? (
-          <p className="text-center text-white/40 py-16 text-sm">No traffic recorded in this window yet.</p>
+          <p className="text-center text-white/55 py-16 text-sm">No traffic recorded in this window yet.</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-[11px] uppercase tracking-wide text-white/40 border-b border-white/10">
+                <tr className="text-[11px] uppercase tracking-wide text-white/55 border-b border-white/10">
                   <th className="text-left font-semibold py-2.5 px-4">Source</th>
                   <th className="text-right font-semibold py-2.5 px-3">Sessions</th>
                   <th className="text-right font-semibold py-2.5 px-3">Visitors</th>
@@ -472,9 +472,9 @@ function AudienceProfileDialog({ visitor, isOpen, onOpenChange }) {
 
         <div className="overflow-y-auto -mx-1 px-1 space-y-4">
           {loading ? (
-            <div className="flex justify-center py-16"><Loader2 className="h-7 w-7 animate-spin text-white/40" /></div>
+            <div className="flex justify-center py-16"><Loader2 className="h-7 w-7 animate-spin text-white/55" /></div>
           ) : !data ? (
-            <p className="text-center text-sm text-white/40 py-10">No data.</p>
+            <p className="text-center text-sm text-white/55 py-10">No data.</p>
           ) : (
             <>
               {/* stat pills */}
@@ -520,7 +520,7 @@ function AudienceProfileDialog({ visitor, isOpen, onOpenChange }) {
               {/* linked accounts */}
               {(idn?.linkedAccounts?.length > 0 || idn?.ips?.length > 1) && (
                 <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
-                  <p className="text-[11px] uppercase tracking-widest text-white/40 mb-2 flex items-center gap-1"><Link2 className="w-3 h-3" /> Linked</p>
+                  <p className="text-[11px] uppercase tracking-widest text-white/55 mb-2 flex items-center gap-1"><Link2 className="w-3 h-3" /> Linked</p>
                   {idn.linkedAccounts?.length > 0 ? (
                     <div className="flex flex-wrap gap-1.5">
                       {idn.linkedAccounts.map((a) => (
@@ -538,13 +538,13 @@ function AudienceProfileDialog({ visitor, isOpen, onOpenChange }) {
               <div className="grid md:grid-cols-2 gap-3">
                 {/* songs */}
                 <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
-                  <p className="text-[11px] uppercase tracking-widest text-white/40 mb-2 flex items-center gap-1"><Music className="w-3 h-3" /> Songs they play</p>
-                  {data.songs.length === 0 ? <p className="text-sm text-white/40 py-2">No plays yet.</p> : (
+                  <p className="text-[11px] uppercase tracking-widest text-white/55 mb-2 flex items-center gap-1"><Music className="w-3 h-3" /> Songs they play</p>
+                  {data.songs.length === 0 ? <p className="text-sm text-white/55 py-2">No plays yet.</p> : (
                     <div className="space-y-1 max-h-56 overflow-y-auto">
                       {data.songs.map((s) => (
                         <div key={s._id} className="flex items-center gap-2 text-sm">
-                          <span className="flex-1 truncate">{s.title || <span className="font-mono text-xs text-white/40">{s._id}</span>}</span>
-                          <span className="text-xs text-white/45 flex-shrink-0">{s.plays}× · {fmtMs(s.listenMs)}</span>
+                          <span className="flex-1 truncate">{s.title || <span className="font-mono text-xs text-white/55">{s._id}</span>}</span>
+                          <span className="text-xs text-white/55 flex-shrink-0">{s.plays}× · {fmtMs(s.listenMs)}</span>
                         </div>
                       ))}
                     </div>
@@ -552,13 +552,13 @@ function AudienceProfileDialog({ visitor, isOpen, onOpenChange }) {
                 </div>
                 {/* videos */}
                 <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
-                  <p className="text-[11px] uppercase tracking-widest text-white/40 mb-2 flex items-center gap-1"><Film className="w-3 h-3" /> Videos they watch</p>
-                  {data.videos.length === 0 ? <p className="text-sm text-white/40 py-2">No views yet.</p> : (
+                  <p className="text-[11px] uppercase tracking-widest text-white/55 mb-2 flex items-center gap-1"><Film className="w-3 h-3" /> Videos they watch</p>
+                  {data.videos.length === 0 ? <p className="text-sm text-white/55 py-2">No views yet.</p> : (
                     <div className="space-y-1 max-h-56 overflow-y-auto">
                       {data.videos.map((v) => (
                         <div key={v._id} className="flex items-center gap-2 text-sm">
-                          <span className="flex-1 truncate">{v.title || <span className="font-mono text-xs text-white/40">{v._id}</span>}{v.kind === 'reel' && <span className="ml-1.5 text-[10px] px-1 py-0.5 rounded bg-primary/15 text-primary">reel</span>}</span>
-                          <span className="text-xs text-white/45 flex-shrink-0">{v.views}× · {fmtMs(v.watchMs)}</span>
+                          <span className="flex-1 truncate">{v.title || <span className="font-mono text-xs text-white/55">{v._id}</span>}{v.kind === 'reel' && <span className="ml-1.5 text-[10px] px-1 py-0.5 rounded bg-primary/15 text-primary">reel</span>}</span>
+                          <span className="text-xs text-white/55 flex-shrink-0">{v.views}× · {fmtMs(v.watchMs)}</span>
                         </div>
                       ))}
                     </div>
@@ -568,13 +568,13 @@ function AudienceProfileDialog({ visitor, isOpen, onOpenChange }) {
 
               {/* timeline */}
               <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
-                <p className="text-[11px] uppercase tracking-widest text-white/40 mb-2 flex items-center gap-1"><Activity className="w-3 h-3" /> Recent activity</p>
+                <p className="text-[11px] uppercase tracking-widest text-white/55 mb-2 flex items-center gap-1"><Activity className="w-3 h-3" /> Recent activity</p>
                 <div className="space-y-1 max-h-64 overflow-y-auto">
                   {data.timeline.map((e, i) => {
                     const d = describeEvent(e);
                     return (
                       <div key={i} className="flex items-center gap-2 text-xs text-white/60">
-                        <span className="text-white/40 w-24 flex-shrink-0">{fmtTime(e.ts)}</span>
+                        <span className="text-white/55 w-24 flex-shrink-0">{fmtTime(e.ts)}</span>
                         <span className="text-white/80 flex-shrink-0">{d.label}</span>
                         <span className="truncate">{d.detail}</span>
                       </div>
@@ -593,7 +593,7 @@ function AudienceProfileDialog({ visitor, isOpen, onOpenChange }) {
 // ── Mini daily bar chart (no chart lib) ───────────────────────────────────────
 const BAR_COLOR = { primary: 'bg-primary', emerald: 'bg-emerald-400', sky: 'bg-sky-400', fuchsia: 'bg-fuchsia-400' };
 function MiniBarChart({ series, dataKey, accent = 'primary', format = fmtN }) {
-  if (!series?.length) return <div className="h-32 flex items-center justify-center text-white/30 text-sm">No data in this window.</div>;
+  if (!series?.length) return <div className="h-32 flex items-center justify-center text-white/55 text-sm">No data in this window.</div>;
   const max = Math.max(...series.map(d => d[dataKey] || 0), 1);
   const color = BAR_COLOR[accent] || BAR_COLOR.primary;
   return (
@@ -617,16 +617,16 @@ function MiniBarChart({ series, dataKey, accent = 'primary', format = fmtN }) {
 function VisitorRow({ v, rank, onClick }) {
   return (
     <button onClick={onClick} className="w-full text-left flex items-center gap-3 px-4 py-2.5 hover:bg-white/[0.04] transition-colors">
-      {rank != null && <span className={`w-6 text-center text-sm font-bold flex-shrink-0 ${rank <= 3 ? 'text-primary' : 'text-white/40'}`}>{rank}</span>}
+      {rank != null && <span className={`w-6 text-center text-sm font-bold flex-shrink-0 ${rank <= 3 ? 'text-primary' : 'text-white/55'}`}>{rank}</span>}
       <span className={`w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 ${v.authed ? 'bg-emerald-500/15' : 'bg-white/[0.06]'}`}>
         {v.authed ? <UserIcon className="w-4 h-4 text-emerald-400" /> : <Globe className="w-4 h-4 text-white/50" />}
       </span>
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
           <span className="font-semibold truncate">{v.authed ? `@${v.username || 'member'}` : 'Anonymous'}</span>
-          <Sensitive className="font-mono text-xs text-white/40">{v.ip}</Sensitive>
+          <Sensitive className="font-mono text-xs text-white/55">{v.ip}</Sensitive>
         </div>
-        <div className="flex items-center gap-3 text-xs text-white/45 mt-0.5 flex-wrap">
+        <div className="flex items-center gap-3 text-xs text-white/55 mt-0.5 flex-wrap">
           <span className="flex items-center gap-1"><Headphones className="w-3 h-3" />{v.plays} plays</span>
           <span className="flex items-center gap-1"><Eye className="w-3 h-3" />{v.views} views</span>
           <span className="flex items-center gap-1"><Clock className="w-3 h-3" />{fmtMs(v.listenMs)}</span>
@@ -681,19 +681,19 @@ function MetricDetailDialog({ metric, days, visitors, isOpen, onOpenChange, onPi
             <span className="text-sm text-white/50">in the last {days} days</span>
           </div>
           <GlassPanel className="p-4">
-            <p className="text-xs uppercase tracking-widest text-white/40 mb-3">{meta.label} per day</p>
-            {loading ? <div className="h-32 flex items-center justify-center"><Loader2 className="w-6 h-6 animate-spin text-white/40" /></div>
+            <p className="text-xs uppercase tracking-widest text-white/55 mb-3">{meta.label} per day</p>
+            {loading ? <div className="h-32 flex items-center justify-center"><Loader2 className="w-6 h-6 animate-spin text-white/55" /></div>
               : <MiniBarChart series={series} dataKey={meta.key} accent={meta.accent} />}
           </GlassPanel>
           {metric === 'plays' ? (
             <GlassPanel className="overflow-hidden">
               <p className="text-sm font-semibold px-4 py-3 border-b border-white/10">Top songs</p>
-              {songs.length === 0 ? <p className="text-center text-white/40 py-10 text-sm">No plays yet.</p> : (
+              {songs.length === 0 ? <p className="text-center text-white/55 py-10 text-sm">No plays yet.</p> : (
                 <div className="divide-y divide-white/[0.06] max-h-[42vh] overflow-y-auto">
                   {songs.slice(0, 60).map((s, i) => (
                     <div key={s._id} className="flex items-center gap-3 px-4 py-2 text-sm">
-                      <span className="w-5 text-white/40 flex-shrink-0">{i + 1}</span>
-                      <span className="flex-1 truncate">{s.title || <span className="font-mono text-xs text-white/40">{s._id}</span>}</span>
+                      <span className="w-5 text-white/55 flex-shrink-0">{i + 1}</span>
+                      <span className="flex-1 truncate">{s.title || <span className="font-mono text-xs text-white/55">{s._id}</span>}</span>
                       <span className="text-white/50 flex-shrink-0">{s.plays} plays · {fmtMs(s.listenMs)}</span>
                     </div>
                   ))}
@@ -703,7 +703,7 @@ function MetricDetailDialog({ metric, days, visitors, isOpen, onOpenChange, onPi
           ) : (
             <GlassPanel className="overflow-hidden">
               <p className="text-sm font-semibold px-4 py-3 border-b border-white/10">{meta.label} ({list.length})</p>
-              {list.length === 0 ? <p className="text-center text-white/40 py-10 text-sm">Nobody yet.</p> : (
+              {list.length === 0 ? <p className="text-center text-white/55 py-10 text-sm">Nobody yet.</p> : (
                 <div className="divide-y divide-white/[0.06] max-h-[42vh] overflow-y-auto">
                   {list.map((v) => <VisitorRow key={v.key} v={v} onClick={() => onPick(v)} />)}
                 </div>
@@ -759,14 +759,14 @@ function Audience({ days, mode = 'recent' }) {
         <div className="flex items-center gap-2 px-4 py-3 border-b border-white/10">
           {superfans ? <Star className="w-4 h-4 text-primary fill-current" /> : <Users className="w-4 h-4 text-primary" />}
           <p className="text-sm font-semibold">{superfans ? 'Superfans · most listening' : 'Audience'} · last {days} days</p>
-          <span className="text-xs text-white/40 ml-1 hidden sm:inline">click anyone to see their profile</span>
+          <span className="text-xs text-white/55 ml-1 hidden sm:inline">click anyone to see their profile</span>
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search name or IP…"
             className="ml-auto bg-white/[0.04] border border-white/10 rounded-lg h-8 px-3 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-white/25 w-44" />
         </div>
         {loading ? (
-          <div className="flex justify-center py-16"><Loader2 className="h-7 w-7 animate-spin text-white/40" /></div>
+          <div className="flex justify-center py-16"><Loader2 className="h-7 w-7 animate-spin text-white/55" /></div>
         ) : filtered.length === 0 ? (
-          <p className="text-center text-white/40 py-16 text-sm">No visitors in this window yet.</p>
+          <p className="text-center text-white/55 py-16 text-sm">No visitors in this window yet.</p>
         ) : (
           <div className="divide-y divide-white/[0.06]">
             {filtered.map((v, i) => (
@@ -828,7 +828,7 @@ function GrowthView({ days }) {
           <p className="text-sm font-semibold">Mobile app vs. web · last {days} days</p>
           <InfoTip text="Classified from each visitor's raw User-Agent — the app's network requests don't look like a browser's (no Mozilla/Safari/Chrome tokens), so this works even for visitors who never signed in, using data already being collected. No app update required." />
         </div>
-        {loading ? <div className="h-24 flex items-center justify-center"><Loader2 className="w-6 h-6 animate-spin text-white/40" /></div> : (
+        {loading ? <div className="h-24 flex items-center justify-center"><Loader2 className="w-6 h-6 animate-spin text-white/55" /></div> : (
           <>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-3">
               <StatTile index={0} accent="sky" icon={Smartphone} label="iOS App" value={fmtN(platformOf('ios_app')?.sessions)} sub={`${pct(platformOf('ios_app')?.sessions, platformTotal)}% of sessions`} />
@@ -837,7 +837,7 @@ function GrowthView({ days }) {
               <StatTile index={3} accent="fuchsia" icon={UserCheck} label="App, never signed in" value={fmtN((platformOf('ios_app')?.anonymous || 0) + (platformOf('android_app')?.anonymous || 0))} sub="anonymous app visitors" />
             </div>
             {platformBreakdown?.sampleUAs?.length > 0 && (
-              <details className="text-xs text-white/40">
+              <details className="text-xs text-white/55">
                 <summary className="cursor-pointer hover:text-white/60">Sample raw User-Agents (verify classification)</summary>
                 <div className="mt-2 space-y-1.5">
                   {platformBreakdown.sampleUAs.map((s) => (
@@ -866,7 +866,7 @@ function GrowthView({ days }) {
           <p className="text-sm font-semibold">Conversion funnel · last {days} days</p>
           <InfoTip text="Visitor → signup → paying. The % under each step is its conversion from the step before." />
         </div>
-        {loading ? <div className="h-24 flex items-center justify-center"><Loader2 className="w-6 h-6 animate-spin text-white/40" /></div> : (
+        {loading ? <div className="h-24 flex items-center justify-center"><Loader2 className="w-6 h-6 animate-spin text-white/55" /></div> : (
           <div className="flex items-stretch gap-2">
             {steps.map((s, i) => (
               <React.Fragment key={s.label}>
@@ -877,7 +877,7 @@ function GrowthView({ days }) {
                   </div>
                 )}
                 <div className="flex-1 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-center">
-                  <p className="text-[11px] uppercase tracking-wider text-white/40 inline-flex items-center gap-1 justify-center">{s.label}<InfoTip text={s.info} /></p>
+                  <p className="text-[11px] uppercase tracking-wider text-white/55 inline-flex items-center gap-1 justify-center">{s.label}<InfoTip text={s.info} /></p>
                   <p className="text-3xl font-black mt-1 tabular-nums">{fmtN(s.value)}</p>
                 </div>
               </React.Fragment>
@@ -893,7 +893,7 @@ function GrowthView({ days }) {
           <InfoTip text="Clicks on the App Store / Play Store CTAs across the site (header, footer, banner). This is click-through, not actual installs — Apple/Google don't share real download counts with us; check App Store Connect / Play Console for those." />
           <AppDownloadEmailPreviewButton />
         </div>
-        {loading ? <div className="h-24 flex items-center justify-center"><Loader2 className="w-6 h-6 animate-spin text-white/40" /></div> : (
+        {loading ? <div className="h-24 flex items-center justify-center"><Loader2 className="w-6 h-6 animate-spin text-white/55" /></div> : (
           <>
             <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 mb-4">
               <StatTile index={0} accent="primary" icon={Smartphone} label="Total clicks" value={fmtN(appDownloads?.totalClicks)} sub="all platforms" />
@@ -904,7 +904,7 @@ function GrowthView({ days }) {
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="text-[11px] uppercase tracking-wide text-white/40 border-b border-white/10">
+                    <tr className="text-[11px] uppercase tracking-wide text-white/55 border-b border-white/10">
                       <th className="text-left font-semibold py-2 px-3">Surface</th>
                       <th className="text-right font-semibold py-2 px-3">Clicks</th>
                     </tr>
@@ -926,8 +926,8 @@ function GrowthView({ days }) {
 
       {/* Active users trend */}
       <GlassPanel className="p-5">
-        <p className="text-xs uppercase tracking-widest text-white/40 mb-3">Active users per day · 30 days</p>
-        {loading ? <div className="h-32 flex items-center justify-center"><Loader2 className="w-6 h-6 animate-spin text-white/40" /></div>
+        <p className="text-xs uppercase tracking-widest text-white/55 mb-3">Active users per day · 30 days</p>
+        {loading ? <div className="h-32 flex items-center justify-center"><Loader2 className="w-6 h-6 animate-spin text-white/55" /></div>
           : <MiniBarChart series={actives?.series || []} dataKey="actives" accent="primary" />}
       </GlassPanel>
 
@@ -937,12 +937,12 @@ function GrowthView({ days }) {
           <p className="text-sm font-semibold">Where they land, and does it convert?</p>
           <InfoTip text="First page each visitor hit, then how many came back and how many ever signed in. Tells you which entry points actually convert." />
         </div>
-        {loading ? <div className="flex justify-center py-12"><Loader2 className="h-6 w-6 animate-spin text-white/40" /></div>
-          : landing.length === 0 ? <p className="text-center text-white/40 py-12 text-sm">No landing data yet.</p> : (
+        {loading ? <div className="flex justify-center py-12"><Loader2 className="h-6 w-6 animate-spin text-white/55" /></div>
+          : landing.length === 0 ? <p className="text-center text-white/55 py-12 text-sm">No landing data yet.</p> : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-[11px] uppercase tracking-wide text-white/40 border-b border-white/10">
+                <tr className="text-[11px] uppercase tracking-wide text-white/55 border-b border-white/10">
                   <th className="text-left font-semibold py-2.5 px-4">Landing surface</th>
                   <th className="text-right font-semibold py-2.5 px-3">Visitors</th>
                   <th className="text-right font-semibold py-2.5 px-3">Returning</th>
@@ -1065,8 +1065,8 @@ function AtRiskView() {
           <p className="text-sm font-semibold">Going cold</p>
           <InfoTip text="Tap Re-engage to DM or push a member right here." />
         </div>
-        {loading ? <div className="flex justify-center py-12"><Loader2 className="h-6 w-6 animate-spin text-white/40" /></div>
-          : members.length === 0 ? <p className="text-center text-white/40 py-12 text-sm">Nobody's gone cold in this window. 🎉</p> : (
+        {loading ? <div className="flex justify-center py-12"><Loader2 className="h-6 w-6 animate-spin text-white/55" /></div>
+          : members.length === 0 ? <p className="text-center text-white/55 py-12 text-sm">Nobody's gone cold in this window. 🎉</p> : (
           <div className="divide-y divide-white/[0.06]">
             {members.map((m) => (
               <div key={m.username} className="flex items-center gap-3 px-4 py-2.5">
@@ -1076,7 +1076,7 @@ function AtRiskView() {
                     <span className="font-semibold truncate">@{m.username}</span>
                     {m.paying && <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400">{m.tier || 'paying'}</span>}
                   </div>
-                  <p className="text-xs text-white/45">last seen {m.daysSince}d ago{m.email ? ` · ${m.email}` : ''}</p>
+                  <p className="text-xs text-white/55">last seen {m.daysSince}d ago{m.email ? ` · ${m.email}` : ''}</p>
                 </div>
                 <button onClick={() => setReTarget(m.username)} className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-white/15 text-white/80 hover:bg-white/10 flex items-center gap-1.5 flex-shrink-0">
                   <Send className="w-3.5 h-3.5" /> Re-engage

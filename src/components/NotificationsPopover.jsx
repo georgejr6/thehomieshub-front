@@ -229,7 +229,7 @@ const NotificationsPopover = () => {
   return (
     <Popover open={isOpen} onOpenChange={handleOpenChange}>
       <PopoverTrigger asChild>
-        <Button variant="ghost" size="icon" className="relative">
+        <Button variant="ghost" size="icon" className="relative" aria-label={totalUnread > 0 ? `Notifications, ${totalUnread} unread` : 'Notifications'}>
           <Bell className="h-5 w-5" />
           {totalUnread > 0 && (
              <span className="absolute top-2 right-2 block h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-background animate-pulse" />
