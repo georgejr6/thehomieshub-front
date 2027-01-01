@@ -8,8 +8,8 @@ const FALLBACK = { views30: 650000, hours90: 35510, us: 0.745, men: 0.746 };
 const n = (x) => Math.round(x).toLocaleString('en-US');
 const display = { fontFamily: '"Anton Ads", Anton, Impact, "Arial Black", sans-serif', fontWeight: 400 };
 const Button = ({ className = '' }) => (
-  <a href={SITE} className={`inline-flex min-h-[56px] items-center justify-center rounded-lg px-8 text-lg font-bold ${className}`}>
-    See packages and prices
+  <a href={`${SITE}/create`} className={`inline-flex min-h-[56px] items-center justify-center rounded-lg px-8 text-lg font-bold ${className}`}>
+    Create your ad
   </a>
 );
 
@@ -37,7 +37,7 @@ export default function AdsPage() {
             One ad. Three channels. {n(Math.floor(d.views30 / 10000) * 10000)}+ views a month.
           </h1>
           <p className="mt-5 max-w-md text-lg text-[#b9b0a1]">
-            Your business runs across The Homies Hub, Clips and Gaming, and in our app feed. Packages start at $100, and bigger ones add our website, members chat, podcast, emails and socials.
+            Your business runs across The Homies Hub, Clips and Gaming, plus our app, website, members chat, podcast and emails. You set the budget, starting at $100.
           </p>
           <Button className="mt-7 bg-[#D2B069] text-[#17110a] hover:bg-[#E4C686]" />
         </div>
@@ -62,7 +62,7 @@ export default function AdsPage() {
       </div>
       <div className="mx-auto max-w-6xl px-5 py-12">
         <div className="grid gap-8 md:grid-cols-3">
-          {[['We say it', 'The host reads your message in his own voice, inside the videos.'], ['You track it', 'Your private dashboard shows every video your ad is on and its estimated impressions.'], ['It gets delivered', 'Every package has guaranteed views. Your ad keeps running until you get them.']].map(([t, b]) => (
+          {[['We say it', 'The host reads your message in his own voice, inside the videos.'], ['You track it', 'Your private dashboard shows every video your ad is on and its estimated impressions.'], ['You set the budget', 'Start at $100 and see your estimated impressions before you pay. Your ad starts right after.']].map(([t, b]) => (
             <div key={t}><h2 className="text-3xl leading-tight" style={{ ...display, color: '#f7f3ea' }}>{t}</h2><p className="mt-2 text-[17px] text-[#b9b0a1]">{b}</p></div>
           ))}
         </div>
