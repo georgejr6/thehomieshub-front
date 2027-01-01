@@ -15,6 +15,7 @@ import ClaimNameBar from '@/components/chat/ClaimNameBar';
 import PointsPill from '@/components/chat/perks/PointsPill';
 import PerksSheet, { takePendingPerk } from '@/components/chat/perks/PerksSheet';
 import ShoutoutTicker from '@/components/chat/perks/ShoutoutTicker';
+import SponsorStrip from '@/components/ads/SponsorStrip';
 import Celebration from '@/components/chat/perks/Celebration';
 import Leaderboard from '@/components/chat/perks/Leaderboard';
 import SendMoneySheet from '@/components/chat/SendMoneySheet';
@@ -375,6 +376,7 @@ export default function ChatPage({ onLoginRequest }) {
                 onFiles={(files) => composerRef.current?.addFiles(files)}
                 onRejected={(msg) => setToast(msg || 'You can\'t upload files here right now.')}
               >
+                <SponsorStrip spot="chat" />
                 <ShoutoutTicker
                   shoutouts={state.shoutouts[channel.id]}
                   onExpire={() => actions.expireShoutouts(channel.id)}

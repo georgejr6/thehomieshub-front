@@ -130,6 +130,7 @@ const FundyPage = lazyWithReload(() => import('@/pages/FundyPage'));
 const AlbumPage = lazyWithReload(() => import('@/pages/AlbumPage'));
 import EmailVerifyGate from '@/components/EmailVerifyGate';
 import RouteTracker from '@/components/RouteTracker';
+import { SponsorBanner } from '@/components/ads/SponsorStrip';
 import HelpAssistant from '@/components/HelpAssistant';
 import LocationGate from '@/components/LocationGate';
 import { MembershipGate, BannedScreen } from '@/components/MembershipWall';
@@ -242,6 +243,7 @@ const MainLayout = ({
             // Live stream specific
             location.pathname.startsWith('/live-stream') && "ml-0 h-[calc(100vh-3.5rem)] pb-0" 
         )}>
+          {!isImmersiveMode && <SponsorBanner />}
           {!isImmersiveMode && <ConnectMembershipBanner />}
           {!isImmersiveMode && <GetAppBanner />}
           {!isImmersiveMode && <ChallengeBanner />}
