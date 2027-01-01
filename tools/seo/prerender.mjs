@@ -71,7 +71,7 @@ function fill(str, st) {
 }
 
 const CSS = `
-:root{--bg:#0b0b0e;--card:#15151b;--fg:#f4f1ea;--mut:#b4b0a6;--gold:#f0b94d;--line:#26262e}
+:root{--bg:#0b0b0e;--card:#15151b;--fg:#f4f1ea;--mut:#b4b0a6;--gold:#D2B069;--line:#26262e}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 a{color:var(--gold)}a:hover{text-decoration:none}
@@ -160,7 +160,7 @@ function standalone({ title, description, canonical, ld, body }) {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f0b94d" />
+    <meta name="theme-color" content="#D2B069" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     ${headTags({ title, description, canonical, ld })}
