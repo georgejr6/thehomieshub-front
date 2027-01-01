@@ -39,11 +39,11 @@ export default function AdsPage() {
           <p className="mt-5 max-w-md text-lg text-[#b9b0a1]">
             Your business runs across The Homies Hub, Clips and Gaming, and in our app feed. Packages start at $100, and bigger ones add Discord, podcast and socials.
           </p>
-          <Button className="mt-7 bg-[#ffc24a] text-[#17110a] hover:bg-[#ffd37a]" />
+          <Button className="mt-7 bg-[#E2B966] text-[#17110a] hover:bg-[#F0CF8C]" />
         </div>
         <img src="/ads-host.webp" alt="Mwosa, host of The Homies" width="720" height="720" className="mx-auto w-full max-w-md" />
       </div>
-      <div className="bg-[#ffc24a] text-[#17110a]">
+      <div className="bg-white text-[#17110a]">
         <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-5 py-9 md:grid-cols-4">
           {facts.map(([value, label]) => (
             <div key={label} className="flex flex-col-reverse justify-end">
@@ -59,7 +59,7 @@ export default function AdsPage() {
             <div key={t}><h2 className="text-3xl leading-tight" style={display}>{t}</h2><p className="mt-2 text-[17px] text-[#b9b0a1]">{b}</p></div>
           ))}
         </div>
-        <Button className="mt-10 w-full border-2 border-[#ffc24a] text-[#f7f3ea] hover:bg-[#ffc24a] hover:text-[#17110a] md:w-auto" />
+        <Button className="mt-10 w-full border-2 border-[#E2B966] text-[#f7f3ea] hover:bg-[#E2B966] hover:text-[#17110a] md:w-auto" />
       </div>
     </div>
   );
