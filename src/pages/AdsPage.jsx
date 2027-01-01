@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet';
 
 // /ads — one-page summary that sends businesses to the full sponsor site.
 // Numbers come from the sponsor site's public feed; these are the fallback.
-const SITE = 'https://ads.thehomies.app';
+const SITE = 'https://sponsors.thehomies.app';
 const FALLBACK = { views30: 650000, hours90: 35510, us: 0.745, men: 0.746 };
 const n = (x) => Math.round(x).toLocaleString('en-US');
 const display = { fontFamily: '"Anton Ads", Anton, Impact, "Arial Black", sans-serif', fontWeight: 400 };
