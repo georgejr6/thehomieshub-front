@@ -654,7 +654,7 @@ const AppContent = React.memo(() => {
                 <Route path="/sponsor" element={<SponsorPage />} />
                 <Route path="/donate" element={<DonatePage />} />
                 <Route path="/payx" element={<PayXPage />} />
-                {/* One-page advertiser summary; the full site is ads.thehomies.app. */}
+                {/* One-page advertiser summary; the full site is sponsors.thehomies.app. */}
                 <Route path="/ads" element={<AdsPage />} />
                 <Route path="/sponsor/guide" element={<SponsorGuidePage />} />
                 {/* Fight Pools: pari-mutuel USDC pools held by the HomiesPools contract, bets via x402 /bet. */}

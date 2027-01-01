@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 // Sponsor ads in the short video feed. The ads and how often they show are
-// managed on ads.thehomies.app/admin or /admin/ads here; both edit the same thing.
-const SITE = 'https://ads.thehomies.app';
+// managed on sponsors.thehomies.app/admin or /admin/ads here; both edit the same thing.
+const SITE = 'https://sponsors.thehomies.app';
 
 export function useFeedAds(enabled) {
   const [feed, setFeed] = useState(null);
