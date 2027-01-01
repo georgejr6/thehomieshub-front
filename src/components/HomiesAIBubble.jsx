@@ -4,7 +4,11 @@ import { Sparkles, X, ExternalLink, Loader2 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useMedia } from '@/contexts/MediaContext';
 import { cn } from '@/lib/utils';
+import { OPEN_AI_EVENT } from '@/lib/askAI';
 
+// Owner 2027-01-01: no floating button on phones or in the wallet (it covered page buttons);
+// "Ask AI" in the side nav opens this same panel on every page via lib/askAI.js.
+//
 // Homies AI chat bubble (owner 2026-11-09): floating bottom-right button that opens the same
 // AI as ask.thehomies.app (embedded, same account, limits, points and teaching). Desktop: X on
 // the bubble closes it for this visit. Mobile: swipe the bubble away to close it; the open
@@ -15,7 +19,7 @@ import { cn } from '@/lib/utils';
 // can't run inside a frame.
 const ASK_URL = (import.meta.env.VITE_ASK_URL || 'https://ask.thehomies.app').replace(/\/$/, '');
 const OFF_KEY = 'hh_ai_bubble_off';
-const HIDE_ON = ['/chat', '/live', '/ask-login', '/react-login', '/join', '/auth', '/admin', '/appeal', '/pay'];
+const HIDE_ON = ['/chat', '/live', '/ask-login', '/react-login', '/join', '/auth', '/admin', '/appeal', '/pay', '/wallet'];
 
 const readOff = () => { try { return sessionStorage.getItem(OFF_KEY) === '1'; } catch { return false; } };
 const writeOff = () => { try { sessionStorage.setItem(OFF_KEY, '1'); } catch { /* private mode */ } };
@@ -40,8 +44,14 @@ const HomiesAIBubble = ({ onLoginRequest }) => {
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
   useEffect(() => { setOpen(false); }, [location.pathname]);
+  useEffect(() => {
+    const onOpen = () => setOpen(true);
+    window.addEventListener(OPEN_AI_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_AI_EVENT, onOpen);
+  }, []);
 
-  if (off || window.self !== window.top || HIDE_ON.some((p) => location.pathname.startsWith(p))) return null;
+  if (window.self !== window.top) return null;
+  const showBubble = !off && !HIDE_ON.some((p) => location.pathname.startsWith(p));
 
   const dismiss = () => { writeOff(); setOff(true); setOpen(false); };
   const musicUp = hasEnteredMediaMode && !!currentTrack;
@@ -69,9 +79,9 @@ const HomiesAIBubble = ({ onLoginRequest }) => {
 
   return (
     <>
-      {!open && (
+      {!open && showBubble && (
         <div
-          className={cn('group fixed right-4 z-[95] md:right-6', musicUp ? 'bottom-40 md:bottom-28' : 'bottom-20 md:bottom-6')}
+          className={cn('group fixed right-6 z-[95] hidden md:block', musicUp ? 'bottom-28' : 'bottom-6')}
           style={drag ? { transform: `translate(${drag.x}px, ${drag.y}px)`, opacity: Math.max(0.2, 1 - (Math.abs(drag.x) + drag.y) / 160) } : undefined}
         >
           <button
@@ -84,8 +94,7 @@ const HomiesAIBubble = ({ onLoginRequest }) => {
             className="flex h-14 items-center gap-2 rounded-full bg-[#D2B069] pl-4 pr-5 text-sm font-bold text-black shadow-2xl ring-1 ring-black/10 transition hover:scale-[1.03] active:scale-95 touch-none"
           >
             <Sparkles className="h-5 w-5" />
-            <span className="hidden sm:inline">Ask the Homies AI</span>
-            <span className="sm:hidden">Ask AI</span>
+            <span>Ask the Homies AI</span>
           </button>
           {/* Desktop close; on touch screens the bubble is swiped away instead. */}
           <button

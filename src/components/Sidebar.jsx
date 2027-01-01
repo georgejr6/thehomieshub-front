@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Home, Compass, Users, Clapperboard, PanelLeft, PanelRight, Plus, Radio, Library, ShieldCheck, LayoutDashboard, FolderKanban, Zap, Crown, Menu, Music, ChevronLeft, ChevronRight, Bot, X, Maximize, Swords, DollarSign, Settings, UserPlus, Play, CreditCard, LayoutGrid, ShoppingBag, Store, Wallet, Package, Smartphone, MapPin, MessagesSquare, Shirt, Music2, Mic } from 'lucide-react';
+import { Home, Compass, Users, Clapperboard, PanelLeft, PanelRight, Plus, Radio, Library, ShieldCheck, LayoutDashboard, FolderKanban, Zap, Crown, Menu, Music, ChevronLeft, ChevronRight, Bot, X, Maximize, Swords, DollarSign, Settings, UserPlus, Play, CreditCard, LayoutGrid, ShoppingBag, Store, Wallet, Package, Smartphone, MapPin, MessagesSquare, Shirt, Music2, Mic, Sparkles } from 'lucide-react';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
@@ -15,6 +15,7 @@ import api from '@/api/homieshub';
 import MembershipUpgradeModal from '@/components/MembershipUpgradeModal';
 import StoreBadges from '@/components/StoreBadges';
 import { useMerchAvailable } from '@/lib/merch';
+import { openAskAI } from '@/lib/askAI';
 import { prefetchShop, prefetchShopOnIdle } from '@/shop/prefetch';
 
 const GetAppSidebarButton = () => (
@@ -261,7 +262,7 @@ const Sidebar = ({ isMobileOpen, onMobileClose, isCollapsed, setIsCollapsed, onP
         className={cn(
           "flex items-center w-full h-12 px-4 rounded-lg cursor-pointer transition-colors hover:bg-accent relative",
           isMediaActive ? "text-red-500" : "text-muted-foreground hover:text-red-500",
-          isCollapsed && !isMobile ? "justify-center" : ""
+          isCollapsed && !isMobile ? "justify-center" : "justify-start"
         )}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
@@ -324,6 +325,21 @@ const Sidebar = ({ isMobileOpen, onMobileClose, isCollapsed, setIsCollapsed, onP
                 onClick={isMobile ? onMobileClose : undefined}
               />
             ))}
+            {gi === 0 && (
+              <button
+                type="button"
+                onClick={() => { if (isMobile) onMobileClose(); openAskAI(); }}
+                aria-label="Ask AI"
+                title={isCollapsed && !isMobile ? 'Ask AI' : undefined}
+                className={cn(
+                  "flex items-center w-full h-12 px-4 rounded-lg transition-colors text-muted-foreground hover:bg-accent hover:text-accent-foreground",
+                  isCollapsed && !isMobile ? "justify-center" : "justify-start"
+                )}
+              >
+                <Sparkles className="h-6 w-6 shrink-0 text-primary" />
+                {(!isCollapsed || isMobile) && <span className="ml-4 whitespace-nowrap font-medium text-foreground">Ask AI</span>}
+              </button>
+            )}
             {/* Media Mode lives with the primary watch items */}
             {gi === 0 && <MediaModeButton />}
           </div>
