@@ -3,7 +3,7 @@ import { bannerAllowed, pickAd } from './SponsorStrip';
 
 describe('sponsor strip', () => {
   it('stays off money, sign-in and ad pages', () => {
-    for (const p of ['/', '/ads', '/admin/ads', '/pay/x', '/billing', '/live-stream/1']) expect(bannerAllowed(p)).toBe(false);
+    for (const p of ['/', '/ads', '/admin/ads', '/pay/x', '/billing', '/donate', '/payx', '/memberships', '/live-stream/1']) expect(bannerAllowed(p)).toBe(false);
     for (const p of ['/browse', '/explore', '/adsense', '/library']) expect(bannerAllowed(p)).toBe(true);
   });
   it('gives every sponsor a turn', () => {

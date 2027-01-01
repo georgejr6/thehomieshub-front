@@ -7,7 +7,7 @@ import { X } from 'lucide-react';
 const SITE = 'https://sponsors.thehomies.app';
 const TURN = 60 * 1000; // several sponsors take turns, a minute each
 // Pages where a banner would sit on top of something more important, or that already sell the ads.
-const QUIET = ['/ads', '/sponsor', '/admin', '/pay', '/checkout', '/billing', '/login', '/reset-password', '/onboarding', '/live-stream', '/privacy', '/terms', '/child-safety'];
+const QUIET = ['/ads', '/sponsor', '/admin', '/pay', '/payx', '/donate', '/memberships', '/subscriptions', '/checkout', '/billing', '/consultation', '/appeal', '/login', '/reset-password', '/onboarding', '/live-stream', '/privacy', '/terms', '/child-safety'];
 
 export const bannerAllowed = (path) => path !== '/' && !QUIET.some((p) => path === p || path.startsWith(`${p}/`));
 export const pickAd = (ads, now) => (ads?.length ? ads[Math.floor(now / TURN) % ads.length] : null);

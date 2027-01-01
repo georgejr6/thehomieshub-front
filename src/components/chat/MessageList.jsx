@@ -570,6 +570,7 @@ export default function MessageList({ channel, data, state, ctx, actions, onRepl
     if (!el || !inner || typeof ResizeObserver === 'undefined') return undefined;
     const ro = new ResizeObserver(() => { if (atBottom.current && !loadingOlder.current) el.scrollTop = el.scrollHeight; });
     ro.observe(inner);
+    ro.observe(el); // the sponsor spot above can change our height after the messages are in
     return () => ro.disconnect();
   }, [channel?.id]);
 
