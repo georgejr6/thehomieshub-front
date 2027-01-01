@@ -354,7 +354,7 @@ const Sidebar = ({ isMobileOpen, onMobileClose, isCollapsed, setIsCollapsed, onP
                  <Button 
                     onClick={handleUpgradeClick} 
                     className={cn(
-                        "w-full gap-2 bg-gradient-to-r from-yellow-500 to-amber-600 hover:from-yellow-600 hover:to-amber-700 border-none text-white shadow-glow-gold-sm", 
+                        "w-full gap-2 bg-gradient-to-r from-yellow-500 to-amber-600 hover:from-yellow-600 hover:to-amber-700 border-none text-black shadow-glow-gold-sm", 
                         (isCollapsed && !isMobile) ? "px-0 justify-center" : "justify-start px-4"
                     )}
                     variant="default"

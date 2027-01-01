@@ -23,9 +23,9 @@ export default function CartLine({ line, saved = false, compact = false, onEdit,
             <Link to={href} onClick={closeCart} className="block truncate font-semibold leading-tight hover:underline">{line.name || 'The Homies merch'}</Link>
             <p className="mt-0.5 text-xs text-white/50">{line.variant}</p>
             {line.kind === 'custom' && (onPreview
-              ? <button type="button" onClick={() => onPreview(line)} className="mt-0.5 text-xs font-semibold text-[#f0b94d] underline-offset-4 hover:underline">Your design · Preview</button>
-              : <p className="mt-0.5 text-xs text-[#f0b94d]">Your design</p>)}
-            {line.houseArt && <p className="mt-0.5 text-[11px] text-[#f6d48f]">Includes The Homies design · listed price</p>}
+              ? <button type="button" onClick={() => onPreview(line)} className="mt-0.5 text-xs font-semibold text-[#D2B069] underline-offset-4 hover:underline">Your design · Preview</button>
+              : <p className="mt-0.5 text-xs text-[#D2B069]">Your design</p>)}
+            {line.houseArt && <p className="mt-0.5 text-[11px] text-[#EFD799]">Includes The Homies design · listed price</p>}
           </div>
           <p className="shrink-0 font-semibold">{usd(saved ? unitCents(line) : lineTotalCents(line))}</p>
         </div>

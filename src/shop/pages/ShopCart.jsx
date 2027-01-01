@@ -163,9 +163,9 @@ export default function ShopCart() {
                         <div className="min-w-0 flex-1">
                           <p className="truncate font-semibold">{l.name}</p>
                           <p className="text-xs text-white/50">{l.variant} · Qty {l.quantity}</p>
-                          {l.addons?.length > 0 && <p className="mt-1 truncate text-xs text-[#f0b94d]">+ {l.addons.map((a) => (a.text ? `${a.label} “${a.text}”` : a.label)).join(', ')}</p>}
+                          {l.addons?.length > 0 && <p className="mt-1 truncate text-xs text-[#D2B069]">+ {l.addons.map((a) => (a.text ? `${a.label} “${a.text}”` : a.label)).join(', ')}</p>}
                           {l.kind === 'custom' && (
-                            <button type="button" onClick={() => setPreviewing(l)} className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#f0b94d] underline-offset-4 hover:underline">
+                            <button type="button" onClick={() => setPreviewing(l)} className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#D2B069] underline-offset-4 hover:underline">
                               <Eye className="h-3.5 w-3.5" /> Your design · Preview
                             </button>
                           )}
@@ -175,15 +175,15 @@ export default function ShopCart() {
                     ))}
                   </ul>
                   {custom && (
-                    <div className="mt-6 rounded-2xl border border-[#f0b94d]/30 bg-[#f0b94d]/[0.06] p-5">
-                      <p className="flex items-center gap-2 font-semibold text-[#f6d48f]"><Sparkles className="h-4 w-4" /> About customized pieces</p>
+                    <div className="mt-6 rounded-2xl border border-[#D2B069]/30 bg-[#D2B069]/[0.06] p-5">
+                      <p className="flex items-center gap-2 font-semibold text-[#EFD799]"><Sparkles className="h-4 w-4" /> About customized pieces</p>
                       <ul className="mt-3 space-y-1.5 text-sm leading-relaxed text-white/70">
                         <li>• Our team gives every custom piece a quick look before it goes to print — usually within a day.</li>
                         <li>• If something can't be printed (blurry image, content we can't print), we refund you in full.</li>
                         <li>• Custom pieces are made just for you, so they're final sale — unless they arrive misprinted or damaged, then we replace them.</li>
                       </ul>
                       <label className="mt-4 flex cursor-pointer items-start gap-3 text-sm">
-                        <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#f0b94d]" />
+                        <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#D2B069]" />
                         <span>I understand custom pieces are final sale (misprints and damage are always covered).</span>
                       </label>
                     </div>
@@ -250,15 +250,15 @@ function LiveCodeCard({ offer, applied, input, setInput, error, onApply, onRemov
   return (
     <div className="mt-4">
       {offer?.active && (
-        <div className="mb-2 rounded-2xl border border-[#f0b94d]/40 bg-[#f0b94d]/[0.07] p-3 text-xs">
-          <p className="font-semibold text-[#f6d48f]">You're watching live. Use code {offer.code} for free shipping.</p>
-          <button type="button" onClick={() => onApply(offer.code)} className="mt-1 font-semibold text-[#f0b94d] underline-offset-4 hover:underline">Apply {offer.code}</button>
+        <div className="mb-2 rounded-2xl border border-[#D2B069]/40 bg-[#D2B069]/[0.07] p-3 text-xs">
+          <p className="font-semibold text-[#EFD799]">You're watching live. Use code {offer.code} for free shipping.</p>
+          <button type="button" onClick={() => onApply(offer.code)} className="mt-1 font-semibold text-[#D2B069] underline-offset-4 hover:underline">Apply {offer.code}</button>
         </div>
       )}
       <form onSubmit={(e) => { e.preventDefault(); onApply(input); }} className="flex gap-2">
         <input type="text" value={input} onChange={(e) => setInput(e.target.value)} placeholder="Code" aria-label="Live code" maxLength={30} autoComplete="off" autoCapitalize="characters"
-          className="min-w-0 flex-1 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-sm uppercase placeholder:normal-case placeholder:text-white/35 focus:border-[#f0b94d]/50 focus:outline-none" />
-        <button type="submit" disabled={!input.trim()} className="rounded-xl border border-white/10 px-4 py-2 text-sm font-semibold hover:border-[#f0b94d]/40 disabled:opacity-40">Apply</button>
+          className="min-w-0 flex-1 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-sm uppercase placeholder:normal-case placeholder:text-white/35 focus:border-[#D2B069]/50 focus:outline-none" />
+        <button type="submit" disabled={!input.trim()} className="rounded-xl border border-white/10 px-4 py-2 text-sm font-semibold hover:border-[#D2B069]/40 disabled:opacity-40">Apply</button>
       </form>
       {error && <p role="alert" className="mt-1.5 text-xs text-[#ff8a8a]">{error}</p>}
     </div>
@@ -276,8 +276,8 @@ function PointsCard({ offer, signedIn, canUse, on, setOn, used, min, max, cpp, o
   const n = (v) => v.toLocaleString('en-US');
   if (!signedIn || offer.points == null) {
     return (
-      <Link to="/?openAuth=1&tab=signin&redirect=/shop/cart" className="mt-4 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-3 text-sm transition-colors hover:border-[#f0b94d]/40">
-        <Coins className="h-5 w-5 shrink-0 text-[#f0b94d]" />
+      <Link to="/?openAuth=1&tab=signin&redirect=/shop/cart" className="mt-4 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-3 text-sm transition-colors hover:border-[#D2B069]/40">
+        <Coins className="h-5 w-5 shrink-0 text-[#D2B069]" />
         <span><span className="font-semibold text-white">Got Homies Points?</span>
           <span className="block text-xs text-white/55">Sign in to take up to {pct}% off with your points.</span></span>
       </Link>
@@ -286,16 +286,16 @@ function PointsCard({ offer, signedIn, canUse, on, setOn, used, min, max, cpp, o
   if (!canUse) {
     return (
       <p className="mt-4 flex items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.03] p-3 text-xs text-white/55">
-        <Coins className="h-4 w-4 shrink-0 text-[#f0b94d]" />
+        <Coins className="h-4 w-4 shrink-0 text-[#D2B069]" />
         You have {n(offer.points)} points. Keep earning and use them for up to {pct}% off.
       </p>
     );
   }
   return (
-    <div className={cn('mt-4 rounded-2xl border p-3 text-sm transition-colors', on ? 'border-[#f0b94d]/40 bg-[#f0b94d]/[0.07]' : 'border-white/10 bg-white/[0.03]')}>
+    <div className={cn('mt-4 rounded-2xl border p-3 text-sm transition-colors', on ? 'border-[#D2B069]/40 bg-[#D2B069]/[0.07]' : 'border-white/10 bg-white/[0.03]')}>
       <label className="flex cursor-pointer items-start gap-3">
-        <input type="checkbox" checked={on} onChange={(e) => setOn(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#f0b94d]" />
-        <span className="flex-1"><span className="inline-flex items-center gap-1 font-semibold text-[#f6d48f]"><Coins className="h-4 w-4" /> Pay with Homies Points</span>
+        <input type="checkbox" checked={on} onChange={(e) => setOn(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#D2B069]" />
+        <span className="flex-1"><span className="inline-flex items-center gap-1 font-semibold text-[#EFD799]"><Coins className="h-4 w-4" /> Pay with Homies Points</span>
           <span className="block text-xs text-white/55">You have {n(offer.points)} points. Take up to {pct}% off this order.</span></span>
       </label>
       <AnimatePresence initial={false}>
@@ -316,11 +316,11 @@ function PointsCard({ offer, signedIn, canUse, on, setOn, used, min, max, cpp, o
               {max > min && (
                 <input type="range" min={min} max={max} step={1} value={used} aria-label="Points to use"
                   onChange={(e) => onChange(Number(e.target.value))}
-                  className="mt-2 w-full accent-[#f0b94d]" />
+                  className="mt-2 w-full accent-[#D2B069]" />
               )}
               <div className="mt-1 flex justify-between text-[11px] text-white/40">
                 <span>{n(min)}</span>
-                <button type="button" onClick={() => onChange(null)} className="font-semibold text-[#f0b94d] hover:underline">Max {n(max)}</button>
+                <button type="button" onClick={() => onChange(null)} className="font-semibold text-[#D2B069] hover:underline">Max {n(max)}</button>
               </div>
               {bundleCents > 0 && !pointsWin && (
                 <p className="mt-2 text-xs text-white/55">{max * cpp > bundleCents
@@ -440,12 +440,12 @@ function Stepper({ current }) {
         <li key={s.key} className="flex flex-1 items-center last:flex-none" aria-current={i === idx ? 'step' : undefined}>
           <div className="flex items-center gap-2">
             <span className={cn('flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold transition-colors',
-              i < idx ? 'bg-[#f0b94d] text-black' : i === idx ? 'bg-white text-black' : 'bg-white/10 text-white/50')}>
+              i < idx ? 'bg-[#D2B069] text-black' : i === idx ? 'bg-white text-black' : 'bg-white/10 text-white/50')}>
               {i < idx ? <Check className="h-3.5 w-3.5" /> : i + 1}
             </span>
             <span className={cn('text-xs font-semibold uppercase tracking-wider', i <= idx ? 'text-white' : 'text-white/40')}>{s.label}</span>
           </div>
-          {i < STEPS.length - 1 && <span className={cn('mx-3 h-px flex-1', i < idx ? 'bg-[#f0b94d]' : 'bg-white/10')} />}
+          {i < STEPS.length - 1 && <span className={cn('mx-3 h-px flex-1', i < idx ? 'bg-[#D2B069]' : 'bg-white/10')} />}
         </li>
       ))}
     </ol>

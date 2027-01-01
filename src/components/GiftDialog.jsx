@@ -372,7 +372,7 @@ const GiftDialog = ({
               <Button
                 onClick={handleSendGift}
                 disabled={!selectedAmount || isSending}
-                className="bg-gradient-to-r from-yellow-500 to-amber-600 hover:from-yellow-600 hover:to-amber-700 text-white border-0"
+                className="bg-gradient-to-r from-yellow-500 to-amber-600 hover:from-yellow-600 hover:to-amber-700 text-black border-0"
               >
                 {isSending ? "Sending..." : needsTopUp ? "Buy Points to Send" : selectedAmount ? `Send ${selectedAmount} pts` : "Send Gift"}
               </Button>

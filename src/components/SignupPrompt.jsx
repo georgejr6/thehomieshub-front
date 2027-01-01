@@ -82,8 +82,8 @@ export default function SignupPrompt({ onLoginRequest }) {
             {prompt.cover ? (
               <img src={prompt.cover} alt="" className={`mx-auto mb-4 h-24 object-cover shadow-lg ${isMusic ? 'w-24 rounded-2xl' : 'w-40 rounded-xl'}`} />
             ) : (
-              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F0B94D]/15">
-                {isMusic ? <Music2 className="h-8 w-8 text-[#F0B94D]" /> : <Play className="h-8 w-8 text-[#F0B94D]" />}
+              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#D2B069]/15">
+                {isMusic ? <Music2 className="h-8 w-8 text-[#D2B069]" /> : <Play className="h-8 w-8 text-[#D2B069]" />}
               </div>
             )}
             {prompt.title && <p className="mb-1 line-clamp-1 text-sm text-white/60">{prompt.title}</p>}
@@ -92,7 +92,7 @@ export default function SignupPrompt({ onLoginRequest }) {
               <>
                 <h2 id="signup-prompt-title" className="text-2xl font-extrabold text-white">Watch the full video</h2>
                 <p className="mt-2 text-sm text-white/60">Full-length videos are for Homies members. Music, posts and the short feed stay free.</p>
-                <Link to="/memberships" onClick={close} className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#F0B94D] py-3.5 text-base font-bold text-black active:scale-[0.99]">
+                <Link to="/memberships" onClick={close} className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#D2B069] py-3.5 text-base font-bold text-black active:scale-[0.99]">
                   <Crown className="h-5 w-5" /> Become a member
                 </Link>
                 <button type="button" onClick={close} className="mt-3 w-full py-2 text-sm font-semibold text-white/60 hover:text-white">Keep scrolling</button>
@@ -103,7 +103,7 @@ export default function SignupPrompt({ onLoginRequest }) {
                 <p className="mt-2 text-sm text-white/60">
                   {isPodcast ? 'Sign in with a free account to hear the rest. It picks up right where you left off.' : isMusic ? 'Create a free account to hear the whole song, save it and comment.' : 'Create a free account to keep scrolling the feed, like and comment.'} It takes a few seconds.
                 </p>
-                <button type="button" onClick={() => auth('signup')} className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#F0B94D] py-3.5 text-base font-bold text-black active:scale-[0.99]">
+                <button type="button" onClick={() => auth('signup')} className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#D2B069] py-3.5 text-base font-bold text-black active:scale-[0.99]">
                   <UserPlus className="h-5 w-5" /> Sign up free
                 </button>
                 <button type="button" onClick={() => auth('signin')} className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-white/10 py-3 text-sm font-semibold text-white hover:bg-white/15">

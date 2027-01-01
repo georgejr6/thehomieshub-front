@@ -273,7 +273,7 @@ export default function ChatPage({ onLoginRequest }) {
           : 'One last step: verify your location to open the chat. Members skip this.'}</p>
         <div className="flex flex-wrap justify-center gap-3">
           <button onClick={() => navigate('/join')} className="rounded bg-[#5865F2] px-6 py-2.5 font-medium text-white hover:bg-[#4752C4]">{needsJoin ? 'Continue joining' : 'Verify location'}</button>
-          <button onClick={() => navigate('/memberships')} className="rounded bg-[#F0B94D] px-6 py-2.5 font-bold text-black hover:bg-[#E5A93A]">Become a member</button>
+          <button onClick={() => navigate('/memberships')} className="rounded bg-[#D2B069] px-6 py-2.5 font-bold text-black hover:bg-[#C09B53]">Become a member</button>
         </div>
       </div>
     );
@@ -351,7 +351,7 @@ export default function ChatPage({ onLoginRequest }) {
             )}
             {board.available && (
               <button type="button" onClick={() => setBoard((b) => ({ ...b, open: true }))} title="Leaderboard" aria-label="Leaderboard"
-                className="chat-pop rounded-full p-1 text-[#F0B94D] transition-colors hover:bg-[#F0B94D]/15 active:scale-95">
+                className="chat-pop rounded-full p-1 text-[#D2B069] transition-colors hover:bg-[#D2B069]/15 active:scale-95">
                 <Trophy className="h-5 w-5" />
               </button>
             )}
@@ -433,7 +433,7 @@ export default function ChatPage({ onLoginRequest }) {
       {state.notice?.kind === 'gifted' && (
         <div className="fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3" style={{ paddingTop: 'max(0.75rem, env(safe-area-inset-top))' }}>
           <Celebration fall celebration={noticeBurst} onDone={() => {}} />
-          <button type="button" onClick={actions.clearNotice} className="chat-pop chat-glow flex max-w-md items-center gap-3 rounded-2xl border border-[#F0B94D]/50 bg-gradient-to-br from-[#3a2e12] to-[#1f1b12] px-4 py-3 text-left shadow-2xl" style={{ '--glow': 'rgba(240, 185, 77, 0.5)' }}>
+          <button type="button" onClick={actions.clearNotice} className="chat-pop chat-glow flex max-w-md items-center gap-3 rounded-2xl border border-[#D2B069]/50 bg-gradient-to-br from-[#3a2e12] to-[#1f1b12] px-4 py-3 text-left shadow-2xl" style={{ '--glow': 'rgba(210,176,105, 0.5)' }}>
             <span className="chat-gift-bounce text-3xl">🎁</span>
             <span>
               <span className="block font-bold text-white">@{state.notice.from} gifted you {state.notice.planLabel}!</span>
@@ -457,7 +457,7 @@ export default function ChatPage({ onLoginRequest }) {
 // sign-in modal opens by itself once per visit; the buttons reopen it (the
 // App remembers /chat/... so login lands right back here).
 const PREVIEW = [
-  { n: 'Mwosa', c: '#F0B94D', t: 'Who’s pulling up this weekend? 🔥' },
+  { n: 'Mwosa', c: '#D2B069', t: 'Who’s pulling up this weekend? 🔥' },
   { n: 'Homie', c: '#5865F2', t: 'Just landed, drop the spot' },
   { n: 'Nomad', c: '#3BA55C', t: 'Clip from last night is crazy 😂' },
   { n: 'Homie', c: '#EB459E', t: 'Say less, I’m in' },

@@ -7,7 +7,7 @@ export default function Wordmark({ className }) {
     // inline font too: the eager loading shell renders before shop.css loads
     <span className={cn('hh-wordmark whitespace-nowrap leading-none', className)}
       style={{ fontFamily: "'HH Archivo', 'Archivo Black', 'Arial Black', system-ui, sans-serif", fontWeight: 900, letterSpacing: '0.08em' }}>
-      THE HOMIES <span className="text-[#f0b94d]">SHOP</span>
+      THE HOMIES <span className="text-[#D2B069]">SHOP</span>
     </span>
   );
 }

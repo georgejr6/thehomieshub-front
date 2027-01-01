@@ -17,8 +17,8 @@ export default function Celebration({ celebration, onDone, fall = false }) {
   const pieces = useMemo(() => {
     if (!celebration) return [];
     const emoji = celebration.kind === 'shoutout' ? SHOUT : GIFT;
-    const color = celebration.color || '#F0B94D';
-    const colors = [color, '#F0B94D', '#FFFFFF', '#5865F2', '#23A55A', '#EB459E'];
+    const color = celebration.color || '#D2B069';
+    const colors = [color, '#D2B069', '#FFFFFF', '#5865F2', '#23A55A', '#EB459E'];
     return Array.from({ length: 34 }, (_, i) => {
       const isEmoji = i % 3 === 0;
       const angle = (Math.random() * 140 + 20) * (Math.PI / 180); // mostly upward fan

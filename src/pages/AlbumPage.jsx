@@ -5,7 +5,7 @@ import { Check, CreditCard, Disc3, Loader2, Music2, PartyPopper, Vote } from 'lu
 import api from '@/api/homieshub';
 import { useAuth } from '@/contexts/AuthContext';
 
-const GOLD = '#E5A62E';
+const GOLD = '#D2B069';
 const money = (n) => `$${Number(n || 0).toLocaleString()}`;
 
 // "The Album, Made in Public": the fund pays for recording; backers and members vote on the next city and on demos.

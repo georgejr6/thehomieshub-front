@@ -132,7 +132,7 @@ const MembershipUpgradeModal = ({ open, onClose, post }) => {
         <div className="p-5">
           {/* Heading */}
           <div className="flex items-center gap-2 mb-1">
-            <Crown className="h-5 w-5 text-[#F0B94D] shrink-0" />
+            <Crown className="h-5 w-5 text-[#D2B069] shrink-0" />
             <h3 className="text-white font-bold text-base">Upgrade to keep watching</h3>
           </div>
           <p className="text-white/50 text-sm mb-4">
@@ -179,17 +179,17 @@ const MembershipUpgradeModal = ({ open, onClose, post }) => {
                     className={cn(
                       "relative text-left p-3 rounded-xl border transition-all",
                       selectedStripe === i
-                        ? "border-[#F0B94D] bg-[#F0B94D]/10"
+                        ? "border-[#D2B069] bg-[#D2B069]/10"
                         : "border-white/10 bg-white/5 hover:border-white/20"
                     )}
                   >
                     {p.popular && (
-                      <span className="absolute -top-2 left-3 bg-[#F0B94D] text-black text-[9px] font-bold px-1.5 py-0.5 rounded-full uppercase tracking-wide">
+                      <span className="absolute -top-2 left-3 bg-[#D2B069] text-black text-[9px] font-bold px-1.5 py-0.5 rounded-full uppercase tracking-wide">
                         Popular
                       </span>
                     )}
                     <p className="text-white text-xs font-semibold leading-tight">{p.label}</p>
-                    <p className="text-[#F0B94D] text-sm font-bold mt-0.5">
+                    <p className="text-[#D2B069] text-sm font-bold mt-0.5">
                       {p.price}<span className="text-white/40 text-xs font-normal">{p.note}</span>
                     </p>
                   </button>
@@ -199,7 +199,7 @@ const MembershipUpgradeModal = ({ open, onClose, post }) => {
               <Button
                 onClick={handleStripe}
                 disabled={loadingStripe}
-                className="w-full bg-[#F0B94D] hover:bg-[#e0a83a] text-black font-bold h-12 text-base rounded-xl"
+                className="w-full bg-[#D2B069] hover:bg-[#C09B53] text-black font-bold h-12 text-base rounded-xl"
               >
                 {loadingStripe
                   ? <Loader2 className="h-4 w-4 animate-spin" />

@@ -16,7 +16,7 @@ const APPS = [
     tagline: 'AI trip planning, flights & local spots',
     description: 'Plan full trips, find the cheapest flights, and get the best-value hotels, food, and nightlife — powered by the DirectoryBro travel AI.',
     icon: Compass,
-    accent: '#F0B94D',
+    accent: '#D2B069',
     action: 'navigate',
     to: '/AI?bot=directorybro',
     cta: 'Open DirectoryBro',

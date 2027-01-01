@@ -125,7 +125,7 @@ export default function ChannelSidebar({ state, actions, onToast, activeChannelI
         )}
         <a href="https://react.thehomies.app" target="_blank" rel="noopener noreferrer"
           className="mx-2 mb-1 flex items-center gap-2 rounded-md px-2 py-1.5 text-[15px] font-medium text-[#949BA4] transition-colors hover:bg-[#35373C] hover:text-[#DBDEE1]">
-          <Clapperboard className="h-4 w-4 shrink-0 text-[#F0B94D]" />
+          <Clapperboard className="h-4 w-4 shrink-0 text-[#D2B069]" />
           <span className="min-w-0 flex-1 truncate">Send Mwosa a video</span>
         </a>
         <DmSection onNavigate={onClose} />

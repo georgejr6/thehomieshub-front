@@ -27,7 +27,7 @@ export const TEXT_FONTS = [
 export const INK_COLORS = [
   { hex: '#FFFFFF', label: 'White' },
   { hex: '#111111', label: 'Black' },
-  { hex: '#F0B94D', label: 'Gold' },
+  { hex: '#D2B069', label: 'Gold' },
   { hex: '#D62828', label: 'Red' },
 ];
 // Text size for an add-on, as a share of its print area's height (server: fontSize 8–5000 printfile px).
@@ -94,7 +94,7 @@ export default function AddonsPanel({ addons = [], value, onChange, threadColors
   if (!addons.length) return null;
   const set = (key, patch) => onChange({ ...value, [key]: { ...(value[key] || {}), ...patch } });
   return (
-    <div className={cn('space-y-3 rounded-3xl transition-shadow', highlight && 'shadow-[0_0_0_2px_rgba(240,185,77,0.6)]')} id="customize">
+    <div className={cn('space-y-3 rounded-3xl transition-shadow', highlight && 'shadow-[0_0_0_2px_rgba(210,176,105,0.6)]')} id="customize">
       <div className="flex items-baseline justify-between">
         <p className="text-sm font-semibold">Customize it</p>
         <p className="text-xs text-white/45">Optional · printed just for you</p>
@@ -111,14 +111,14 @@ export default function AddonsPanel({ addons = [], value, onChange, threadColors
           <div key={a.key} className={cn('overflow-hidden rounded-2xl border transition-colors', v.on ? 'border-white/30 bg-white/[0.04]' : 'border-white/10', unavailable && 'opacity-50')}>
             <button type="button" aria-expanded={!!v.on} disabled={unavailable} onClick={() => set(a.key, { on: !v.on, color, font: v.font || (emb ? 'archivo' : 'anton') })}
               className="flex min-h-[56px] w-full items-center gap-3 px-4 py-3 text-left disabled:cursor-not-allowed">
-              <span className={cn('flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition', v.on ? 'border-[#f0b94d] bg-[#f0b94d] text-black' : 'border-white/25 text-white/60')}>
+              <span className={cn('flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition', v.on ? 'border-[#D2B069] bg-[#D2B069] text-black' : 'border-white/25 text-white/60')}>
                 {v.on ? <Check className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
               </span>
               <span className="flex-1">
                 <span className="block text-sm font-semibold">{a.label}</span>
                 <span className="block text-xs text-white/45">{unavailable ? 'Unavailable right now' : emb ? 'Embroidered text' : 'Your text, printed'}</span>
               </span>
-              <span className="text-sm font-semibold text-[#f0b94d]">{addonDelta(a.priceCents)}</span>
+              <span className="text-sm font-semibold text-[#D2B069]">{addonDelta(a.priceCents)}</span>
             </button>
             <AnimatePresence initial={false}>
               {v.on && (

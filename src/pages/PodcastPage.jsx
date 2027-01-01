@@ -68,11 +68,11 @@ function Episode({ ep }) {
       <div className="flex flex-col items-center gap-7 text-center sm:flex-row sm:items-end sm:text-left">
         <img src={ep.cover} alt="" className="h-60 w-60 shrink-0 rounded-2xl object-cover shadow-2xl ring-1 ring-white/10 sm:h-72 sm:w-72" />
         <div className="min-w-0">
-          <p className="mb-2 text-xs font-bold uppercase tracking-widest text-[#F0B94D]">Episode {ep.number} · {fmtLength(ep.duration)}</p>
+          <p className="mb-2 text-xs font-bold uppercase tracking-widest text-[#D2B069]">Episode {ep.number} · {fmtLength(ep.duration)}</p>
           <h1 className="text-3xl font-black leading-tight sm:text-5xl">{ep.title}</h1>
           <p className="mt-3 text-zinc-300">{ep.summary}</p>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3 sm:justify-start">
-            <button type="button" onClick={() => player.toggle(ep)} className="flex items-center gap-2 rounded-full bg-[#F0B94D] px-6 py-3 font-bold text-black active:scale-95">
+            <button type="button" onClick={() => player.toggle(ep)} className="flex items-center gap-2 rounded-full bg-[#D2B069] px-6 py-3 font-bold text-black active:scale-95">
               {player.loadingNow(ep) && !playing ? <Loader2 className="h-5 w-5 animate-spin" /> : playing ? <Pause className="h-5 w-5 fill-black" /> : <Play className="h-5 w-5 fill-black" />}
               {playing ? 'Pause' : !current && resumeAt > 0 ? `Resume at ${fmtClock(resumeAt)}` : 'Play episode'}
             </button>
@@ -91,7 +91,7 @@ function Episode({ ep }) {
               {ep.chapters.map((c, i) => (
                 <li key={c.t}>
                   <button type="button" onClick={() => player.playAt(ep, c.t)} aria-current={i === chapter ? 'true' : undefined}
-                    className={cn('flex w-full gap-4 rounded-lg px-3 py-2.5 text-left text-sm hover:bg-white/5', i === chapter ? 'bg-white/10 font-semibold text-[#F0B94D]' : 'text-zinc-200')}>
+                    className={cn('flex w-full gap-4 rounded-lg px-3 py-2.5 text-left text-sm hover:bg-white/5', i === chapter ? 'bg-white/10 font-semibold text-[#D2B069]' : 'text-zinc-200')}>
                     <span className="w-14 shrink-0 tabular-nums text-zinc-500">{fmtClock(c.t)}</span>{c.title}
                   </button>
                 </li>
@@ -104,7 +104,7 @@ function Episode({ ep }) {
           <div className="space-y-3 text-sm leading-relaxed text-zinc-300">{(ep.notes || []).map((p) => <p key={p}>{p}</p>)}</div>
           <ul className="mt-5 space-y-2 text-sm">
             {(ep.links || []).filter((l) => safeLink(l.url)).map((l) => (
-              <li key={l.url}><a href={l.url} target="_blank" rel="noreferrer" className="font-semibold text-[#F0B94D] hover:underline">{l.title}</a></li>
+              <li key={l.url}><a href={l.url} target="_blank" rel="noreferrer" className="font-semibold text-[#D2B069] hover:underline">{l.title}</a></li>
             ))}
           </ul>
         </section>
@@ -135,7 +135,7 @@ export default function PodcastPage() {
     <Shell to={PODCAST_PATH} label="All episodes">
       {ep ? <Episode key={ep.slug} ep={ep} /> : (
         <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-6 text-center">
-          {loading ? <Loader2 className="h-8 w-8 animate-spin text-[#F0B94D]" /> : (
+          {loading ? <Loader2 className="h-8 w-8 animate-spin text-[#D2B069]" /> : (
             <>
               <Mic className="h-12 w-12 text-zinc-600" />
               <p className="text-zinc-300">{error ? "The episode didn't load." : "We couldn't find that episode."}</p>

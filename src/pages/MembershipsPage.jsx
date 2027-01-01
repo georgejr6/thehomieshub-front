@@ -348,7 +348,7 @@ const MembershipsPage = () => {
                 {billing === 'yearly' ? (
                   <Button
                     size="lg"
-                    className="w-full bg-primary text-primary-foreground hover:bg-primary/90 font-bold shadow-[0_0_20px_rgba(240,185,77,0.2)]"
+                    className="w-full bg-primary text-primary-foreground hover:bg-primary/90 font-bold shadow-[0_0_20px_rgba(210,176,105,0.2)]"
                     onClick={() => handleJoin('homies', 'yearly')}
                     disabled={checkoutLoading === 'homies_yearly'}
                   >

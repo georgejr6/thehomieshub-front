@@ -29,19 +29,19 @@ export function GiftCard({ m, live }) {
   const redeem = s.kind === 'redeem';
   return (
     <div
-      className={`chat-pop relative mt-1 w-full max-w-[520px] overflow-hidden rounded-xl border border-[#F0B94D]/40 bg-gradient-to-br from-[#3a2e12] via-[#2b2410] to-[#1f1b12] p-3.5 ${live ? 'chat-glow' : ''}`}
-      style={{ '--glow': 'rgba(240, 185, 77, 0.45)' }}
+      className={`chat-pop relative mt-1 w-full max-w-[520px] overflow-hidden rounded-xl border border-[#D2B069]/40 bg-gradient-to-br from-[#3a2e12] via-[#2b2410] to-[#1f1b12] p-3.5 ${live ? 'chat-glow' : ''}`}
+      style={{ '--glow': 'rgba(210,176,105, 0.45)' }}
     >
-      <div className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full bg-[#F0B94D]/15 blur-2xl" />
+      <div className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full bg-[#D2B069]/15 blur-2xl" />
       <div className="flex items-center gap-3">
-        <div className="chat-gift-bounce flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F0B94D]/20 text-2xl">
-          {redeem ? <Sparkles className="h-6 w-6 text-[#F0B94D]" /> : '🎁'}
+        <div className="chat-gift-bounce flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#D2B069]/20 text-2xl">
+          {redeem ? <Sparkles className="h-6 w-6 text-[#D2B069]" /> : '🎁'}
         </div>
         <div className="min-w-0 flex-1">
           {redeem ? (
             <div className="text-[15px] leading-snug text-white">
               <span className="font-semibold" style={{ color: nameColor(m.author) }}>{m.author?.displayName}</span> redeemed{' '}
-              <span className="font-bold text-[#F0B94D]">{s.planLabel}</span>{s.amountCents ? '' : ' with points'}
+              <span className="font-bold text-[#D2B069]">{s.planLabel}</span>{s.amountCents ? '' : ' with points'}
             </div>
           ) : (
             <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[15px] leading-snug text-white">
@@ -51,7 +51,7 @@ export function GiftCard({ m, live }) {
                 <MiniAvatar user={s.recipient} />
                 <span className="font-semibold" style={{ color: nameColor(s.recipient) }}>{s.recipient?.displayName || s.recipient?.username}</span>
               </span>
-              <span className="font-bold text-[#F0B94D]">{s.planLabel}</span>
+              <span className="font-bold text-[#D2B069]">{s.planLabel}</span>
             </div>
           )}
           <div className="mt-0.5 text-xs text-[#C9B27A]">{paidLine(s)}</div>

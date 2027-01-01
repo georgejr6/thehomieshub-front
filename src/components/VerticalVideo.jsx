@@ -686,7 +686,7 @@ const togglePlayPause = () => {
 
                     {/* PREVIEW PILL — this is a server-sent preview clip */}
                     {isPreview && !previewEnded && playbackId && !isBlurred && (
-                        <div className="pointer-events-none absolute left-1/2 top-4 z-40 -translate-x-1/2 rounded-full bg-black/60 px-3 py-1 text-xs font-semibold text-[#F0B94D] backdrop-blur">
+                        <div className="pointer-events-none absolute left-1/2 top-4 z-40 -translate-x-1/2 rounded-full bg-black/60 px-3 py-1 text-xs font-semibold text-[#D2B069] backdrop-blur">
                             Preview{post.previewSeconds ? ` · ${post.previewSeconds}s` : ''}
                         </div>
                     )}
@@ -703,7 +703,7 @@ const togglePlayPause = () => {
                             {user ? (
                                 <>
                                     <p className="text-white/80 text-sm mb-5 leading-relaxed">That was the free part. Members watch every<br/>video in full, plus the whole Media Mode library.</p>
-                                    <Button onClick={() => setShowUpgradeModal(true)} className="bg-[#F0B94D] hover:bg-[#e0a83a] text-black font-bold w-full max-w-[260px] h-12 text-base rounded-xl">
+                                    <Button onClick={() => setShowUpgradeModal(true)} className="bg-[#D2B069] hover:bg-[#C09B53] text-black font-bold w-full max-w-[260px] h-12 text-base rounded-xl">
                                         Become a member
                                     </Button>
                                 </>
@@ -711,7 +711,7 @@ const togglePlayPause = () => {
                                 <>
                                     <p className="text-white/80 text-sm mb-5 leading-relaxed">Sign up free to keep watching,<br/>like and comment. Takes a few seconds.</p>
                                     <div className="w-full max-w-[260px] space-y-2">
-                                        <Button onClick={() => onLoginRequest?.({ tab: 'signup', redirect: `/watch/${post.id}` })} className="bg-[#F0B94D] hover:bg-[#e0a83a] text-black font-bold w-full h-12 text-base rounded-xl">
+                                        <Button onClick={() => onLoginRequest?.({ tab: 'signup', redirect: `/watch/${post.id}` })} className="bg-[#D2B069] hover:bg-[#C09B53] text-black font-bold w-full h-12 text-base rounded-xl">
                                             Sign up free
                                         </Button>
                                         <Button onClick={() => onLoginRequest?.({ tab: 'signin', redirect: `/watch/${post.id}` })} variant="ghost" className="w-full h-10 text-sm text-white hover:bg-white/10 hover:text-white rounded-xl">
@@ -736,7 +736,7 @@ const togglePlayPause = () => {
                         <div className="absolute inset-0 z-50 flex flex-col items-center justify-center p-6 text-center bg-black/85 backdrop-blur-sm">
                             <div className="mb-5">
                                 {post.thumbnail && <img src={post.thumbnail} alt="" className="w-20 h-20 rounded-xl object-cover mx-auto mb-3 opacity-70" />}
-                                <p className="text-[#F0B94D] text-xs font-semibold uppercase tracking-widest mb-1">Members Only</p>
+                                <p className="text-[#D2B069] text-xs font-semibold uppercase tracking-widest mb-1">Members Only</p>
                                 <h3 className="text-white font-bold text-base leading-snug line-clamp-2">{post.title || post.description?.slice(0, 60) || 'Exclusive Content'}</h3>
                                 <p className="text-white/50 text-xs mt-1">@{post.user.username}</p>
                             </div>
@@ -744,7 +744,7 @@ const togglePlayPause = () => {
                                 You've watched the free preview.<br/>
                                 {user ? 'Become a member to watch in full.' : 'Become a member or log in to watch in full.'}
                             </p>
-                            <Button onClick={user ? handleMediaMode : onLoginRequest} className="bg-[#F0B94D] hover:bg-[#e0a83a] text-black font-bold w-full max-w-[260px] h-12 text-base rounded-xl">
+                            <Button onClick={user ? handleMediaMode : onLoginRequest} className="bg-[#D2B069] hover:bg-[#C09B53] text-black font-bold w-full max-w-[260px] h-12 text-base rounded-xl">
                                 {user ? 'Become a Member' : 'Log In / Sign Up'}
                             </Button>
                             <p className="text-white/30 text-xs mt-4">or <button onClick={() => {

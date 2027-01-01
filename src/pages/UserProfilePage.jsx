@@ -162,7 +162,7 @@ const RealUserProfilePage = () => {
 
   const TIER_META = {
     discord: { label: 'Discord Member', color: '#5865F2', text: '#fff' },
-    homies:  { label: 'The Homie',      color: '#F0B94D', text: '#000' },
+    homies:  { label: 'The Homie',      color: '#D2B069', text: '#000' },
     nomad:   { label: 'Digital Nomad',  color: '#23A55A', text: '#fff' },
   };
 
@@ -170,7 +170,7 @@ const RealUserProfilePage = () => {
     // Stripe/CB subscription
     if (u?.subscription?.isActive) {
       return (
-        <Badge className="ml-2 font-semibold border-none" style={{ background: 'linear-gradient(90deg,#F0B94D,#d97706)', color: '#000' }}>
+        <Badge className="ml-2 font-semibold border-none" style={{ background: 'linear-gradient(90deg,#D2B069,#d97706)', color: '#000' }}>
           <Crown className="w-3 h-3 mr-1" /> Member
         </Badge>
       );
@@ -456,7 +456,7 @@ const RealUserProfilePage = () => {
                     {!isPremium && (
                       <Button
                         onClick={triggerLockedFeature}
-                        className="bg-gradient-to-r from-yellow-500 to-amber-600 text-white border-none hover:from-yellow-600 hover:to-amber-700"
+                        className="bg-gradient-to-r from-yellow-500 to-amber-600 text-black border-none hover:from-yellow-600 hover:to-amber-700"
                       >
                         <Lock className="h-3 w-3 mr-2" /> Upgrade to Unlock Posting
                       </Button>

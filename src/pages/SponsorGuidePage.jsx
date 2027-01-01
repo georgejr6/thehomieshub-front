@@ -69,7 +69,7 @@ export default function SponsorGuidePage() {
         </Card>
 
         {method === 'coinbase' && (
-          <p className="mt-4 flex gap-2 rounded-xl border border-[#ffee58]/30 bg-[#ffee58]/10 p-3 text-sm text-[#fff59d]">
+          <p className="mt-4 flex gap-2 rounded-xl border border-[#E4C686]/30 bg-[#E4C686]/10 p-3 text-sm text-[#EFD799]">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
             Always pick the Algorand network when sending USDC. Sending it on another network can lose the money.
           </p>

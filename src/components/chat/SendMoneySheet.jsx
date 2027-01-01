@@ -111,7 +111,7 @@ export default function SendMoneySheet({ open, channel, onClose, onDone, onPoint
           {step !== 'method' && (
             <button type="button" onClick={() => !busy && setStep('method')} aria-label="Back" className="-ml-1.5 rounded-full p-1.5 text-white/60 hover:bg-white/10 hover:text-white"><ChevronLeft className="h-5 w-5" /></button>
           )}
-          <HeartHandshake className="h-5 w-5 text-[#F0B94D]" />
+          <HeartHandshake className="h-5 w-5 text-[#D2B069]" />
           <h2 className="text-lg font-bold">Send money</h2>
           <button ref={closeBtn} type="button" onClick={onClose} disabled={busy} aria-label="Close" className="ml-auto rounded-full p-1.5 text-white/60 hover:bg-white/10 hover:text-white"><X className="h-5 w-5" /></button>
         </div>
@@ -122,7 +122,7 @@ export default function SendMoneySheet({ open, channel, onClose, onDone, onPoint
               <p className="mb-4 text-sm text-white/60">Support The Homies. Your tip shows up in #{channel?.name} as a highlighted card. How do you want to send it?</p>
               <div className="grid gap-2.5">
                 <Method icon={CreditCard} accent="#5865F2" title="Card, Apple Pay or Google Pay" desc={card ? `One tap with ${card.brand?.toUpperCase?.() || 'card'} •• ${card.last4}` : 'Secure checkout by Stripe'} onClick={() => setStep('card')} />
-                <Method icon={Coins} accent="#F0B94D" title="Homies Points" desc="Send points as a pinned shoutout" onClick={() => { onClose(); onPoints?.(); }} />
+                <Method icon={Coins} accent="#D2B069" title="Homies Points" desc="Send points as a pinned shoutout" onClick={() => { onClose(); onPoints?.(); }} />
                 <Method icon={Bitcoin} accent="#F7931A" title="Crypto" desc="USDC, ETH, BTC and more" locked />
               </div>
             </div>

@@ -28,7 +28,7 @@ export default function OrderCard({ order }) {
           {order.createdAt && <p className="text-xs text-white/45">{new Date(order.createdAt).toLocaleDateString([], { month: 'long', day: 'numeric', year: 'numeric' })}</p>}
         </div>
         <span className={cn('inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold',
-          order.status === 'shipped' ? 'bg-[#1f8f4e]/20 text-[#7be0a5]' : ended ? 'bg-white/10 text-white/60' : 'bg-[#f0b94d]/15 text-[#f6d48f]')}>
+          order.status === 'shipped' ? 'bg-[#1f8f4e]/20 text-[#7be0a5]' : ended ? 'bg-white/10 text-white/60' : 'bg-[#D2B069]/15 text-[#EFD799]')}>
           <Icon className="h-3.5 w-3.5" /> {s.label}
         </span>
       </div>
@@ -37,8 +37,8 @@ export default function OrderCard({ order }) {
         <div className="mt-4 flex items-center gap-2" aria-hidden>
           {TRACK.map((t, i) => (
             <React.Fragment key={t}>
-              <span className={cn('flex h-6 w-6 items-center justify-center rounded-full text-[10px]', i <= stage ? 'bg-[#f0b94d] text-black' : 'bg-white/10 text-white/40')}>{i < stage || (i === stage && t === 'shipped') ? <Check className="h-3 w-3" /> : i + 1}</span>
-              {i < TRACK.length - 1 && <span className={cn('h-px flex-1', i < stage ? 'bg-[#f0b94d]' : 'bg-white/10')} />}
+              <span className={cn('flex h-6 w-6 items-center justify-center rounded-full text-[10px]', i <= stage ? 'bg-[#D2B069] text-black' : 'bg-white/10 text-white/40')}>{i < stage || (i === stage && t === 'shipped') ? <Check className="h-3 w-3" /> : i + 1}</span>
+              {i < TRACK.length - 1 && <span className={cn('h-px flex-1', i < stage ? 'bg-[#D2B069]' : 'bg-white/10')} />}
             </React.Fragment>
           ))}
         </div>
@@ -55,7 +55,7 @@ export default function OrderCard({ order }) {
                 <span className="min-w-0 truncate">{i.name}{i.variantName ? <span className="text-white/45"> · {i.variantName}</span> : null} × {i.quantity}</span>
                 <span className="shrink-0">{usd(i.unitCents * i.quantity)}</span>
               </div>
-              {i.kind === 'custom' && <p className="text-xs text-[#f0b94d]/80">Your design</p>}
+              {i.kind === 'custom' && <p className="text-xs text-[#D2B069]/80">Your design</p>}
               {(i.addons || []).map((a) => (
                 <p key={a.key} className="flex justify-between gap-2 text-xs text-white/50">
                   <span className="truncate">+ {a.label}{a.text ? ` · “${a.text}”` : ''}</span>
@@ -73,7 +73,7 @@ export default function OrderCard({ order }) {
           {order.shipments.map((sh, n) => (
             <p key={n} className="text-white/70">
               {sh.carrier || 'Shipped'}{sh.trackingNumber ? ` · ${sh.trackingNumber}` : ''}{' '}
-              {/^https:\/\//.test(sh.trackingUrl || '') && <a href={sh.trackingUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#f0b94d] underline-offset-4 hover:underline">Track package</a>}
+              {/^https:\/\//.test(sh.trackingUrl || '') && <a href={sh.trackingUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#D2B069] underline-offset-4 hover:underline">Track package</a>}
             </p>
           ))}
         </div>

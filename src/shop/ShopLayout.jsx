@@ -102,7 +102,7 @@ function ShopHeader({ studio }) {
           <button
             type="button"
             onClick={openCart}
-            className="relative hidden h-10 items-center gap-2 rounded-full bg-white px-4 text-[13px] font-semibold text-black transition hover:bg-[#f0b94d] md:inline-flex"
+            className="relative hidden h-10 items-center gap-2 rounded-full bg-white px-4 text-[13px] font-semibold text-black transition hover:bg-[#D2B069] md:inline-flex"
             aria-label={`Bag, ${cart.count} item${cart.count === 1 ? '' : 's'}`}
           >
             <ShoppingBag className="h-4 w-4" />
@@ -124,7 +124,7 @@ function TabBar() {
       <div className="flex h-16">
         <NavLink to="/shop" end className={tab}><Store className="h-5 w-5" />Shop</NavLink>
         <NavLink to="/shop/design" className={tab}>
-          {({ isActive }) => (<><span className={cn('flex h-7 w-7 items-center justify-center rounded-full', isActive ? 'bg-[#f0b94d] text-black' : 'bg-[#f0b94d]/15 text-[#f0b94d]')}><Wand2 className="h-4 w-4" /></span>Design</>)}
+          {({ isActive }) => (<><span className={cn('flex h-7 w-7 items-center justify-center rounded-full', isActive ? 'bg-[#D2B069] text-black' : 'bg-[#D2B069]/15 text-[#D2B069]')}><Wand2 className="h-4 w-4" /></span>Design</>)}
         </NavLink>
         <button type="button" onClick={openCart} className="relative flex h-full flex-1 flex-col items-center justify-center gap-1 text-[11px] font-medium text-white/45" aria-label={`Bag, ${cart.count} item${cart.count === 1 ? '' : 's'}`}>
           <span className="relative"><ShoppingBag className="h-5 w-5" />{cart.count > 0 && <span className="absolute -right-2 -top-1.5 min-w-[18px] rounded-full bg-white px-1 text-center text-[10px] font-bold leading-[18px] text-black">{cart.count}</span>}</span>

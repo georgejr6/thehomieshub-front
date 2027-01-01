@@ -51,7 +51,7 @@ export default function StudioOverlay() {
           exit={{ opacity: 0, scale: 0.99, transition: { duration: 0.15 } }}
         >
           <div className="flex h-14 shrink-0 items-center gap-3 border-b border-white/[0.07] px-5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#f0b94d]/15 text-[#f0b94d]"><Wand2 className="h-4 w-4" /></span>
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#D2B069]/15 text-[#D2B069]"><Wand2 className="h-4 w-4" /></span>
             <p><Wordmark className="text-[16px]" /></p>
             <span className="ml-3 hidden text-xs text-white/40 xl:inline">Saves automatically · Esc to close</span>
             <button type="button" data-autofocus onClick={closeStudio} aria-label="Close"

@@ -193,7 +193,7 @@ const AdminVisitors = () => {
           {[1, 7, 30].map(d => (
             <button key={d} onClick={() => setDays(d)}
               className="px-3 py-1.5 rounded-lg text-sm font-semibold border"
-              style={days === d ? { borderColor: '#F0B94D', color: '#F0B94D', background: 'rgba(240,185,77,0.1)' } : { borderColor: '#333', color: '#888' }}>
+              style={days === d ? { borderColor: '#D2B069', color: '#D2B069', background: 'rgba(210,176,105,0.1)' } : { borderColor: '#333', color: '#888' }}>
               {d}d
             </button>
           ))}

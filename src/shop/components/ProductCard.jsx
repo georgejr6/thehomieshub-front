@@ -36,7 +36,7 @@ function CardShell({ to, studio, img, alt, altImg, fallback, title, sub, price, 
             imgClassName="p-[7%] transition-transform duration-700 ease-out group-hover:scale-[1.035]" loading={priority ? 'eager' : 'lazy'} />
           {altImg && <img src={altImg} alt="" aria-hidden loading="lazy" decoding="async" className={cn('absolute inset-0 h-full w-full bg-[#f2f1ed] object-contain p-[7%] transition-opacity duration-500', hover ? 'opacity-100' : 'opacity-0')} />}
           {soldOut ? <span className="absolute left-3 top-3 rounded-full bg-black/80 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white">Sold out</span>
-            : flag && <span className="absolute left-3 top-3 rounded-full bg-black px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#f0b94d]">{flag}</span>}
+            : flag && <span className="absolute left-3 top-3 rounded-full bg-black px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#D2B069]">{flag}</span>}
         </div>
         <div className="mt-3 flex items-start justify-between gap-3 px-0.5">
           <div className="min-w-0">

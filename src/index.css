@@ -80,6 +80,17 @@ mux-player {
 }
 
 @layer utilities {
+  /* Solid gold fills get the disc's metal sheen; tints like bg-primary/10 stay flat. */
+  .bg-primary,
+  .bg-\[\#D2B069\] {
+    background-image: var(--gold-metal);
+  }
+  button.bg-primary:hover,
+  a.bg-primary:hover,
+  button.bg-\[\#D2B069\]:hover,
+  a.bg-\[\#D2B069\]:hover {
+    filter: brightness(1.08);
+  }
   .pb-safe {
     padding-bottom: var(--safe-area-inset-bottom);
   }
@@ -107,9 +118,9 @@ mux-player {
 /* ── Global gold scrollbar ───────────────────────────────────────────────── */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #F0B94D; border-radius: 9999px; }
-::-webkit-scrollbar-thumb:hover { background: #e0a83a; }
-* { scrollbar-width: thin; scrollbar-color: #F0B94D transparent; }
+::-webkit-scrollbar-thumb { background: #D2B069; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #C09B53; }
+* { scrollbar-width: thin; scrollbar-color: #D2B069 transparent; }
 
 /* Media mode — Netflix red scrollbar */
 #media-scroller::-webkit-scrollbar-thumb { background: #e50914; }
@@ -221,8 +232,8 @@ mux-player {
   100% { transform: translate3d(var(--dx), var(--dy), 0) rotate(var(--rot)) scale(1); opacity: 0; }
 }
 @keyframes chat-glow {
-  0%, 100% { box-shadow: 0 0 0 0 var(--glow, rgba(240, 185, 77, 0.0)); }
-  50% { box-shadow: 0 0 22px 2px var(--glow, rgba(240, 185, 77, 0.35)); }
+  0%, 100% { box-shadow: 0 0 0 0 var(--glow, rgba(210,176,105, 0.0)); }
+  50% { box-shadow: 0 0 22px 2px var(--glow, rgba(210,176,105, 0.35)); }
 }
 @keyframes chat-float-up {
   0% { transform: translate(-50%, 14px); opacity: 0; }
@@ -250,9 +261,9 @@ mux-player {
   100% { background-color: rgba(88, 101, 242, 0.22); box-shadow: 0 0 0 0 rgba(88, 101, 242, 0); }
 }
 @keyframes chat-everyone-pop {
-  0% { background-color: rgba(240, 185, 77, 0.9); box-shadow: 0 0 0 4px rgba(240, 185, 77, 0.55); }
-  40% { box-shadow: 0 0 0 2px rgba(240, 185, 77, 0.35); }
-  100% { background-color: rgba(240, 185, 77, 0.22); box-shadow: 0 0 0 0 rgba(240, 185, 77, 0); }
+  0% { background-color: rgba(210,176,105, 0.9); box-shadow: 0 0 0 4px rgba(210,176,105, 0.55); }
+  40% { box-shadow: 0 0 0 2px rgba(210,176,105, 0.35); }
+  100% { background-color: rgba(210,176,105, 0.22); box-shadow: 0 0 0 0 rgba(210,176,105, 0); }
 }
 .chat-mention-pop { animation: chat-mention-pop 650ms ease-out both; }
 .chat-everyone-pop { animation: chat-everyone-pop 950ms ease-out both; }

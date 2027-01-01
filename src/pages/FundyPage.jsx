@@ -7,7 +7,7 @@ import {
 } from 'lucide-react';
 import api from '@/api/homieshub';
 
-const GOLD = '#E5A62E';
+const GOLD = '#D2B069';
 const BR_GREEN = '#009B3A';
 const BR_YELLOW = '#FEDF00';
 

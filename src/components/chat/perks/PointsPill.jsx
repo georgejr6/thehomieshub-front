@@ -45,7 +45,7 @@ export default function PointsPill({ wallet, onClick }) {
       type="button"
       onClick={onClick}
       title="Homies Points — gift memberships, send shoutouts, buy points"
-      className="relative flex items-center gap-1.5 rounded-full bg-[#F0B94D]/15 px-2.5 py-1 text-sm font-semibold text-[#F0B94D] transition-colors hover:bg-[#F0B94D]/25 active:scale-95"
+      className="relative flex items-center gap-1.5 rounded-full bg-[#D2B069]/15 px-2.5 py-1 text-sm font-semibold text-[#D2B069] transition-colors hover:bg-[#D2B069]/25 active:scale-95"
     >
       <Coins className="h-4 w-4" />
       <span className="tabular-nums">{target == null ? '—' : shown.toLocaleString()}</span>

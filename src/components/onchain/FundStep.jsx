@@ -63,7 +63,7 @@ export default function FundStep({ funds, cents, needUsdc, checking, onCheck, ad
                 <li className="flex gap-3">
                   <Num n={1} done={hasAlgo && funds?.usdc > 0} />
                   <div>
-                    <div className="font-semibold">On Coinbase, buy about <span className="text-[#ffee58]">$3 of ALGO</span> and <span className="text-[#ffee58]">{usd(cents + 100)} of USDC</span></div>
+                    <div className="font-semibold">On Coinbase, buy about <span className="text-[#E4C686]">$3 of ALGO</span> and <span className="text-[#E4C686]">{usd(cents + 100)} of USDC</span></div>
                     <div className="text-sm text-white/60">The extra $1 covers Coinbase&apos;s fee for sending it out. The ALGO lets your wallet hold USDC and covers tiny network fees. Use a debit card if you can: bank transfers can be held for days.</div>
                   </div>
                 </li>
@@ -82,14 +82,14 @@ export default function FundStep({ funds, cents, needUsdc, checking, onCheck, ad
                 <li className="flex gap-3">
                   <Num n={3} done={funds && funds.optedIn} />
                   <div>
-                    <div className="font-semibold">In Pera, add <span className="text-[#ffee58]">USDC</span></div>
+                    <div className="font-semibold">In Pera, add <span className="text-[#E4C686]">USDC</span></div>
                     <div className="text-sm text-white/60">Tap <b>+</b> / Add asset, search USDC and pick the one with ID <b>31566704</b>. It uses a tiny bit of the ALGO.</div>
                   </div>
                 </li>
                 <li className="flex gap-3">
                   <Num n={4} done={funds && funds.optedIn && needUsdc === 0} />
                   <div>
-                    <div className="font-semibold">Send the USDC to Pera on the <span className="text-[#ffee58]">Algorand</span> network</div>
+                    <div className="font-semibold">Send the USDC to Pera on the <span className="text-[#E4C686]">Algorand</span> network</div>
                     <div className="text-sm text-white/60">In Coinbase: <b>Send</b> → USDC → same Pera address. When it asks for a network, pick <b>Algorand</b>. Any other network can lose the money.</div>
                   </div>
                 </li>
@@ -106,7 +106,7 @@ export default function FundStep({ funds, cents, needUsdc, checking, onCheck, ad
               <li className="flex gap-3">
                 <Num n={1} done={funds && funds.algo >= 0.3} />
                 <div>
-                  <div className="font-semibold">In Pera, tap <span className="text-[#ffee58]">Buy</span> and buy ALGO with your card</div>
+                  <div className="font-semibold">In Pera, tap <span className="text-[#E4C686]">Buy</span> and buy ALGO with your card</div>
                   <div className="text-sm text-white/60">
                     Buy about <b>${Math.ceil(amount + 3)}</b> — enough for your {usd(cents)} plus a few dollars of ALGO your wallet keeps for network fees. The card provider may ask for ID the first time.
                   </div>
@@ -115,7 +115,7 @@ export default function FundStep({ funds, cents, needUsdc, checking, onCheck, ad
               <li className="flex gap-3">
                 <Num n={2} done={funds && funds.optedIn && needUsdc === 0} />
                 <div>
-                  <div className="font-semibold">Tap <span className="text-[#ffee58]">Swap</span>: ALGO → USDC</div>
+                  <div className="font-semibold">Tap <span className="text-[#E4C686]">Swap</span>: ALGO → USDC</div>
                   <div className="text-sm text-white/60">
                     Swap at least <b>{needUsdc != null ? `$${(Math.ceil(needUsdc * 100) / 100).toFixed(2)}` : usd(cents)}</b> worth into USDC. Pera adds USDC to your wallet automatically. Keep a little ALGO left over.
                   </div>

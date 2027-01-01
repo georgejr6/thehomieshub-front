@@ -137,12 +137,12 @@ function Hero({ fams, loading }) {
   const slide = slides[i % Math.max(1, slides.length)];
   return (
     <section className="relative overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_70%_at_85%_10%,rgba(240,185,77,0.12),transparent_60%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_70%_at_85%_10%,rgba(210,176,105,0.12),transparent_60%)]" />
       <div className="relative mx-auto grid max-w-[1320px] items-center gap-10 px-4 pb-12 pt-8 sm:px-6 md:grid-cols-[1.05fr_1fr] md:gap-16 md:pb-20 md:pt-14 lg:px-10">
         <div>
-          <Eyebrow className="text-[#f0b94d]/90">Drop 02 · From the streams</Eyebrow>
+          <Eyebrow className="text-[#D2B069]/90">Drop 02 · From the streams</Eyebrow>
           <h1 className="font-display mt-5 text-[clamp(2.9rem,7.2vw,6.25rem)] leading-[0.9]">
-            Say it with<br />your <span className="font-serif-i normal-case text-[#f0b94d]">chest.</span>
+            Say it with<br />your <span className="font-serif-i normal-case text-[#D2B069]">chest.</span>
           </h1>
           <p className="mt-6 max-w-md text-[15px] leading-relaxed text-white/60">
             56 phrases from the streams on tees, hoodies and embroidered dad hats. Add your name, a back print or embroidery to any piece — or design your own.
@@ -170,7 +170,7 @@ function Hero({ fams, loading }) {
                 <div className="flex shrink-0 gap-1.5">
                   {slides.map((sl, n) => (
                     <button key={sl.key} type="button" aria-label={`Show ${sl.phrase}`} aria-pressed={n === i} onClick={() => setI(n)} className="flex h-6 items-center px-0.5">
-                      <span className={cn('block h-1.5 rounded-full transition-all', n === i ? 'w-5 bg-[#f0b94d]' : 'w-1.5 bg-white/25')} />
+                      <span className={cn('block h-1.5 rounded-full transition-all', n === i ? 'w-5 bg-[#D2B069]' : 'w-1.5 bg-white/25')} />
                     </button>
                   ))}
                 </div>
@@ -252,10 +252,10 @@ function StudioEntry() {
     <section className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-10">
       <Link to="/shop/design" className="group relative grid overflow-hidden rounded-[28px] border border-white/10 bg-[#111113] md:grid-cols-[1.2fr_1fr]">
         <div className="relative z-10 p-7 sm:p-10">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#f0b94d]">The Homies Shop</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#D2B069]">The Homies Shop</p>
           <h2 className="font-display mt-3 text-4xl leading-[0.95] sm:text-5xl">Design your own.</h2>
           <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/55">Pick a blank tee, hoodie, crewneck or hat. Add your text or upload a picture, place it where you want, see it on the garment, and order. Saves as you go.</p>
-          <span className="mt-7 inline-flex h-12 items-center gap-2 rounded-full bg-[#f0b94d] px-6 text-sm font-semibold text-black transition group-hover:brightness-110">Start designing <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" /></span>
+          <span className="mt-7 inline-flex h-12 items-center gap-2 rounded-full bg-[#D2B069] px-6 text-sm font-semibold text-black transition group-hover:brightness-110">Start designing <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" /></span>
         </div>
         <GarmentSlideshow />
       </Link>
@@ -311,7 +311,7 @@ function GuidesRail() {
             className="group block w-[62vw] shrink-0 snap-start sm:w-[280px]">
             <div className="relative aspect-[4/5] overflow-hidden rounded-[22px] bg-[#f2f1ed]">
               <ShopImage src={g.image} alt={g.name} fit="cover" className="absolute inset-0" imgClassName="transition-transform duration-700 ease-out group-hover:scale-[1.035]" />
-              <span className="absolute left-3 top-3 rounded-full bg-black px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#f0b94d]">Digital</span>
+              <span className="absolute left-3 top-3 rounded-full bg-black px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#D2B069]">Digital</span>
             </div>
             <div className="mt-3 flex items-start justify-between gap-3 px-0.5">
               <div className="min-w-0">
@@ -330,7 +330,7 @@ function GuidesRail() {
 function ComingSoon() {
   return (
     <div className="mx-auto flex min-h-[70vh] max-w-2xl flex-col items-center justify-center px-4 text-center">
-      <Eyebrow className="text-[#f0b94d]">The Homies Shop</Eyebrow>
+      <Eyebrow className="text-[#D2B069]">The Homies Shop</Eyebrow>
       <h1 className="font-display mt-5 text-6xl leading-[0.9]">Merch is<br />coming soon</h1>
       <p className="mt-5 text-white/60">The first drop is almost here. Check back shortly.</p>
       <ShopButton as={Link} to="/browse" variant="ghost" className="mt-8">Back to The Homies</ShopButton>

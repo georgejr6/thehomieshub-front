@@ -42,8 +42,8 @@ export function MembershipWall() {
   return (
     <div className="flex min-h-full items-center justify-center px-4 py-10">
       <div className="w-full max-w-lg text-center">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F0B94D]/15">
-          <Lock className="h-8 w-8 text-[#F0B94D]" />
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#D2B069]/15">
+          <Lock className="h-8 w-8 text-[#D2B069]" />
         </div>
         <h1 className="mt-5 text-3xl font-extrabold text-white sm:text-4xl">Members only</h1>
         <p className="mt-2 text-base text-muted-foreground">Everything in The Homies is for members. Join to unlock it all.</p>
@@ -51,7 +51,7 @@ export function MembershipWall() {
         <div className="mt-6 space-y-2 text-left">
           {PERKS.map(({ icon: Icon, title, text }) => (
             <div key={title} className="flex items-start gap-3 rounded-xl border border-white/5 bg-white/[0.03] p-3">
-              <Icon className="mt-0.5 h-5 w-5 shrink-0 text-[#F0B94D]" />
+              <Icon className="mt-0.5 h-5 w-5 shrink-0 text-[#D2B069]" />
               <div>
                 <div className="font-semibold text-white">{title}</div>
                 <div className="text-sm text-muted-foreground">{text}</div>
@@ -60,7 +60,7 @@ export function MembershipWall() {
           ))}
         </div>
 
-        <Link to="/memberships" className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#F0B94D] py-3.5 text-lg font-bold text-black transition-transform hover:scale-[1.01] active:scale-[0.99]">
+        <Link to="/memberships" className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#D2B069] py-3.5 text-lg font-bold text-black transition-transform hover:scale-[1.01] active:scale-[0.99]">
           <Crown className="h-5 w-5" /> Become a member
         </Link>
 
@@ -91,12 +91,12 @@ export function SignInWall({ onLoginRequest }) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4 py-10 text-foreground">
       <div className="w-full max-w-md text-center">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F0B94D]/15">
-          <Lock className="h-8 w-8 text-[#F0B94D]" />
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#D2B069]/15">
+          <Lock className="h-8 w-8 text-[#D2B069]" />
         </div>
         <h1 className="mt-5 text-3xl font-extrabold text-white">Sign in to The Homies</h1>
         <p className="mt-2 text-muted-foreground">Everything here is for verified homies. Sign in, or join the community to get started.</p>
-        <button type="button" onClick={onLoginRequest} className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#F0B94D] py-3.5 text-lg font-bold text-black transition-transform hover:scale-[1.01] active:scale-[0.99]">
+        <button type="button" onClick={onLoginRequest} className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#D2B069] py-3.5 text-lg font-bold text-black transition-transform hover:scale-[1.01] active:scale-[0.99]">
           <LogIn className="h-5 w-5" /> Sign in
         </button>
         <Link to={JOIN_PATH} className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[#5865F2] py-3 font-semibold text-white transition-colors hover:bg-[#4752C4]">

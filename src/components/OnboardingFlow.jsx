@@ -279,7 +279,7 @@ export default function OnboardingFlow({ isOpen, onClose }) {
                   </p>
                   <div className="flex justify-center">
                     <motion.div key={featIdx}
-                      animate={{ boxShadow: ['0 0 0 0px rgba(240,185,77,0.55)', '0 0 0 22px rgba(240,185,77,0)', '0 0 0 0px rgba(240,185,77,0)'] }}
+                      animate={{ boxShadow: ['0 0 0 0px rgba(210,176,105,0.55)', '0 0 0 22px rgba(210,176,105,0)', '0 0 0 0px rgba(210,176,105,0)'] }}
                       transition={{ duration: 2, repeat: Infinity, ease: 'easeOut' }}
                       className="p-6 rounded-full bg-primary/10 border border-primary/40">
                       <Icon className="h-14 w-14 text-primary" />

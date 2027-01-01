@@ -32,7 +32,7 @@ const FORM_TYPES = [
   },
 ];
 
-const GOLD = '#F0B94D';
+const GOLD = '#D2B069';
 const emptyForm = () => ({ title: '', partyAName: '', partyAEmail: '', partyBName: '', partyBEmail: '', date: '', terms: '' });
 
 const MyConsentModule = ({ isOpen, onOpenChange }) => {

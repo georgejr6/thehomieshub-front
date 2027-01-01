@@ -127,7 +127,7 @@ export default function MusicFeedCard({ post, index, isVisible, onLoginRequest }
             {post.cover ? (
               <img src={post.cover} alt="" className="h-full w-full object-cover" />
             ) : (
-              <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#5865F2] to-[#F0B94D]"><Music2 className="h-20 w-20 text-white/80" /></div>
+              <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#5865F2] to-[#D2B069]"><Music2 className="h-20 w-20 text-white/80" /></div>
             )}
             <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/70 to-transparent" />
             <WaveViz playing={playing} active={isVisible} className="absolute inset-x-0 bottom-0 h-20 w-full" />
@@ -149,7 +149,7 @@ export default function MusicFeedCard({ post, index, isVisible, onLoginRequest }
         </div>
 
         <div className="mt-5 w-[min(72vw,340px)]">
-          <div className="h-1 overflow-hidden rounded-full bg-white/15"><div className="h-full rounded-full bg-[#F0B94D] transition-[width] duration-300" style={{ width: `${pct}%` }} /></div>
+          <div className="h-1 overflow-hidden rounded-full bg-white/15"><div className="h-full rounded-full bg-[#D2B069] transition-[width] duration-300" style={{ width: `${pct}%` }} /></div>
           <div className="mt-1 flex justify-between text-[11px] text-white/50"><span>{fmt(t)}</span><span>{fmt(isPreview ? limit : (post.duration || 0))}</span></div>
         </div>
       </div>

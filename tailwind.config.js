@@ -1,5 +1,11 @@
 import { fontFamily } from 'tailwindcss/defaultTheme';
 
+// DIGITVL disc gold. Stock yellow/amber both map here so every gold in the app matches.
+const gold = {
+	50: '#FDF8E8', 100: '#FBF0CF', 200: '#FBE8AD', 300: '#EFD799', 400: '#E4C686', 500: '#D2B069',
+	600: '#B08B47', 700: '#9C7738', 800: '#6E5226', 900: '#4A3618', 950: '#2A1E0C',
+};
+
 /** @type {import('tailwindcss').Config} */
 export const content = [
 	'./pages/**/*.{js,jsx}',
@@ -17,6 +23,8 @@ export const theme = {
 	},
 	extend: {
     colors: {
+      yellow: gold,
+      amber: gold,
       border: 'hsl(var(--border))',
       input: 'hsl(var(--input))',
       ring: 'hsl(var(--ring))',
