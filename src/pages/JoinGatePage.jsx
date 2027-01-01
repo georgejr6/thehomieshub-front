@@ -51,7 +51,7 @@ function NoDiscordNeeded({ delay = 0.15 }) {
 // Finish screen: a little Homies Chat that "comes alive" — channels, then messages.
 const PREVIEW_CHANNELS = ['announcements', 'general', 'travel', 'nightlife'];
 const PREVIEW_MESSAGES = [
-  { name: 'homie_jay', color: '#F0B94D', text: "who's pulling up this weekend? 🔥" },
+  { name: 'homie_jay', color: '#D2B069', text: "who's pulling up this weekend? 🔥" },
   { name: 'nomad.k', color: '#23A55A', text: "just landed ✈️ who's out tonight?" },
   { name: 'dre', color: '#8B95F9', text: "welcome in! say what's up 👋" },
 ];
@@ -123,7 +123,7 @@ const TIERS = [
   },
   {
     key: 'homies', name: 'The Homie', tagline: 'Full app access + Discord',
-    Icon: Crown, accent: '#F0B94D',
+    Icon: Crown, accent: '#D2B069',
     monthly: { price: '$15', per: '/mo' },
     yearly:  { price: '$100', per: '/yr', sub: 'just $8.33/mo' },
   },

@@ -61,11 +61,11 @@ const FeatureLockedModal = ({ isOpen, onOpenChange }) => {
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-lg bg-[#0a0a0a] text-white border border-gray-800">
         <div className="flex flex-col items-center pt-6">
-          <div className="bg-[#fbbf24] p-3 rounded-full mb-4">
+          <div className="bg-[#D2B069] p-3 rounded-full mb-4">
             <Clapperboard className="h-8 w-8 text-black" />
           </div>
           <DialogHeader className="text-center space-y-2">
-            <DialogTitle className="text-2xl text-[#fbbf24] font-bold">Upgrade Your Plan</DialogTitle>
+            <DialogTitle className="text-2xl text-[#D2B069] font-bold">Upgrade Your Plan</DialogTitle>
             <DialogDescription className="text-center text-gray-400">
               Unlock your potential with premium features.
             </DialogDescription>
@@ -81,7 +81,7 @@ const FeatureLockedModal = ({ isOpen, onOpenChange }) => {
                 className={cn(
                   "flex flex-col justify-between border-2 rounded-xl p-4 cursor-pointer transition-all h-full",
                   selectedPlan === plan.id
-                    ? "border-[#fbbf24] bg-[#fbbf24]/5"
+                    ? "border-[#D2B069] bg-[#D2B069]/5"
                     : "border-gray-800 hover:border-gray-700 bg-black"
                 )}
               >
@@ -118,7 +118,7 @@ const FeatureLockedModal = ({ isOpen, onOpenChange }) => {
               className="w-12 h-6 bg-gray-800 rounded-full relative cursor-pointer p-1 transition-colors hover:bg-gray-700"
               onClick={() => setBillingCycle(prev => prev === 'monthly' ? 'yearly' : 'monthly')}
             >
-              <div className={cn("w-4 h-4 bg-[#fbbf24] rounded-full shadow-sm transition-transform duration-200", billingCycle === 'yearly' && "translate-x-6")} />
+              <div className={cn("w-4 h-4 bg-[#D2B069] rounded-full shadow-sm transition-transform duration-200", billingCycle === 'yearly' && "translate-x-6")} />
             </div>
             <span className={cn("text-sm font-medium", billingCycle === 'yearly' ? "text-white" : "text-gray-400")}>Yearly (Save more!)</span>
           </div>
@@ -130,7 +130,7 @@ const FeatureLockedModal = ({ isOpen, onOpenChange }) => {
               placeholder="Enter code"
               value={discountCode}
               onChange={(e) => setDiscountCode(e.target.value)}
-              className="bg-[#1a1a1a] border-gray-800 text-white placeholder:text-gray-500 focus-visible:ring-[#fbbf24]"
+              className="bg-[#1a1a1a] border-gray-800 text-white placeholder:text-gray-500 focus-visible:ring-[#D2B069]"
             />
           </div> */}
         </div>
@@ -140,14 +140,14 @@ const FeatureLockedModal = ({ isOpen, onOpenChange }) => {
             variant="outline"
             onClick={() => onOpenChange(false)}
             disabled={isSubmitting}
-            className="w-full sm:w-auto border-[#fbbf24] text-[#fbbf24] hover:bg-[#fbbf24]/10 bg-transparent"
+            className="w-full sm:w-auto border-[#D2B069] text-[#D2B069] hover:bg-[#D2B069]/10 bg-transparent"
           >
             Cancel
           </Button>
           <Button
             onClick={handlePayment}
             disabled={isSubmitting}
-            className="w-full sm:w-auto bg-[#fbbf24] text-black hover:bg-[#f59e0b] font-semibold"
+            className="w-full sm:w-auto bg-[#D2B069] text-black hover:bg-[#C09B53] font-semibold"
           >
             {isSubmitting ? "Redirecting..." : "Continue to Payment"}
           </Button>

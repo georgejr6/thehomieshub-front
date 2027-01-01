@@ -35,7 +35,7 @@ const BOTS = {
     name: 'DirectoryBro',
     tag: 'Trips · Flights · Planning',
     icon: Compass,
-    accent: '#F0B94D', // gold
+    accent: '#D2B069', // gold
     endpoint: '/ai/directorybro/chat',
     bubbles: [
       'Cheapest flights to Cartagena?',
@@ -140,7 +140,7 @@ const UpgradeButton = ({ size = 'default' }) => (
   <Link to="/memberships">
     <Button
       size={size}
-      className="bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 text-black font-bold gap-2 shadow-[0_0_16px_rgba(240,185,77,0.4)]"
+      className="bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 text-black font-bold gap-2 shadow-[0_0_16px_rgba(210,176,105,0.4)]"
     >
       <Crown className="h-4 w-4" />
       Upgrade to Member
@@ -479,7 +479,7 @@ const MyAIPage = () => {
       const isWalletWall = !!msg.walletMessage || typeof msg.walletMessage === 'string';
       return (
         <motion.div key={msg.id} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="flex justify-center">
-          <div className="max-w-sm w-full bg-zinc-900 border border-amber-500/50 rounded-2xl p-6 flex flex-col items-center gap-4 text-center shadow-[0_0_30px_rgba(240,185,77,0.1)]">
+          <div className="max-w-sm w-full bg-zinc-900 border border-amber-500/50 rounded-2xl p-6 flex flex-col items-center gap-4 text-center shadow-[0_0_30px_rgba(210,176,105,0.1)]">
             <div className="w-12 h-12 rounded-full bg-amber-500/10 border border-amber-500/30 flex items-center justify-center">
               <Lock className="h-5 w-5 text-amber-400" />
             </div>
@@ -493,7 +493,7 @@ const MyAIPage = () => {
             </div>
             {isWalletWall ? (
               <Link to="/wallet">
-                <Button className="bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 text-black font-bold gap-2 shadow-[0_0_16px_rgba(240,185,77,0.4)]">
+                <Button className="bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 text-black font-bold gap-2 shadow-[0_0_16px_rgba(210,176,105,0.4)]">
                   <Wallet className="h-4 w-4" />
                   Add Points
                 </Button>

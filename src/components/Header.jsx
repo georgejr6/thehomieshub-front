@@ -298,7 +298,7 @@ const Header = ({
               Log in
             </button>
             <button type="button" onClick={() => onLoginClick?.('signup')}
-              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#F0B94D] px-4 text-sm font-extrabold text-black shadow-[0_0_18px_rgba(240,185,77,0.45)] transition-transform hover:scale-[1.03] active:scale-[0.98] md:h-10 md:px-5 md:text-base">
+              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#D2B069] px-4 text-sm font-extrabold text-black shadow-[0_0_18px_rgba(210,176,105,0.45)] transition-transform hover:scale-[1.03] active:scale-[0.98] md:h-10 md:px-5 md:text-base">
               <User className="h-4 w-4" />
               Sign up free
             </button>

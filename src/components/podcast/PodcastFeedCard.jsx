@@ -90,7 +90,7 @@ export default function PodcastFeedCard({ episode, index, isVisible }) {
         onLoadedMetadata={onMeta} onTimeUpdate={onTime} onPause={() => setPlaying(false)} onPlay={() => setPlaying(true)} />
 
       <div className="relative z-10 flex flex-1 cursor-pointer flex-col items-center justify-center px-6 pr-16 sm:pr-6" onClick={open}>
-        <div className="mb-3 flex items-center gap-1.5 rounded-full bg-[#F0B94D] px-3 py-1 text-xs font-bold text-black"><Mic className="h-3.5 w-3.5" /> Podcast · {fmtLength(episode.duration)}</div>
+        <div className="mb-3 flex items-center gap-1.5 rounded-full bg-[#D2B069] px-3 py-1 text-xs font-bold text-black"><Mic className="h-3.5 w-3.5" /> Podcast · {fmtLength(episode.duration)}</div>
         <div className={cn('relative aspect-square w-[min(72vw,340px,42svh)] overflow-hidden rounded-3xl shadow-2xl ring-1 ring-white/10 transition-transform duration-500', playing && 'scale-[1.02]')}>
           <img src={episode.cover} alt="" className="h-full w-full object-cover" />
         </div>
@@ -106,7 +106,7 @@ export default function PodcastFeedCard({ episode, index, isVisible }) {
           </button>
         </div>
         <div className="mt-5 w-[min(72vw,340px)]">
-          <div className="h-1 overflow-hidden rounded-full bg-white/15"><div className="h-full rounded-full bg-[#F0B94D]" style={{ width: `${Math.min(100, (t / (episode.duration || 1)) * 100)}%` }} /></div>
+          <div className="h-1 overflow-hidden rounded-full bg-white/15"><div className="h-full rounded-full bg-[#D2B069]" style={{ width: `${Math.min(100, (t / (episode.duration || 1)) * 100)}%` }} /></div>
           <div className="mt-1 flex justify-between text-[11px] text-white/50"><span>{fmtClock(t)}</span><span>{fmtClock(episode.duration)}</span></div>
         </div>
       </div>

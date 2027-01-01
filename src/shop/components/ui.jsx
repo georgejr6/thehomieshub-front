@@ -10,8 +10,8 @@ import GarmentSilhouette from '@/shop/components/GarmentSilhouette';
 export function ShopButton({ as: Comp = 'button', variant = 'primary', size = 'md', loading = false, className, children, disabled, ...props }) {
   const base = 'inline-flex items-center justify-center gap-2 rounded-full font-semibold tracking-wide transition-all duration-200 select-none disabled:opacity-40 disabled:pointer-events-none active:scale-[0.98]';
   const variants = {
-    primary: 'bg-white text-black hover:bg-[#f0b94d]',
-    gold: 'bg-[#f0b94d] text-black hover:brightness-110',
+    primary: 'bg-white text-black hover:bg-[#D2B069]',
+    gold: 'bg-[#D2B069] text-black hover:brightness-110',
     ghost: 'bg-white/[0.06] text-white hover:bg-white/[0.12] border border-white/10',
     outline: 'border border-white/25 text-white hover:border-white hover:bg-white/5',
     danger: 'bg-[#e04848] text-white hover:brightness-110',
@@ -36,7 +36,7 @@ export function Eyebrow({ children, className }) {
 export function Tip({ children, className, tone = 'default' }) {
   return (
     <div className={cn('flex items-start gap-2.5 rounded-xl px-3.5 py-3 text-[13px] leading-relaxed',
-      tone === 'warn' ? 'bg-[#f0b94d]/10 text-[#f6d48f]' : tone === 'bad' ? 'bg-[#e04848]/10 text-[#f3a0a0]' : 'bg-white/[0.04] text-white/70', className)}>
+      tone === 'warn' ? 'bg-[#D2B069]/10 text-[#EFD799]' : tone === 'bad' ? 'bg-[#e04848]/10 text-[#f3a0a0]' : 'bg-white/[0.04] text-white/70', className)}>
       <Info className="mt-0.5 h-4 w-4 shrink-0 opacity-80" aria-hidden />
       <div>{children}</div>
     </div>

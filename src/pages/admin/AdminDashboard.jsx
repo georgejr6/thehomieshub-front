@@ -110,7 +110,7 @@ const AdminGiftDialog = () => {
         </div>
       </div>
       <DialogFooter>
-        <Button onClick={handleGift} disabled={!username || !amount || loading} className="bg-gradient-to-r from-yellow-500 to-amber-600 text-white">
+        <Button onClick={handleGift} disabled={!username || !amount || loading} className="bg-gradient-to-r from-yellow-500 to-amber-600 text-black">
           {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Gift className="w-4 h-4 mr-2" />}
           Send Points
         </Button>

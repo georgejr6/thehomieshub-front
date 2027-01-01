@@ -98,7 +98,7 @@ function Wordmark({ className }) {
   return (
     <span className={cn('whitespace-nowrap leading-none', className)}
       style={{ fontFamily: "'HH Archivo', 'Archivo Black', 'Arial Black', system-ui, sans-serif", fontWeight: 900, letterSpacing: '0.08em' }}>
-      THE HOMIES <span className="text-[#f0b94d]">SHOP</span>
+      THE HOMIES <span className="text-[#D2B069]">SHOP</span>
     </span>
   );
 }
@@ -150,7 +150,7 @@ export function MerchReelCard({ product, index, isVisible, onHide }) {
     <div data-index={index} className="relative flex h-[100svh] w-full shrink-0 snap-start flex-col overflow-hidden bg-black">
       <FontFace />
       {/* warm glow behind the garment */}
-      <motion.div aria-hidden className="pointer-events-none absolute left-1/2 top-[40%] h-[70vmin] w-[70vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f0b94d]/20 blur-[90px]"
+      <motion.div aria-hidden className="pointer-events-none absolute left-1/2 top-[40%] h-[70vmin] w-[70vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#D2B069]/20 blur-[90px]"
         animate={pulse ? { opacity: [0.5, 0.9, 0.5], scale: [0.95, 1.05, 0.95] } : { opacity: 0.4, scale: 1 }}
         transition={pulse ? { duration: 5, repeat: Infinity, ease: 'easeInOut' } : { duration: 0.4 }} />
 
@@ -176,7 +176,7 @@ export function MerchReelCard({ product, index, isVisible, onHide }) {
           <Wordmark className="text-xs text-white/80" />
           <p className="mt-2 line-clamp-2 text-2xl font-bold leading-tight text-white sm:text-3xl">{product.name}</p>
           <div className="mt-3 flex items-center gap-3">
-            <Link to={to} className="group relative inline-flex flex-1 items-center justify-center gap-2 overflow-hidden rounded-full bg-[#f0b94d] px-5 py-3 text-sm font-bold text-black">
+            <Link to={to} className="group relative inline-flex flex-1 items-center justify-center gap-2 overflow-hidden rounded-full bg-[#D2B069] px-5 py-3 text-sm font-bold text-black">
               <span aria-hidden className="absolute inset-y-0 -left-1/3 w-1/3 -skew-x-12 bg-white/50 blur-sm motion-safe:animate-[hh-shine_2.8s_ease-in-out_infinite]" />
               <ShoppingBag className="relative h-4 w-4" /><span className="relative">Shop · from {money(product.minPriceCents)}</span>
               <ArrowRight className="relative h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -204,7 +204,7 @@ export function MerchReelRow({ className, limit = 8 }) {
           <Wordmark className="text-lg sm:text-xl text-white" />
           <p className="mt-1 text-sm text-muted-foreground">Fresh from the stream, printed to order.</p>
         </div>
-        <Link to="/shop" className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-[#f0b94d] hover:underline">Shop all <ArrowRight className="h-4 w-4" /></Link>
+        <Link to="/shop" className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-[#D2B069] hover:underline">Shop all <ArrowRight className="h-4 w-4" /></Link>
       </div>
       <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {items.map((p, i) => <MiniReel key={p.slug} product={p} delay={i * 0.06} />)}
@@ -226,12 +226,12 @@ function MiniReel({ product, delay }) {
       transition={{ duration: 0.4, delay }}
     >
       <Link to={`/shop/${encodeURIComponent(product.slug)}`} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
-        className="group relative block aspect-[9/16] overflow-hidden rounded-2xl border border-white/10 bg-[#111113] transition-colors hover:border-[#f0b94d]/50">
-        <div aria-hidden className="absolute inset-x-0 top-1/3 mx-auto h-1/2 w-3/4 rounded-full bg-[#f0b94d]/15 blur-3xl" />
+        className="group relative block aspect-[9/16] overflow-hidden rounded-2xl border border-white/10 bg-[#111113] transition-colors hover:border-[#D2B069]/50">
+        <div aria-hidden className="absolute inset-x-0 top-1/3 mx-auto h-1/2 w-3/4 rounded-full bg-[#D2B069]/15 blur-3xl" />
         <Slideshow images={images} active={seen || hover} interval={3200} className="bottom-16" />
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/80 to-transparent p-3 pt-8">
           <p className="line-clamp-2 text-sm font-semibold leading-tight text-white">{product.name}</p>
-          <p className="mt-1 text-xs font-semibold text-[#f0b94d]">from {money(product.minPriceCents)}</p>
+          <p className="mt-1 text-xs font-semibold text-[#D2B069]">from {money(product.minPriceCents)}</p>
         </div>
       </Link>
     </motion.div>

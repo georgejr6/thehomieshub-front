@@ -77,7 +77,7 @@ export default function ShopLibrary() {
               <p className="mt-0.5 truncate text-xs text-white/45">{[blank?.name, d.color, edited(d)].filter(Boolean).join(' · ')}</p>
               <div className="mt-3 grid gap-1.5 sm:flex sm:flex-wrap sm:items-center">
                 <Link to={studioHref({ design: d.id })} onClick={(e) => open(e, d)} onMouseEnter={prefetchStudio}
-                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-white px-3.5 text-xs font-semibold text-black hover:bg-[#f0b94d] sm:h-9"><PenLine className="h-3.5 w-3.5" /> Open & edit</Link>
+                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-white px-3.5 text-xs font-semibold text-black hover:bg-[#D2B069] sm:h-9"><PenLine className="h-3.5 w-3.5" /> Open & edit</Link>
                 <button type="button" onClick={() => setBagging(d)} disabled={!blank || !usedKeys(d).length}
                   className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full border border-white/15 px-3.5 text-xs font-semibold hover:border-white/40 disabled:opacity-30 sm:h-9"><ShoppingBag className="h-3.5 w-3.5" /> Add to bag</button>
               </div>
@@ -254,7 +254,7 @@ function BagDialog({ design, blanks, onClose, onAdded, notify }) {
               <span className="text-sm text-white/55">Your price</span>
               <span className="font-display text-3xl">{usd(price)}</span>
             </div>
-            {quote?.houseArt && <p className="mt-1 text-right text-xs text-[#f6d48f]">Includes The Homies design · listed price</p>}
+            {quote?.houseArt && <p className="mt-1 text-right text-xs text-[#EFD799]">Includes The Homies design · listed price</p>}
             {busy && <p className="mt-3 text-xs text-white/50" role="status">{busy}…</p>}
             <div className="mt-5 flex justify-end gap-2">
               <ShopButton variant="ghost" size="sm" onClick={onClose} disabled={!!busy}>Cancel</ShopButton>

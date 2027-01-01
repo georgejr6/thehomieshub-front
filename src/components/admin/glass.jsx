@@ -21,7 +21,7 @@ const ACCENTS = {
   primary: { text: 'text-primary',      chip: 'bg-primary/15 text-primary',        glow: 'hover:shadow-[0_0_0_1px_hsl(var(--primary)/0.4),0_12px_40px_-8px_hsl(var(--primary)/0.35)]', ring: 'group-hover:border-primary/40' },
   emerald: { text: 'text-emerald-400',  chip: 'bg-emerald-500/15 text-emerald-400', glow: 'hover:shadow-[0_0_0_1px_rgba(16,185,129,0.4),0_12px_40px_-8px_rgba(16,185,129,0.35)]', ring: 'group-hover:border-emerald-500/40' },
   sky:     { text: 'text-sky-400',      chip: 'bg-sky-500/15 text-sky-400',         glow: 'hover:shadow-[0_0_0_1px_rgba(56,189,248,0.4),0_12px_40px_-8px_rgba(56,189,248,0.35)]', ring: 'group-hover:border-sky-500/40' },
-  amber:   { text: 'text-amber-400',    chip: 'bg-amber-500/15 text-amber-400',     glow: 'hover:shadow-[0_0_0_1px_rgba(251,191,36,0.4),0_12px_40px_-8px_rgba(251,191,36,0.35)]', ring: 'group-hover:border-amber-500/40' },
+  amber:   { text: 'text-amber-400',    chip: 'bg-amber-500/15 text-amber-400',     glow: 'hover:shadow-[0_0_0_1px_rgba(210,176,105,0.4),0_12px_40px_-8px_rgba(210,176,105,0.35)]', ring: 'group-hover:border-amber-500/40' },
   fuchsia: { text: 'text-fuchsia-400',  chip: 'bg-fuchsia-500/15 text-fuchsia-400', glow: 'hover:shadow-[0_0_0_1px_rgba(232,121,249,0.4),0_12px_40px_-8px_rgba(232,121,249,0.35)]', ring: 'group-hover:border-fuchsia-500/40' },
   rose:    { text: 'text-rose-400',     chip: 'bg-rose-500/15 text-rose-400',       glow: 'hover:shadow-[0_0_0_1px_rgba(251,113,133,0.4),0_12px_40px_-8px_rgba(251,113,133,0.35)]', ring: 'group-hover:border-rose-500/40' },
 };

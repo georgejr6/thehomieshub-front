@@ -50,7 +50,7 @@ export default function ShopThanks() {
       <Helmet><title>Thank you | The Homies</title></Helmet>
       {valid && (
         <motion.div initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 18 }}>
-          <CheckCircle2 className="mx-auto h-16 w-16 text-[#f0b94d]" />
+          <CheckCircle2 className="mx-auto h-16 w-16 text-[#D2B069]" />
         </motion.div>
       )}
       <h1 className="font-display mt-6 text-6xl leading-[0.9] sm:text-7xl">{valid ? <>Thanks for<br />repping The Homies</> : 'Merch order'}</h1>

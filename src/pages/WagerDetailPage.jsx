@@ -268,7 +268,7 @@ const WagerTab = ({ wager, user, connectedWallet, onJoin, onVote, onDispute, isC
             </div>
           ) : (
             <Button onClick={onJoin}
-              className="flex-1 h-12 bg-primary text-black hover:bg-primary/90 font-bold text-base gap-2 shadow-[0_0_20px_rgba(240,185,77,0.15)]"
+              className="flex-1 h-12 bg-primary text-black hover:bg-primary/90 font-bold text-base gap-2 shadow-[0_0_20px_rgba(210,176,105,0.15)]"
             >
               <Swords className="h-5 w-5" /> Join This Wager
             </Button>

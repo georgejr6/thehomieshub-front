@@ -27,7 +27,7 @@ const MintedCollectibleModal = ({ isOpen, onClose, data }) => {
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-4xl p-0 overflow-hidden bg-zinc-950 border border-primary/20 text-white shadow-[0_0_50px_rgba(234,179,8,0.1)]">
+      <DialogContent className="max-w-4xl p-0 overflow-hidden bg-zinc-950 border border-primary/20 text-white shadow-[0_0_50px_rgba(210,176,105,0.1)]">
         <div className="flex flex-col md:flex-row h-[85vh] md:h-[600px]">
           
           {/* Media Section */}

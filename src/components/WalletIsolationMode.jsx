@@ -38,7 +38,7 @@ const TabButton = ({ active, icon: Icon, label, onClick }) => (
     className={cn(
       "flex items-center gap-2 px-4 py-3 rounded-lg transition-all duration-300 w-full md:w-auto",
       active
-        ? "bg-primary/20 text-primary border border-primary/30 shadow-[0_0_15px_rgba(240,185,77,0.2)]"
+        ? "bg-primary/20 text-primary border border-primary/30 shadow-[0_0_15px_rgba(210,176,105,0.2)]"
         : "text-muted-foreground hover:bg-white/5 hover:text-white"
     )}
   >
@@ -338,7 +338,7 @@ const [loadingTx, setLoadingTx] = useState(false);
           className={cn(
             "relative group p-6 rounded-xl border transition-all duration-300 cursor-pointer flex flex-col items-center justify-center gap-4 bg-zinc-900",
             pkg.recommended
-              ? "border-primary shadow-[0_0_20px_rgba(240,185,77,0.15)] bg-gradient-to-b from-zinc-900 to-zinc-900/80"
+              ? "border-primary shadow-[0_0_20px_rgba(210,176,105,0.15)] bg-gradient-to-b from-zinc-900 to-zinc-900/80"
               : "border-white/10 hover:border-white/30 hover:bg-zinc-800"
           )}
           onClick={() => {

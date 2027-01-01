@@ -148,9 +148,9 @@ export default function PaySheet({ open, tab: initialTab = 'donate', preset = {}
               <div className="mt-3 grid gap-2">
                 {gifts.map((g) => (
                   <button key={g.id} type="button" onClick={() => setPlan(g.id)}
-                    className={cn('flex items-center justify-between rounded-xl border px-4 py-3 text-left transition-all', plan === g.id ? 'border-[#F0B94D] bg-[#F0B94D]/15' : 'border-white/10 bg-white/[0.04] hover:bg-white/10')}>
+                    className={cn('flex items-center justify-between rounded-xl border px-4 py-3 text-left transition-all', plan === g.id ? 'border-[#D2B069] bg-[#D2B069]/15' : 'border-white/10 bg-white/[0.04] hover:bg-white/10')}>
                     <span className="font-semibold">{g.label}</span>
-                    <span className="font-bold text-[#F0B94D]">{fmtUsd(g.amountCents)}</span>
+                    <span className="font-bold text-[#D2B069]">{fmtUsd(g.amountCents)}</span>
                   </button>
                 ))}
               </div>

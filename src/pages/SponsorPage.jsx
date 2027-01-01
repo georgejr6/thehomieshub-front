@@ -665,7 +665,7 @@ function TopBackers({ top }) {
       <ol className="mt-3 space-y-1.5">
         {top.map((t, i) => (
           <li key={t.username} className="flex items-center gap-3 rounded-xl bg-white/[0.03] px-3 py-2">
-            <span className={cn('w-6 shrink-0 text-center text-sm font-black', i === 0 ? 'text-[#ffee58]' : 'text-white/40')}>{i + 1}</span>
+            <span className={cn('w-6 shrink-0 text-center text-sm font-black', i === 0 ? 'text-[#E4C686]' : 'text-white/40')}>{i + 1}</span>
             <span className="min-w-0 flex-1 truncate text-sm font-semibold">{t.name}</span>
             <span className="shrink-0 text-sm font-bold">${t.totalUsd % 1 ? t.totalUsd.toFixed(2) : t.totalUsd}</span>
           </li>
@@ -682,7 +682,7 @@ function Wall({ wall }) {
       <div className="mt-3 space-y-2">
         {wall.wall.slice(0, 30).map((w, i) => (
           <div key={`${w.username}-${w.at}-${i}`} className="flex items-start gap-3 rounded-xl bg-white/[0.03] px-3 py-2.5">
-            <div className={cn('mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-black', w.tier === 'champion' ? 'bg-[#ffee58] text-black' : 'bg-white/10')}>
+            <div className={cn('mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-black', w.tier === 'champion' ? 'bg-[#E4C686] text-black' : 'bg-white/10')}>
               {w.tier === 'champion' ? <Crown className="h-4 w-4" /> : (w.name || '?').slice(0, 1).toUpperCase()}
             </div>
             <div className="min-w-0">

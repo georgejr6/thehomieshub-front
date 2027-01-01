@@ -46,7 +46,7 @@ function Row({ rank, entry, mine, stat, sub }) {
         {u.username && <span className="block truncate text-xs text-[#949BA4]">@{u.username}</span>}
       </span>
       <span className="shrink-0 text-right">
-        <span className="block font-bold tabular-nums text-[#F0B94D]">{fmt(stat)} pts</span>
+        <span className="block font-bold tabular-nums text-[#D2B069]">{fmt(stat)} pts</span>
         {sub && <span className="block text-xs text-[#949BA4]">{sub}</span>}
       </span>
     </li>
@@ -123,7 +123,7 @@ export default function Leaderboard({ open, onClose, actions, meId, initial }) {
       <div className="chat-sheet-up relative flex max-h-[88dvh] w-full flex-col overflow-hidden rounded-t-2xl bg-[#313338] shadow-2xl sm:max-w-md sm:rounded-2xl" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
         <div className="mx-auto mt-2 h-1 w-10 rounded-full bg-[#4E5058] sm:hidden" />
         <div className="flex items-center gap-2 px-4 pb-1 pt-3">
-          <Trophy className="h-5 w-5 text-[#F0B94D]" />
+          <Trophy className="h-5 w-5 text-[#D2B069]" />
           <h2 className="flex-1 text-lg font-bold text-white">Leaderboard</h2>
           {loading && cur && <Loader2 className="h-4 w-4 animate-spin text-[#949BA4]" />}
           <button type="button" onClick={onClose} className="rounded-full p-1.5 text-[#B5BAC1] hover:bg-[#404249] hover:text-white" aria-label="Close"><X className="h-5 w-5" /></button>
@@ -132,7 +132,7 @@ export default function Leaderboard({ open, onClose, actions, meId, initial }) {
           <div className="grid grid-cols-3 gap-1 rounded-lg bg-[#1E1F22] p-1 text-sm font-semibold">
             {PERIODS.map((p) => (
               <button key={p.id} type="button" onClick={() => setPeriod(p.id)}
-                className={cn('rounded-md py-1.5 transition-colors', period === p.id ? 'bg-[#F0B94D] text-black' : 'text-[#B5BAC1] hover:text-white')}>
+                className={cn('rounded-md py-1.5 transition-colors', period === p.id ? 'bg-[#D2B069] text-black' : 'text-[#B5BAC1] hover:text-white')}>
                 {p.label}
               </button>
             ))}

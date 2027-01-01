@@ -89,7 +89,7 @@ const WagersPage = ({ onLoginRequest }) => {
                 <>
                   <Button
                     onClick={() => setIsCreateOpen(true)}
-                    className="bg-primary text-black hover:bg-primary/90 font-bold h-11 px-6 gap-2 shadow-[0_0_20px_rgba(240,185,77,0.2)]"
+                    className="bg-primary text-black hover:bg-primary/90 font-bold h-11 px-6 gap-2 shadow-[0_0_20px_rgba(210,176,105,0.2)]"
                   >
                     <Plus className="h-5 w-5" />
                     Create Wager

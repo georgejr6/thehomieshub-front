@@ -41,7 +41,7 @@ const RULES = [
         <span key={k}
           onClick={who ? (e) => openChatUserCard(who, e) : undefined}
           onContextMenu={who ? (e) => openUserMenu(who, e) : undefined}
-          className={`cursor-pointer rounded px-0.5 font-medium ${self ? 'bg-[#F0B232]/25 text-[#F0B232]' : 'bg-[#5865F2]/25 text-[#C9CDFB] hover:bg-[#5865F2]'}`}>
+          className={`cursor-pointer rounded px-0.5 font-medium ${self ? 'bg-[#D2B069]/25 text-[#D2B069]' : 'bg-[#5865F2]/25 text-[#C9CDFB] hover:bg-[#5865F2]'}`}>
           @{u?.displayName || u?.username || 'unknown-user'}
         </span>
       );

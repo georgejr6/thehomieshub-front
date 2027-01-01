@@ -16,7 +16,7 @@ const AspectRatioToggle = ({ aspectRatio, setAspectRatio }) => {
                       className={cn(
                         "h-10 w-10 rounded-full transition-all duration-300",
                         aspectRatio === 'vertical' 
-                            ? 'bg-primary text-primary-foreground shadow-[0_0_15px_rgba(234,179,8,0.5)] scale-110 z-10' 
+                            ? 'bg-primary text-primary-foreground shadow-[0_0_15px_rgba(210,176,105,0.5)] scale-110 z-10' 
                             : 'text-white/60 hover:text-white hover:bg-white/10'
                       )}
                       onClick={() => setAspectRatio('vertical')}
@@ -39,7 +39,7 @@ const AspectRatioToggle = ({ aspectRatio, setAspectRatio }) => {
                       className={cn(
                         "h-10 w-10 rounded-full transition-all duration-300",
                         aspectRatio === 'horizontal' 
-                            ? 'bg-primary text-primary-foreground shadow-[0_0_15px_rgba(234,179,8,0.5)] scale-110 z-10' 
+                            ? 'bg-primary text-primary-foreground shadow-[0_0_15px_rgba(210,176,105,0.5)] scale-110 z-10' 
                             : 'text-white/60 hover:text-white hover:bg-white/10'
                       )}
                       onClick={() => setAspectRatio('horizontal')}

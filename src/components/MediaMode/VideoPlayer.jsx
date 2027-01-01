@@ -314,7 +314,7 @@ const VideoPlayer = () => {
     >
       <Watermark />
       {isPreview && (
-        <div className="pointer-events-none absolute left-1/2 top-4 z-30 -translate-x-1/2 rounded-full bg-black/70 px-3 py-1 text-xs font-semibold text-[#F0B94D] backdrop-blur">
+        <div className="pointer-events-none absolute left-1/2 top-4 z-30 -translate-x-1/2 rounded-full bg-black/70 px-3 py-1 text-xs font-semibold text-[#D2B069] backdrop-blur">
           Preview · {currentVideo.previewSeconds || 8}s
         </div>
       )}

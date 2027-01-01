@@ -49,7 +49,7 @@ function isMembershipActive(user) {
 
 const TIERS = [
   { value: 'discord', label: 'Discord Only',  color: '#5865F2', desc: 'Discord server access only' },
-  { value: 'homies',  label: 'The Homie',      color: '#F0B94D', desc: 'Full app + Discord access' },
+  { value: 'homies',  label: 'The Homie',      color: '#D2B069', desc: 'Full app + Discord access' },
   { value: 'nomad',   label: 'Digital Nomad',  color: '#23A55A', desc: 'Everything + mentorship' },
 ];
 
@@ -297,7 +297,7 @@ const DirectMessageDialog = ({ recipient, isOpen, onOpenChange }) => {
 
 const CONFIDENCE_STYLE = {
   high:   { label: 'High',   color: '#ef4444', bg: 'rgba(239,68,68,0.12)' },
-  medium: { label: 'Medium', color: '#F0B94D', bg: 'rgba(240,185,77,0.12)' },
+  medium: { label: 'Medium', color: '#D2B069', bg: 'rgba(210,176,105,0.12)' },
   low:    { label: 'Low',    color: '#9ca3af', bg: 'rgba(156,163,175,0.12)' },
 };
 
@@ -848,7 +848,7 @@ const AdminUsers = () => {
   const FILTERS = [
     { key: 'all',     label: 'All Users',      color: null,       textColor: '#fff' },
     { key: 'discord', label: 'Discord Only',   color: '#5865F2',  textColor: '#fff' },
-    { key: 'homies',  label: 'The Homie',      color: '#F0B94D',  textColor: '#000' },
+    { key: 'homies',  label: 'The Homie',      color: '#D2B069',  textColor: '#000' },
     { key: 'nomad',   label: 'Digital Nomad',  color: '#23A55A',  textColor: '#fff' },
     { key: 'stripe',  label: 'Stripe Active',  color: '#22c55e',  textColor: '#000' },
     { key: 'expired', label: 'Expired',        color: '#ef4444',  textColor: '#fff' },
@@ -1027,7 +1027,7 @@ const AdminUsers = () => {
                         <>
                           <span
                             className="inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded-full group-hover:opacity-80"
-                            style={{ background: `${tierInfo?.color || '#F0B94D'}20`, color: tierInfo?.color || '#F0B94D', border: `1px solid ${tierInfo?.color || '#F0B94D'}40` }}
+                            style={{ background: `${tierInfo?.color || '#D2B069'}20`, color: tierInfo?.color || '#D2B069', border: `1px solid ${tierInfo?.color || '#D2B069'}40` }}
                           >
                             <Crown className="w-2.5 h-2.5" />
                             {tierInfo?.label || 'Member'}

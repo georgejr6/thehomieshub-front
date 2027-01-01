@@ -31,8 +31,8 @@ const FeatureCard = ({ to, icon: Icon, title, description, delay = 0, accent = f
       <div className={cn(
         "group h-full bg-card border rounded-xl p-5 flex flex-col gap-3 transition-all duration-300",
         accent
-          ? "border-primary/40 shadow-[0_0_20px_rgba(240,185,77,0.08)]"
-          : "border-border hover:border-primary/40 hover:shadow-[0_0_20px_rgba(240,185,77,0.08)]"
+          ? "border-primary/40 shadow-[0_0_20px_rgba(210,176,105,0.08)]"
+          : "border-border hover:border-primary/40 hover:shadow-[0_0_20px_rgba(210,176,105,0.08)]"
       )}>
         <div className="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
           <Icon className="h-5 w-5 text-primary" />

@@ -60,7 +60,7 @@ export default function ChatAppRail({ expanded: expandedProp, onToggle, onNaviga
       ...(user ? [{ to: '/creator-studio', icon: Clapperboard, label: 'Creator Studio' }] : []),
     ],
     [
-      { to: '/memberships', icon: Crown, label: 'Memberships', accent: 'text-[#F0B94D]' },
+      { to: '/memberships', icon: Crown, label: 'Memberships', accent: 'text-[#D2B069]' },
       ...(user ? [{ to: '/wallet', icon: Wallet, label: 'Wallet' }] : []),
       ...(user ? [{ to: '/purchases', icon: Package, label: 'Purchases' }] : []),
       { to: '/AI', icon: Bot, label: 'AI', featureKey: 'my_ai' },

@@ -7,7 +7,7 @@ import api from '@/api/homieshub';
 
 // Feed ads. Everything is stored on sponsors.thehomies.app; our backend passes these calls through (owner only).
 const Check = ({ label, checked, onChange }) => (
-  <label className="flex min-h-[40px] items-center gap-3"><input type="checkbox" className="h-5 w-5 accent-[#E2B966]" checked={checked} onChange={(e) => onChange(e.target.checked)} />{label}</label>
+  <label className="flex min-h-[40px] items-center gap-3"><input type="checkbox" className="h-5 w-5 accent-[#D2B069]" checked={checked} onChange={(e) => onChange(e.target.checked)} />{label}</label>
 );
 
 function AdRow({ ad, change, busy }) {

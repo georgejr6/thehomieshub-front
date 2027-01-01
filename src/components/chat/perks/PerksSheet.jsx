@@ -104,13 +104,13 @@ function GiftTab({ catalog, form, setForm, actions, me }) {
           const active = form.plan === p.id;
           return (
             <button key={p.id} type="button" onClick={() => setForm({ ...form, plan: p.id })}
-              className={cn('flex items-center gap-3 rounded-lg border-2 px-3 py-2.5 text-left transition-all active:scale-[0.99]', active ? 'border-[#F0B94D] bg-[#F0B94D]/10' : 'border-transparent bg-[#2B2D31] hover:bg-[#35373C]')}>
-              <span className={cn('flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2', active ? 'border-[#F0B94D] bg-[#F0B94D]' : 'border-[#4E5058]')}>{active && <Check className="h-3 w-3 text-black" />}</span>
+              className={cn('flex items-center gap-3 rounded-lg border-2 px-3 py-2.5 text-left transition-all active:scale-[0.99]', active ? 'border-[#D2B069] bg-[#D2B069]/10' : 'border-transparent bg-[#2B2D31] hover:bg-[#35373C]')}>
+              <span className={cn('flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2', active ? 'border-[#D2B069] bg-[#D2B069]' : 'border-[#4E5058]')}>{active && <Check className="h-3 w-3 text-black" />}</span>
               <span className="flex-1">
                 <span className="block font-semibold text-white">{p.label}</span>
                 {save > 0 && <span className="text-xs font-semibold text-[#23A55A]">Save {save}%</span>}
               </span>
-              <span className="font-bold text-[#F0B94D]">{fmt(p.points)} pts</span>
+              <span className="font-bold text-[#D2B069]">{fmt(p.points)} pts</span>
             </button>
           );
         })}
@@ -213,7 +213,7 @@ function PointsTab({ balance, need, actions, onBought, onCheckout, busy, setBusy
         <button type="button" onClick={() => setPicked(null)} className="flex items-center gap-1 text-sm text-[#B5BAC1] hover:text-white"><ChevronLeft className="h-4 w-4" /> Packs</button>
         <div className="rounded-xl bg-[#2B2D31] p-4 text-center">
           <div className="text-sm text-[#B5BAC1]">You're buying</div>
-          <div className="mt-1 text-3xl font-extrabold text-[#F0B94D]">{fmt(picked.credits)} pts</div>
+          <div className="mt-1 text-3xl font-extrabold text-[#D2B069]">{fmt(picked.credits)} pts</div>
           <div className="mt-1 text-lg font-semibold text-white">{usd(picked.amountCents)}</div>
         </div>
         {card ? (
@@ -238,7 +238,7 @@ function PointsTab({ balance, need, actions, onBought, onCheckout, busy, setBusy
     <div className="space-y-4">
       <div className="rounded-xl bg-gradient-to-br from-[#3a2e12] to-[#1f1b12] p-4">
         <div className="text-xs font-semibold uppercase tracking-wide text-[#C9B27A]">Your balance</div>
-        <div className="mt-1 flex items-baseline gap-2"><span className="text-3xl font-extrabold text-[#F0B94D]">{balance == null ? '—' : fmt(balance)}</span><span className="text-[#C9B27A]">pts</span></div>
+        <div className="mt-1 flex items-baseline gap-2"><span className="text-3xl font-extrabold text-[#D2B069]">{balance == null ? '—' : fmt(balance)}</span><span className="text-[#C9B27A]">pts</span></div>
         {need > 0 && <div className="mt-1 text-sm text-white">You need <b>{fmt(need)}</b> more for that.</div>}
         <div className="mt-2 space-y-0.5 text-xs leading-relaxed text-[#C9B27A]">
           <div>Earn free points by showing up — here or on our Discord:</div>
@@ -247,7 +247,7 @@ function PointsTab({ balance, need, actions, onBought, onCheckout, busy, setBusy
           <div>• +25 every 7 days in a row · +2 when someone replies to you · +1 when someone reacts</div>
           <div>• +5 when you share a real tip (prices, places, how-tos), up to 3 a day · +25 when something you teach Homies Ask gets approved</div>
           <div className="text-[#9C8A5E]">Up to 150 a week from chatting, plus up to 150 from tips and teaching. Earned points cover one free month every 3 months; points you buy work anytime.</div>
-          <div className="pt-1 text-white">Spend points on <a href="https://ask.thehomies.app" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#F0B94D] underline">Homies Ask</a>: 5 answers for 20 pts, 25 for 75.</div>
+          <div className="pt-1 text-white">Spend points on <a href="https://ask.thehomies.app" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#D2B069] underline">Homies Ask</a>: 5 answers for 20 pts, 25 for 75.</div>
         </div>
       </div>
       {!packs ? (
@@ -259,9 +259,9 @@ function PointsTab({ balance, need, actions, onBought, onCheckout, busy, setBusy
             const isSuggested = suggested?.id === p.id;
             return (
               <button key={p.id} type="button" onClick={() => { setError(''); setPicked(p); }}
-                className={cn('relative rounded-xl border-2 p-3 text-left transition-all hover:-translate-y-0.5 active:scale-[0.98]', isSuggested ? 'border-[#F0B94D] bg-[#F0B94D]/10' : 'border-transparent bg-[#2B2D31] hover:bg-[#35373C]')}>
-                {isSuggested && <span className="absolute -top-2 right-2 rounded-full bg-[#F0B94D] px-2 text-[10px] font-bold uppercase text-black">Covers it</span>}
-                <div className="flex items-center gap-1 text-lg font-extrabold text-white"><Coins className="h-4 w-4 text-[#F0B94D]" />{fmt(p.credits)}</div>
+                className={cn('relative rounded-xl border-2 p-3 text-left transition-all hover:-translate-y-0.5 active:scale-[0.98]', isSuggested ? 'border-[#D2B069] bg-[#D2B069]/10' : 'border-transparent bg-[#2B2D31] hover:bg-[#35373C]')}>
+                {isSuggested && <span className="absolute -top-2 right-2 rounded-full bg-[#D2B069] px-2 text-[10px] font-bold uppercase text-black">Covers it</span>}
+                <div className="flex items-center gap-1 text-lg font-extrabold text-white"><Coins className="h-4 w-4 text-[#D2B069]" />{fmt(p.credits)}</div>
                 <div className="text-sm text-[#B5BAC1]">{usd(p.amountCents)}</div>
                 {bonus > 0 && <div className="mt-0.5 text-xs font-bold text-[#23A55A]">+{bonus}% bonus</div>}
               </button>
@@ -381,7 +381,7 @@ export default function PerksSheet({ open, initial, onClose, state, actions, cha
           <div className="flex flex-1 gap-1">
             {TABS.map(({ id, label, icon: Icon }) => (
               <button key={id} type="button" onClick={() => { setTab(id); setError(''); }}
-                className={cn('flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold transition-colors', tab === id ? 'bg-[#F0B94D] text-black' : 'text-[#B5BAC1] hover:bg-[#404249] hover:text-white')}>
+                className={cn('flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold transition-colors', tab === id ? 'bg-[#D2B069] text-black' : 'text-[#B5BAC1] hover:bg-[#404249] hover:text-white')}>
                 <Icon className="h-4 w-4" />{label}
               </button>
             ))}
@@ -411,7 +411,7 @@ export default function PerksSheet({ open, initial, onClose, state, actions, cha
         {catalog && !success && tab !== 'points' && (
           <div className="border-t border-[#1F2023] p-4">
             <div className="mb-2 flex items-center justify-between text-xs text-[#949BA4]">
-              <span>You have <b className="text-[#F0B94D]">{balance == null ? '—' : fmt(balance)} pts</b></span>
+              <span>You have <b className="text-[#D2B069]">{balance == null ? '—' : fmt(balance)} pts</b></span>
               {tab === 'gift' && gift.self && <span className="flex items-center gap-1"><Sparkles className="h-3 w-3" />Redeem for yourself</span>}
             </div>
             {short > 0 ? (
@@ -420,7 +420,7 @@ export default function PerksSheet({ open, initial, onClose, state, actions, cha
               </button>
             ) : (
               <button type="button" disabled={!canGo || busy} onClick={() => run(tab)}
-                className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#F0B94D] py-3 font-bold text-black transition-colors hover:bg-[#E5A93A] disabled:opacity-50">
+                className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#D2B069] py-3 font-bold text-black transition-colors hover:bg-[#C09B53] disabled:opacity-50">
                 {busy && <Loader2 className="h-5 w-5 animate-spin" />}{actionLabel}
               </button>
             )}

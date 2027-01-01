@@ -13,7 +13,7 @@
   --shop-surface-2: #1b1b1e;
   --shop-line: rgba(255, 255, 255, 0.08);
   --shop-muted: rgba(255, 255, 255, 0.56);
-  --shop-gold: #f0b94d;
+  --shop-gold: #D2B069;
   --shop-red: #e04848;
   background: var(--shop-bg);
   color: #fff;
@@ -33,7 +33,7 @@
 .hh-shop .bg-surface-2 { background: var(--shop-surface-2); }
 .hh-shop .border-line { border-color: var(--shop-line); }
 .hh-shop .text-gold { color: var(--shop-gold); }
-.hh-shop .bg-gold { background: var(--shop-gold); }
+.hh-shop .bg-gold { background: var(--gold-metal); }
 
 /* index.css's phone tap-target rule is skipped while body.hh-shop-open is set
    (ShopLayout), so the shop's own button layouts apply on phones. */

@@ -92,7 +92,7 @@ function InlineTextEditor({ layer, node, onChange, onDone }) {
         if (e.key === 'Enter' && String(layer.text).split('\n').length >= 2) e.preventDefault(); // max 2 lines
       }}
       spellCheck={false}
-      className="absolute z-10 resize-none overflow-hidden rounded-md border border-dashed border-[#f0b94d] bg-black/10 p-0 outline-none"
+      className="absolute z-10 resize-none overflow-hidden rounded-md border border-dashed border-[#D2B069] bg-black/10 p-0 outline-none"
       style={{
         left: pos.x, top: pos.y,
         width: Math.max(90, layer.width * sc + 10), minHeight: fs * 1.12 * Math.max(1, String(layer.text).split('\n').length) + 6, paddingTop: 3,
@@ -251,7 +251,7 @@ export default function StudioCanvas({ template, placement, layers, selectedId, 
   const lineColor = darkGarment ? '#ffffff' : '#111111';
   const anchor = COARSE ? 18 : 11;
   return (
-    <div ref={wrap} className="relative h-full w-full touch-none select-none overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#f0b94d]/60" aria-label={`${placement.label} — design on the garment. Arrow keys move the selected layer.`} role="group" tabIndex={0}>
+    <div ref={wrap} className="relative h-full w-full touch-none select-none overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#D2B069]/60" aria-label={`${placement.label} — design on the garment. Arrow keys move the selected layer.`} role="group" tabIndex={0}>
       {fit > 0 && (
         <Stage ref={stageRef} width={width} height={height}
           scaleX={view.zoom} scaleY={view.zoom} x={view.x} y={view.y}
@@ -299,8 +299,8 @@ export default function StudioCanvas({ template, placement, layers, selectedId, 
               {garment && t.imageOnTop && <KImage image={garment} width={t.width} height={t.height} listening={false} />}
               <Group x={t.printArea.left} y={t.printArea.top} scaleX={s.x} scaleY={s.y} listening={false}>
                 <Rect width={pf.width} height={pf.height} stroke={lineColor} opacity={outline} dash={[7, 6]} strokeWidth={1.3} strokeScaleEnabled={false} />
-                {guides.includes('v') && <Line points={[pf.width / 2, 0, pf.width / 2, pf.height]} stroke="#f0b94d" strokeWidth={1.2} strokeScaleEnabled={false} />}
-                {guides.includes('h') && <Line points={[0, pf.height / 2, pf.width, pf.height / 2]} stroke="#f0b94d" strokeWidth={1.2} strokeScaleEnabled={false} />}
+                {guides.includes('v') && <Line points={[pf.width / 2, 0, pf.width / 2, pf.height]} stroke="#D2B069" strokeWidth={1.2} strokeScaleEnabled={false} />}
+                {guides.includes('h') && <Line points={[0, pf.height / 2, pf.width, pf.height / 2]} stroke="#D2B069" strokeWidth={1.2} strokeScaleEnabled={false} />}
               </Group>
             </Group>
             <Transformer
@@ -312,12 +312,12 @@ export default function StudioCanvas({ template, placement, layers, selectedId, 
               enabledAnchors={['top-left', 'top-right', 'bottom-left', 'bottom-right']}
               anchorSize={anchor}
               anchorCornerRadius={anchor}
-              anchorStroke="#f0b94d"
+              anchorStroke="#D2B069"
               anchorStrokeWidth={1.5}
               anchorFill="#0a0a0b"
               rotateAnchorOffset={COARSE ? 28 : 22}
               anchorStyleFunc={COARSE ? (an) => { an.hitStrokeWidth(24); } : undefined}
-              borderStroke="#f0b94d"
+              borderStroke="#D2B069"
               borderStrokeWidth={1.2}
               borderDash={[4, 3]}
               padding={4}

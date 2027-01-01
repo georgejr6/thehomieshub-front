@@ -361,8 +361,8 @@ function MessageItem({ m, grouped, ctx, me, can, isStaff, onReply, actions, onEr
         menu && 'bg-[#2E3035]',
         fresh && 'chat-msg-in',
         grouped ? 'py-0.5' : 'mt-[17px] py-0.5',
-        m.external?.support && 'border-l-2 border-[#F0B232] bg-[#F0B232]/[0.10] pl-[70px] hover:bg-[#F0B232]/[0.14]',
-        pinged && 'border-l-2 border-[#F0B232] bg-[#F0B232]/[0.08] pl-[70px] hover:bg-[#F0B232]/[0.12]',
+        m.external?.support && 'border-l-2 border-[#D2B069] bg-[#D2B069]/[0.10] pl-[70px] hover:bg-[#D2B069]/[0.14]',
+        pinged && 'border-l-2 border-[#D2B069] bg-[#D2B069]/[0.08] pl-[70px] hover:bg-[#D2B069]/[0.12]',
         highlight && 'bg-[#5865F2]/10',
         m.pending && 'opacity-50'
       )}
@@ -455,7 +455,7 @@ function MessageItem({ m, grouped, ctx, me, can, isStaff, onReply, actions, onEr
       {otherFiles.length > 0 && (
         <div className="mt-1 flex flex-col gap-1">{otherFiles.map((a) => <Attachment key={a.url} a={a} />)}</div>
       )}
-      {m.held && <div className="mt-0.5 text-xs text-[#F0B232]">Held for mod review — only you and the mods can see this.</div>}
+      {m.held && <div className="mt-0.5 text-xs text-[#D2B069]">Held for mod review — only you and the mods can see this.</div>}
       {m.failed && (
         <div className="mt-0.5 flex items-center gap-2 text-xs text-[#F23F43]">
           <AlertCircle className="h-3.5 w-3.5" /> {m.error || 'Failed to send.'}

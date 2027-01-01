@@ -76,7 +76,7 @@ export default function SizeGuide({ open, onClose, kind = 'tee', chart = null })
             initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 30, opacity: 0 }}
             className="hh-shop max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-t-3xl border border-white/10 bg-[#0f0f11] p-6 sm:rounded-3xl">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2"><Ruler className="h-5 w-5 text-[#f0b94d]" /><h2 id="size-guide-title" className="font-display text-3xl">Size guide</h2></div>
+              <div className="flex items-center gap-2"><Ruler className="h-5 w-5 text-[#D2B069]" /><h2 id="size-guide-title" className="font-display text-3xl">Size guide</h2></div>
               <button type="button" onClick={onClose} aria-label="Close size guide" data-autofocus className="rounded-full p-2 text-white/60 hover:bg-white/10"><X className="h-5 w-5" /></button>
             </div>
             {hasChart ? (

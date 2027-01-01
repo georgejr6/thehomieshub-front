@@ -27,7 +27,7 @@ export default function PodcastShow() {
   const { show, episodes, loading, error, retry } = usePodcast();
   const player = useEpisodePlayer();
 
-  if (loading) return <div className="flex min-h-[60vh] items-center justify-center"><Loader2 className="h-8 w-8 animate-spin text-[#F0B94D]" /></div>;
+  if (loading) return <div className="flex min-h-[60vh] items-center justify-center"><Loader2 className="h-8 w-8 animate-spin text-[#D2B069]" /></div>;
   if (error || !episodes.length) {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-6 text-center">
@@ -44,12 +44,12 @@ export default function PodcastShow() {
       <div className="flex flex-col items-center gap-7 text-center sm:flex-row sm:items-end sm:text-left">
         <img src={show.cover} alt="The Homies Hub podcast cover" className="h-56 w-56 shrink-0 rounded-2xl object-cover shadow-2xl ring-1 ring-white/10 sm:h-64 sm:w-64" />
         <div className="min-w-0">
-          <p className="mb-2 flex items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#F0B94D] sm:justify-start"><Mic className="h-3.5 w-3.5" /> Podcast</p>
+          <p className="mb-2 flex items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#D2B069] sm:justify-start"><Mic className="h-3.5 w-3.5" /> Podcast</p>
           <h1 className="text-4xl font-black leading-none text-white sm:text-6xl">{show.title}</h1>
           <p className="mt-3 font-semibold text-white/80">{show.subtitle}</p>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-zinc-400">{(show.description || '').replace(`${show.subtitle}. `, '')}</p>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3 sm:justify-start">
-            <button type="button" onClick={() => player.toggle(latest)} className="flex items-center gap-2 rounded-full bg-[#F0B94D] px-6 py-3 font-bold text-black active:scale-95">
+            <button type="button" onClick={() => player.toggle(latest)} className="flex items-center gap-2 rounded-full bg-[#D2B069] px-6 py-3 font-bold text-black active:scale-95">
               {player.playingNow(latest) ? <Pause className="h-5 w-5 fill-black" /> : <Play className="h-5 w-5 fill-black" />}
               {player.playingNow(latest) ? 'Pause' : 'Play latest'}
             </button>
@@ -69,7 +69,7 @@ export default function PodcastShow() {
               <Link to={episodePath(ep.slug)} className="shrink-0"><img src={ep.cover} alt="" loading="lazy" className="h-24 w-24 rounded-xl object-cover sm:h-32 sm:w-32" /></Link>
               <div className="min-w-0 flex-1">
                 <p className="text-xs text-zinc-500">Episode {ep.number} · {dateLabel(ep.date)}</p>
-                <Link to={episodePath(ep.slug)} className="mt-0.5 block text-lg font-bold leading-snug text-white hover:text-[#F0B94D]">{ep.title}</Link>
+                <Link to={episodePath(ep.slug)} className="mt-0.5 block text-lg font-bold leading-snug text-white hover:text-[#D2B069]">{ep.title}</Link>
                 <p className="mt-1 line-clamp-2 text-sm text-zinc-400">{ep.summary}</p>
                 <div className="mt-3 flex items-center gap-3 text-xs text-zinc-400">
                   <button type="button" onClick={() => player.toggle(ep)} aria-label={`${playing ? 'Pause' : 'Play'} ${ep.title}`} className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-black active:scale-95">

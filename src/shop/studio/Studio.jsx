@@ -98,7 +98,7 @@ export function StudioScreen({ init = {}, embedded = false, onDesignId, onAdded 
   if (!studioAvailable) {
     return (
       <div className="mx-auto flex min-h-[70vh] max-w-xl flex-col items-center justify-center px-4 text-center">
-        <Wand2 className="h-10 w-10 text-[#f0b94d]" />
+        <Wand2 className="h-10 w-10 text-[#D2B069]" />
         <h1 className="font-display mt-5 text-5xl leading-[0.9] sm:text-6xl">Design your own is<br />almost ready</h1>
         <p className="mt-4 text-white/60">Design-your-own is coming very soon. In the meantime, the full drop is live.</p>
         <ShopButton as={Link} to="/shop" className="mt-8">Shop the drop</ShopButton>
@@ -579,7 +579,7 @@ function StudioEditor({ blanks, init, embedded, heightClass, onDesignId, onAdded
       {/* Left rail (desktop) */}
       {isDesktop && (
         <aside className="flex w-[300px] shrink-0 flex-col gap-6 overflow-y-auto border-r border-white/[0.07] p-5">
-          <div className={cn(coach === 1 && 'rounded-2xl ring-2 ring-[#f0b94d] ring-offset-4 ring-offset-[#0a0a0b]')}>{panels.add}</div>
+          <div className={cn(coach === 1 && 'rounded-2xl ring-2 ring-[#D2B069] ring-offset-4 ring-offset-[#0a0a0b]')}>{panels.add}</div>
           <div>{panels.layers}</div>
         </aside>
       )}
@@ -606,7 +606,7 @@ function StudioEditor({ blanks, init, embedded, heightClass, onDesignId, onAdded
               <button key={p.key} aria-pressed={on} type="button" onClick={() => { setPlacementKey(p.key); setSelectedId(null); }}
                 title={ok ? undefined : MIXED_MSG}
                 className={cn('flex min-h-10 shrink-0 items-center gap-2 rounded-full px-3.5 text-xs font-semibold transition lg:min-h-0 lg:py-1.5', on ? 'bg-white text-black' : 'bg-white/[0.06] text-white/70 hover:bg-white/10', !ok && !on && 'opacity-45')}>
-                {has && <span className={cn('h-1.5 w-1.5 rounded-full', on ? 'bg-black' : 'bg-[#f0b94d]')} />}
+                {has && <span className={cn('h-1.5 w-1.5 rounded-full', on ? 'bg-black' : 'bg-[#D2B069]')} />}
                 {p.label}
                 {!placementIncluded(blank, p) && p.priceCents > 0 && <span className={on ? 'text-black/50' : 'text-white/40'}>{addonDelta(p.priceCents)}</span>}
               </button>
@@ -614,7 +614,7 @@ function StudioEditor({ blanks, init, embedded, heightClass, onDesignId, onAdded
           })}
         </div>
 
-        <div className={cn('relative min-h-[28dvh] flex-1 bg-[radial-gradient(circle_at_50%_30%,#1c1c20,#0a0a0b_70%)] lg:min-h-0', coach === 2 && 'ring-2 ring-inset ring-[#f0b94d]')}>
+        <div className={cn('relative min-h-[28dvh] flex-1 bg-[radial-gradient(circle_at_50%_30%,#1c1c20,#0a0a0b_70%)] lg:min-h-0', coach === 2 && 'ring-2 ring-inset ring-[#D2B069]')}>
           <StudioCanvas template={template} placement={placement} layers={layers} selectedId={selectedId}
             onSelect={(id) => { setSelectedId(id); if (id) setMobileTab('edit'); }}
             onPreview={previewLayers} onCommit={commitLayers} onMeasure={measureLayer}
@@ -632,9 +632,9 @@ function StudioEditor({ blanks, init, embedded, heightClass, onDesignId, onAdded
             {busy && (
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 z-20 flex items-center justify-center bg-black/60 backdrop-blur-sm" role="status">
                 <div className="w-64 rounded-2xl bg-[#131315] p-5 text-center">
-                  <Loader2 className="mx-auto h-6 w-6 animate-spin text-[#f0b94d]" />
+                  <Loader2 className="mx-auto h-6 w-6 animate-spin text-[#D2B069]" />
                   <p className="mt-3 text-sm font-semibold">{busy.label}…</p>
-                  {busy.pct != null && <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full bg-[#f0b94d] transition-all" style={{ width: `${busy.pct}%` }} /></div>}
+                  {busy.pct != null && <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full bg-[#D2B069] transition-all" style={{ width: `${busy.pct}%` }} /></div>}
                 </div>
               </motion.div>
             )}
@@ -659,7 +659,7 @@ function StudioEditor({ blanks, init, embedded, heightClass, onDesignId, onAdded
             ))}
           </div>
           <div className="flex items-center gap-2.5 border-t border-white/[0.07] px-4 pb-[max(0.625rem,env(safe-area-inset-bottom))] pt-2.5">
-            <div className="min-w-0 flex-1"><p className="truncate text-[11px] text-white/45">{blank.name} · {color.name} · {size}</p><p className="font-display text-2xl leading-none">{usd(price)}</p>{quote?.houseArt && <p className="truncate text-[10px] text-[#f6d48f]">Includes The Homies design · listed price</p>}</div>
+            <div className="min-w-0 flex-1"><p className="truncate text-[11px] text-white/45">{blank.name} · {color.name} · {size}</p><p className="font-display text-2xl leading-none">{usd(price)}</p>{quote?.houseArt && <p className="truncate text-[10px] text-[#EFD799]">Includes The Homies design · listed price</p>}</div>
             <button type="button" onClick={() => { setSelectedId(null); setMockupOpen(true); }} className="h-10 rounded-full border border-white/15 px-3.5 text-xs font-semibold">Mockup</button>
             <ShopButton onClick={addToBag} disabled={!!busy} className="h-10"><ShoppingBag className="h-4 w-4" /> Add</ShopButton>
           </div>
@@ -668,11 +668,11 @@ function StudioEditor({ blanks, init, embedded, heightClass, onDesignId, onAdded
 
       {/* Right panel (desktop) */}
       {isDesktop && <aside className="flex w-[350px] shrink-0 flex-col overflow-y-auto border-l border-white/[0.07]">
-        <div className={cn('space-y-6 p-5', coach === 0 && 'm-2 rounded-2xl ring-2 ring-[#f0b94d]')}>{panels.product}</div>
+        <div className={cn('space-y-6 p-5', coach === 0 && 'm-2 rounded-2xl ring-2 ring-[#D2B069]')}>{panels.product}</div>
         <div className="border-t border-white/[0.07] p-5">{panels.edit}</div>
         <div className="mt-auto border-t border-white/[0.07] p-5">
           <div className="flex items-baseline justify-between"><span className="text-sm text-white/55">Your price</span><span className="font-display text-4xl">{usd(price)}</span></div>
-          {quote?.houseArt && <p className="mt-1 text-xs text-[#f6d48f]">Includes The Homies design · listed price</p>}
+          {quote?.houseArt && <p className="mt-1 text-xs text-[#EFD799]">Includes The Homies design · listed price</p>}
           <p className="mt-1 text-xs text-white/40">{used.length > 1 ? `${used.length} print locations` : `${blank.placements.find((p) => placementIncluded(blank, p))?.label || 'Front'} included`} · shipping at checkout</p>
           <ShopButton size="lg" className="mt-4 w-full" onClick={addToBag} disabled={!!busy}><ShoppingBag className="h-4 w-4" /> Add to bag</ShopButton>
           <Link to="/shop/library" onClick={embedded ? () => onAdded?.({ closeOnly: true }) : undefined} className="mt-3 block text-center text-xs text-white/50 hover:text-white">Your library</Link>
@@ -704,7 +704,7 @@ function SaveBadge({ status, signedIn, error }) {
     dirty: { icon: Cloud, text: 'Saving soon', cls: 'text-white/40' },
     saving: { icon: Loader2, text: 'Saving…', cls: 'text-white/50', spin: true },
     saved: { icon: Check, text: signedIn ? 'Saved' : 'Saved on this device', cls: 'text-[#7be0a5]' },
-    error: { icon: CloudOff, text: 'Saved locally — retrying', cls: 'text-[#f6d48f]' },
+    error: { icon: CloudOff, text: 'Saved locally — retrying', cls: 'text-[#EFD799]' },
     fatal: { icon: AlertTriangle, text: 'Not saved', cls: 'text-[#f3a0a0]', always: true },
   };
   const s = map[status];
@@ -751,7 +751,7 @@ function LayersPanel({ layers, selectedId, onSelect, onMove, onDelete }) {
         <ul className="space-y-1.5">
           {ordered.map((l) => (
             <li key={l.id}>
-              <div className={cn('flex items-center gap-1 rounded-xl border px-2 py-1', l.id === selectedId ? 'border-[#f0b94d]/60 bg-[#f0b94d]/[0.06]' : 'border-white/[0.07]')}>
+              <div className={cn('flex items-center gap-1 rounded-xl border px-2 py-1', l.id === selectedId ? 'border-[#D2B069]/60 bg-[#D2B069]/[0.06]' : 'border-white/[0.07]')}>
                 <button type="button" onClick={() => onSelect(l.id)} className="flex min-h-10 min-w-0 flex-1 items-center gap-2.5 text-left">
                   {l.type === 'image'
                     ? <span className="shop-checker h-8 w-8 shrink-0 overflow-hidden rounded-md"><img src={canvasSrc(l.src)} alt="" className="h-full w-full object-contain" /></span>
@@ -829,7 +829,7 @@ function EditPanel({ layer, placement, threads, fonts, onPatch, onDelete, onDupl
             <label htmlFor="studio-size" className="mb-1.5 flex justify-between text-xs font-semibold text-white/60"><span>Size</span><span>{inchesLabel(layer.width, layer.height, area.dpi)}</span></label>
             <div className="flex items-center gap-3">
               <input id="studio-size" type="range" min={range.min} max={range.max} value={Math.min(range.max, Math.max(range.min, layer.fontSize || range.min))}
-                onChange={(e) => onPatch(resizeText(layer, Number(e.target.value), area, emb))} className="h-10 min-w-0 flex-1 accent-[#f0b94d] lg:h-auto" />
+                onChange={(e) => onPatch(resizeText(layer, Number(e.target.value), area, emb))} className="h-10 min-w-0 flex-1 accent-[#D2B069] lg:h-auto" />
               <SizeInput value={layer.fontSize} min={range.min} max={range.max} onCommit={(n) => onPatch(resizeText(layer, n, area, emb))} />
             </div>
           </div>
@@ -838,19 +838,19 @@ function EditPanel({ layer, placement, threads, fonts, onPatch, onDelete, onDupl
             <input id="studio-spacing" type="range" min={-5} max={40} step={1}
               value={Math.round(((Number(layer.letterSpacing) || 0) / Math.max(1, layer.fontSize)) * 100)}
               onChange={(e) => onPatch({ letterSpacing: Math.round((Number(e.target.value) / 100) * layer.fontSize) })}
-              className="h-10 w-full accent-[#f0b94d] lg:h-auto" />
+              className="h-10 w-full accent-[#D2B069] lg:h-auto" />
           </div>
           {emb && <Tip>Embroidered: thread colours only, letters at least ¼" tall to stitch cleanly — the size won't go smaller.</Tip>}
         </>
       ) : (
         <>
-          <div className={cn('rounded-2xl p-4', st === 'good' ? 'bg-[#1f8f4e]/12' : st === 'warn' ? 'bg-[#f0b94d]/10' : 'bg-[#e04848]/12')}>
+          <div className={cn('rounded-2xl p-4', st === 'good' ? 'bg-[#1f8f4e]/12' : st === 'warn' ? 'bg-[#D2B069]/10' : 'bg-[#e04848]/12')}>
             <div className="flex items-center justify-between">
               <p className="text-xs font-semibold uppercase tracking-wider text-white/60">Print quality</p>
-              <p className={cn('text-sm font-bold', st === 'good' ? 'text-[#7be0a5]' : st === 'warn' ? 'text-[#f6d48f]' : 'text-[#f3a0a0]')}>{dpi} DPI</p>
+              <p className={cn('text-sm font-bold', st === 'good' ? 'text-[#7be0a5]' : st === 'warn' ? 'text-[#EFD799]' : 'text-[#f3a0a0]')}>{dpi} DPI</p>
             </div>
             <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-white/10" aria-hidden>
-              <div className={cn('h-full rounded-full transition-all', st === 'good' ? 'bg-[#2ea043]' : st === 'warn' ? 'bg-[#f0b94d]' : 'bg-[#e04848]')} style={{ width: `${Math.min(100, (dpi / 300) * 100)}%` }} />
+              <div className={cn('h-full rounded-full transition-all', st === 'good' ? 'bg-[#2ea043]' : st === 'warn' ? 'bg-[#D2B069]' : 'bg-[#e04848]')} style={{ width: `${Math.min(100, (dpi / 300) * 100)}%` }} />
             </div>
             <p className="mt-2.5 text-xs leading-relaxed text-white/70">{DPI_COPY[st]}</p>
           </div>
@@ -858,7 +858,7 @@ function EditPanel({ layer, placement, threads, fonts, onPatch, onDelete, onDupl
             <label htmlFor="studio-img-size" className="mb-1.5 flex justify-between text-xs font-semibold text-white/60"><span>Size</span><span>{inchesLabel(layer.width, layer.height, area.dpi)}</span></label>
             <input id="studio-img-size" type="range" min={60} max={area.width} value={layer.width}
               onChange={(e) => { const w = Number(e.target.value); const h = Math.round(w * ((layer.naturalHeight || layer.height) / (layer.naturalWidth || layer.width))); onPatch(clampToArea({ ...layer, width: w, height: h }, area)); }}
-              className="h-10 w-full accent-[#f0b94d] lg:h-auto" />
+              className="h-10 w-full accent-[#D2B069] lg:h-auto" />
           </div>
         </>
       )}
@@ -928,7 +928,7 @@ function StartPicker({ blanks, initialBlank, initialColor, onStart }) {
   const colorName = b.colors.some((x) => x.name === c) ? c : b.colors[0]?.name;
   return (
     <div className="mx-auto max-w-[1100px] px-4 pb-16 pt-8 sm:px-6 lg:pt-12">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#f0b94d]">The Homies Shop</p>
+      <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#D2B069]">The Homies Shop</p>
       <h1 className="font-display mt-2 text-4xl leading-[0.95] sm:text-6xl">Pick your piece</h1>
       <p className="mt-2 text-sm text-white/55">Choose a garment and a colour — it becomes your canvas. Then tap it to write on it.</p>
       <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -1069,7 +1069,7 @@ function RightsDialog({ open, onCancel, onAccept }) {
       <h2 id="rights-title" className="font-display text-3xl">Before you upload</h2>
       <p className="mt-3 text-sm leading-relaxed text-white/65">We can only print images you have the right to use: your own photos and artwork, or images you've licensed. No logos, sports teams, celebrities or other people's work without permission.</p>
       <label className="mt-5 flex cursor-pointer items-start gap-3 text-sm">
-        <input type="checkbox" data-autofocus checked={ok} onChange={(e) => setOk(e.target.checked)} className="mt-0.5 h-5 w-5 accent-[#f0b94d]" />
+        <input type="checkbox" data-autofocus checked={ok} onChange={(e) => setOk(e.target.checked)} className="mt-0.5 h-5 w-5 accent-[#D2B069]" />
         <span>I own the rights to the images I upload, or have permission to use them.</span>
       </label>
       <div className="mt-6 flex justify-end gap-2">
@@ -1141,7 +1141,7 @@ function CoachMarks({ step, onNext, onDone }) {
     <AnimatePresence>
       {s && (
         <motion.div key={step} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-          className={cn('fixed bottom-48 left-1/2 z-[66] w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 rounded-2xl bg-[#f0b94d] p-5 text-black shadow-2xl lg:bottom-auto lg:left-auto lg:translate-x-0', s.where)} role="dialog" aria-label="Design tips">
+          className={cn('fixed bottom-48 left-1/2 z-[66] w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 rounded-2xl bg-[#D2B069] p-5 text-black shadow-2xl lg:bottom-auto lg:left-auto lg:translate-x-0', s.where)} role="dialog" aria-label="Design tips">
           <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-black/60">Tip {step + 1} of {COACH.length}</p>
           <p className="font-display mt-1 text-2xl">{s.title}</p>
           <p className="mt-1.5 text-sm leading-relaxed text-black/75">{s.body}</p>

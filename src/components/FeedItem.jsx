@@ -127,7 +127,7 @@ const FeedItem = ({ post, onLoginRequest, compact = false }) => {
             {/* MINTED MOMENT CONTENT */}
             {post.type === 'mint' && post.mintData && (
                 <div 
-                    className="mt-3 relative rounded-xl overflow-hidden border border-primary/30 shadow-[0_0_15px_rgba(234,179,8,0.1)] group cursor-pointer"
+                    className="mt-3 relative rounded-xl overflow-hidden border border-primary/30 shadow-[0_0_15px_rgba(210,176,105,0.1)] group cursor-pointer"
                     onClick={() => setIsMintModalOpen(true)}
                 >
                     {/* Gold verified badge overlay */}
@@ -377,7 +377,7 @@ const FeedItem = ({ post, onLoginRequest, compact = false }) => {
                         <Lock className="h-12 w-12 text-yellow-500 mb-3" />
                         <h3 className="text-xl font-bold text-white mb-1">Subscriber Only</h3>
                         <p className="text-zinc-400 text-sm mb-4">Subscribe to {post.user.name} to view this exclusive content.</p>
-                        <Button className="bg-gradient-to-r from-yellow-500 to-amber-600 text-white border-none">
+                        <Button className="bg-gradient-to-r from-yellow-500 to-amber-600 text-black border-none">
                             Unlock Content
                         </Button>
                     </>

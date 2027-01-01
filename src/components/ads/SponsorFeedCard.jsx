@@ -43,14 +43,14 @@ export default function SponsorFeedCard({ ad, index, isVisible }) {
           : <img src={ad.media} alt="" className="absolute inset-0 h-full w-full object-contain" />)}
         {ad.media ? <span className="flex-1" /> : (
           ad.logo
-            ? <img src={ad.logo} alt="" className="mb-6 h-36 w-36 rounded-2xl border border-[#E2B966] bg-white object-contain" />
-            : <span aria-hidden className="mb-6 flex h-36 w-36 items-center justify-center rounded-2xl border border-[#E2B966] text-6xl font-black text-[#E2B966]">{ad.brand[0]?.toUpperCase()}</span>
+            ? <img src={ad.logo} alt="" className="mb-6 h-36 w-36 rounded-2xl border border-[#D2B069] bg-white object-contain" />
+            : <span aria-hidden className="mb-6 flex h-36 w-36 items-center justify-center rounded-2xl border border-[#D2B069] text-6xl font-black text-[#D2B069]">{ad.brand[0]?.toUpperCase()}</span>
         )}
         <span className={`relative z-10 flex w-full flex-col items-center ${ad.media ? 'rounded-2xl bg-black/85 p-4' : ''}`}>
-          <span className="mb-2 text-sm font-semibold text-[#E2B966]">Sponsored</span>
+          <span className="mb-2 text-sm font-semibold text-[#D2B069]">Sponsored</span>
           <strong className="line-clamp-2 text-3xl font-black leading-tight text-white">{ad.brand}</strong>
           {ad.line && <span className="mt-2 line-clamp-2 text-base text-white/80">{ad.line}</span>}
-          <span className="mt-5 inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-[#E2B966] px-6 font-bold text-black">Visit {ad.host}</span>
+          <span className="mt-5 inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-[#D2B069] px-6 font-bold text-black">Visit {ad.host}</span>
         </span>
       </a>
     </div>

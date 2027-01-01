@@ -194,7 +194,7 @@ export default function ShopProduct() {
             {cartAddons.length > 0 && <p className="text-sm text-white/50">incl. {cartAddons.length} add-on{cartAddons.length > 1 ? 's' : ''}</p>}
             {product && studioAvailable && product.customizable !== false && (
               <Link to={studioHref(studioInit)} onClick={(e) => { if (openStudio(studioInit)) e.preventDefault(); }} onMouseEnter={prefetchStudio} onFocus={prefetchStudio}
-                className="ml-auto inline-flex h-10 items-center gap-1.5 rounded-full bg-[#f0b94d] px-4 text-sm font-semibold text-black hover:brightness-110">
+                className="ml-auto inline-flex h-10 items-center gap-1.5 rounded-full bg-[#D2B069] px-4 text-sm font-semibold text-black hover:brightness-110">
                 <PenLine className="h-4 w-4" /> Customize
               </Link>
             )}
@@ -250,8 +250,8 @@ export default function ShopProduct() {
 
           {product && studioAvailable && product.customizable !== false && (
             <Link to={studioHref(studioInit)} onClick={(e) => { if (openStudio(studioInit)) e.preventDefault(); }} onMouseEnter={prefetchStudio}
-              className="mt-6 flex items-center gap-4 rounded-2xl border border-dashed border-white/15 p-4 transition hover:border-[#f0b94d]/60">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#f0b94d]/15"><Wand2 className="h-5 w-5 text-[#f0b94d]" /></div>
+              className="mt-6 flex items-center gap-4 rounded-2xl border border-dashed border-white/15 p-4 transition hover:border-[#D2B069]/60">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#D2B069]/15"><Wand2 className="h-5 w-5 text-[#D2B069]" /></div>
               <div className="flex-1"><p className="text-sm font-medium">Make it your own</p><p className="text-xs text-white/50">Move it, resize it, add your own picture or text.</p></div>
             </Link>
           )}

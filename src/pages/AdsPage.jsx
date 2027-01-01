@@ -39,7 +39,7 @@ export default function AdsPage() {
           <p className="mt-5 max-w-md text-lg text-[#b9b0a1]">
             Your business runs across The Homies Hub, Clips and Gaming, and in our app feed. Packages start at $100, and bigger ones add Discord, podcast and socials.
           </p>
-          <Button className="mt-7 bg-[#E2B966] text-[#17110a] hover:bg-[#F0CF8C]" />
+          <Button className="mt-7 bg-[#D2B069] text-[#17110a] hover:bg-[#E4C686]" />
         </div>
         <img src="/ads-host.webp" alt="Mwosa, host of The Homies" width="720" height="720" className="mx-auto w-full max-w-md" />
       </div>
@@ -66,7 +66,7 @@ export default function AdsPage() {
             <div key={t}><h2 className="text-3xl leading-tight" style={display}>{t}</h2><p className="mt-2 text-[17px] text-[#b9b0a1]">{b}</p></div>
           ))}
         </div>
-        <Button className="mt-10 w-full border-2 border-[#E2B966] text-[#f7f3ea] hover:bg-[#E2B966] hover:text-[#17110a] md:w-auto" />
+        <Button className="mt-10 w-full border-2 border-[#D2B069] text-[#f7f3ea] hover:bg-[#D2B069] hover:text-[#17110a] md:w-auto" />
       </div>
     </div>
   );

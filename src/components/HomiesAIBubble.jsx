@@ -81,7 +81,7 @@ const HomiesAIBubble = ({ onLoginRequest }) => {
             onTouchMove={onTouchMove}
             onTouchEnd={onTouchEnd}
             aria-label="Ask the Homies AI"
-            className="flex h-14 items-center gap-2 rounded-full bg-[#F0B94D] pl-4 pr-5 text-sm font-bold text-black shadow-2xl ring-1 ring-black/10 transition hover:scale-[1.03] active:scale-95 touch-none"
+            className="flex h-14 items-center gap-2 rounded-full bg-[#D2B069] pl-4 pr-5 text-sm font-bold text-black shadow-2xl ring-1 ring-black/10 transition hover:scale-[1.03] active:scale-95 touch-none"
           >
             <Sparkles className="h-5 w-5" />
             <span className="hidden sm:inline">Ask the Homies AI</span>
@@ -115,7 +115,7 @@ const HomiesAIBubble = ({ onLoginRequest }) => {
               onTouchEnd={onSheetEnd}
             >
               <div className="absolute left-1/2 top-1.5 h-1 w-10 -translate-x-1/2 rounded-full bg-white/20 md:hidden" />
-              <Sparkles className="h-4 w-4 text-[#F0B94D]" />
+              <Sparkles className="h-4 w-4 text-[#D2B069]" />
               <div className="flex-1">
                 <div className="text-sm font-bold text-white">Homies AI</div>
                 <div className="text-[11px] text-white/50">Travel, prices, stays, the streams · teach it and earn points</div>
@@ -129,7 +129,7 @@ const HomiesAIBubble = ({ onLoginRequest }) => {
             </div>
             {user ? (
               <div className="relative flex-1">
-                {!loaded && <div className="absolute inset-0 flex items-center justify-center"><Loader2 className="h-6 w-6 animate-spin text-[#F0B94D]" /></div>}
+                {!loaded && <div className="absolute inset-0 flex items-center justify-center"><Loader2 className="h-6 w-6 animate-spin text-[#D2B069]" /></div>}
                 <iframe
                   title="Homies AI"
                   src={`${ASK_URL}/?embed=1`}
@@ -140,11 +140,11 @@ const HomiesAIBubble = ({ onLoginRequest }) => {
               </div>
             ) : (
               <div className="flex flex-1 flex-col items-center justify-center gap-4 p-6 text-center">
-                <Sparkles className="h-10 w-10 text-[#F0B94D]" />
+                <Sparkles className="h-10 w-10 text-[#D2B069]" />
                 <div className="text-lg font-bold text-white">Ask the Homies AI anything travel</div>
                 <div className="max-w-xs text-sm text-white/60">Prices, places to stay, nightlife, safety and everything covered on the streams. Free to try with a Homies account.</div>
-                <button type="button" onClick={() => { setOpen(false); onLoginRequest?.(); }} className="w-full max-w-xs rounded-full bg-[#F0B94D] px-5 py-3 font-bold text-black">Sign in to ask</button>
-                <a href={ASK_URL} target="_blank" rel="noopener noreferrer" className="text-sm text-[#F0B94D] underline">or open it in a new tab</a>
+                <button type="button" onClick={() => { setOpen(false); onLoginRequest?.(); }} className="w-full max-w-xs rounded-full bg-[#D2B069] px-5 py-3 font-bold text-black">Sign in to ask</button>
+                <a href={ASK_URL} target="_blank" rel="noopener noreferrer" className="text-sm text-[#D2B069] underline">or open it in a new tab</a>
               </div>
             )}
           </div>

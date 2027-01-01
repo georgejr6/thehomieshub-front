@@ -89,7 +89,7 @@ function highlightParts(text, mentionTokens, everyoneOk) {
     seen[word] = (seen[word] || 0) + 1;
     out.push(
       <span key={`${word}#${seen[word]}`}
-        className={cn('rounded', kind === 'everyone' ? 'chat-everyone-pop bg-[#F0B94D]/20 text-[#F6D48E]' : 'chat-mention-pop bg-[#5865F2]/20 text-[#C9CDFB]')}>
+        className={cn('rounded', kind === 'everyone' ? 'chat-everyone-pop bg-[#D2B069]/20 text-[#EFD799]' : 'chat-mention-pop bg-[#5865F2]/20 text-[#C9CDFB]')}>
         {word}
       </span>
     );
@@ -481,7 +481,7 @@ const Composer = forwardRef(function Composer({ channel, state, actions, replyTo
           {cmdOptions.map((c, i) => (
             <button key={c.name} onMouseDown={(e) => { e.preventDefault(); pickCommand(c); }}
               className={cn('flex w-full items-center gap-3 px-3 py-2 text-left transition-colors duration-100', i === cmdIndex % cmdOptions.length ? 'bg-[#404249]' : 'hover:bg-[#35373C]')}>
-              <c.icon className="h-5 w-5 shrink-0 text-[#F0B94D]" />
+              <c.icon className="h-5 w-5 shrink-0 text-[#D2B069]" />
               <span className="font-semibold text-white">/{c.name}</span>
               {c.hint && <span className="text-sm text-[#949BA4]">{c.hint}</span>}
               <span className="ml-auto hidden truncate text-sm text-[#949BA4] sm:block">{c.desc}</span>
@@ -501,7 +501,7 @@ const Composer = forwardRef(function Composer({ channel, state, actions, replyTo
             >
               {u.special ? (
                 <>
-                  <span className="font-semibold text-[#F6D48E]">{u.displayName}</span>
+                  <span className="font-semibold text-[#EFD799]">{u.displayName}</span>
                   <span className="truncate text-sm text-[#949BA4]">{u.desc}</span>
                 </>
               ) : (
@@ -625,7 +625,7 @@ const Composer = forwardRef(function Composer({ channel, state, actions, replyTo
             }}
             title="Emoji"
             aria-label="Emoji"
-            className="group py-[11px] pl-2 pr-1 text-[#B5BAC1] transition-colors hover:text-[#F0B232] disabled:opacity-30 sm:px-2"
+            className="group py-[11px] pl-2 pr-1 text-[#B5BAC1] transition-colors hover:text-[#D2B069] disabled:opacity-30 sm:px-2"
           >
             <Smile className="h-6 w-6 transition-transform duration-200 group-hover:scale-110" />
           </button>
@@ -636,7 +636,7 @@ const Composer = forwardRef(function Composer({ channel, state, actions, replyTo
               disabled={disabled}
               onClick={() => onOpenPerks({ tab: 'gift' })}
               title="Gift a membership or send a shoutout"
-              className="group px-2 py-[11px] text-[#B5BAC1] transition-colors hover:text-[#F0B94D] disabled:opacity-30 sm:px-3"
+              className="group px-2 py-[11px] text-[#B5BAC1] transition-colors hover:text-[#D2B069] disabled:opacity-30 sm:px-3"
             >
               <Gift className="h-6 w-6 transition-transform duration-200 group-hover:-rotate-12 group-hover:scale-110" />
             </button>

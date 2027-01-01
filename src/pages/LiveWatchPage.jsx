@@ -60,7 +60,7 @@ function LiveMessage({ m, fresh }) {
   const s = m.special;
   const ext = m.external;
   const name = ext?.name || m.author?.name || 'Homie';
-  const color = m.author?.owner ? '#ffd166' : m.author?.color ? roleColor(m.author.color) : '#e8e8ea';
+  const color = m.author?.owner ? '#E4C686' : m.author?.color ? roleColor(m.author.color) : '#e8e8ea';
   if (s && (s.kind === 'donation' || s.kind === 'shoutout')) {
     const c = s.color || '#1E88E5';
     return (
@@ -75,12 +75,12 @@ function LiveMessage({ m, fresh }) {
   }
   if (s && (s.kind === 'gift' || s.kind === 'redeem')) {
     return (
-      <div className={cn('my-1.5 flex items-center gap-3 rounded-xl border border-[#F0B94D]/40 bg-gradient-to-r from-[#3a2e12] to-[#1f1b12] px-3 py-2.5', fresh && 'live-msg-in')}>
+      <div className={cn('my-1.5 flex items-center gap-3 rounded-xl border border-[#D2B069]/40 bg-gradient-to-r from-[#3a2e12] to-[#1f1b12] px-3 py-2.5', fresh && 'live-msg-in')}>
         <span className="text-2xl">{s.kind === 'gift' ? '🎁' : '✨'}</span>
         <div className="min-w-0 text-[14px] leading-snug text-white">
           <span className="font-semibold" style={{ color }}>{name}</span>{' '}
           {s.kind === 'gift' ? <>gifted <span className="font-semibold">{s.recipient || 'a homie'}</span></> : 'got'}{' '}
-          <span className="font-bold text-[#F0B94D]">{s.planLabel}</span>
+          <span className="font-bold text-[#D2B069]">{s.planLabel}</span>
           {s.amountCents ? <span className="ml-1 text-xs text-[#C9B27A]">· {fmtUsd(s.amountCents)}</span> : null}
         </div>
       </div>
@@ -91,7 +91,7 @@ function LiveMessage({ m, fresh }) {
       <span className="mr-1.5 inline-flex translate-y-[2px] items-center gap-1 align-baseline">
         <PlatformDot platform={ext?.platform || m.platform} />
         {safeAvatar(ext?.avatarUrl) && <img src={safeAvatar(ext.avatarUrl)} alt="" loading="lazy" className="h-4 w-4 shrink-0 rounded-full bg-white/10 object-cover" onError={(e) => { e.currentTarget.style.display = 'none'; }} />}
-        {m.author?.owner && <Crown className="h-3.5 w-3.5 text-[#ffd166]" aria-label="Host" />}
+        {m.author?.owner && <Crown className="h-3.5 w-3.5 text-[#E4C686]" aria-label="Host" />}
       </span>
       {ext?.linkedUserId ? (
         <button type="button" aria-label={`Open ${name}'s card`} className="font-semibold hover:underline" style={{ color }} onClick={(e) => openLinkedUserCard(ext.linkedUserId, e)}>{name}</button>
@@ -497,7 +497,7 @@ export default function LiveWatchPage({ onLoginRequest }) {
         <div className="relative aspect-video w-full bg-black lg:aspect-auto lg:flex-1">
           <Player state={state} source={source} onLoginRequest={onLoginRequest} />
           {alert && (
-            <div key={alert.key} className="live-alert pointer-events-none absolute inset-x-3 top-3 z-10 mx-auto max-w-lg overflow-hidden rounded-2xl shadow-2xl" style={{ background: alert.color || '#F0B94D' }}>
+            <div key={alert.key} className="live-alert pointer-events-none absolute inset-x-3 top-3 z-10 mx-auto max-w-lg overflow-hidden rounded-2xl shadow-2xl" style={{ background: alert.color || '#D2B069' }}>
               <div className="flex items-center gap-3 px-4 py-3 text-white">
                 <span className="text-2xl">{alert.kind === 'gift' ? '🎁' : '💸'}</span>
                 <div className="min-w-0">
@@ -534,7 +534,7 @@ export default function LiveWatchPage({ onLoginRequest }) {
         {pinnedNow.length > 0 && (
           <div className="live-scroll flex gap-1.5 overflow-x-auto border-b border-white/[0.06] px-2 py-1.5">
             {pinnedNow.map((m) => (
-              <span key={m.id} className="flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold" style={{ background: m.special.color || '#F0B94D' }}>
+              <span key={m.id} className="flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold" style={{ background: m.special.color || '#D2B069' }}>
                 {m.author?.name} · {m.special.kind === 'donation' ? fmtUsd(m.special.amountCents) : `${(m.special.points || 0).toLocaleString()} pts`}
               </span>
             ))}
@@ -583,7 +583,7 @@ export default function LiveWatchPage({ onLoginRequest }) {
           <div className="mb-2 grid grid-cols-4 gap-1.5">
             {[
               { k: 'donate', icon: HeartHandshake, label: 'Donate', hint: 'Tip any amount', tone: 'text-[#ff7a45]' },
-              { k: 'gift', icon: Gift, label: 'Gift', hint: 'Membership for someone', tone: 'text-[#F0B94D]' },
+              { k: 'gift', icon: Gift, label: 'Gift', hint: 'Membership for someone', tone: 'text-[#D2B069]' },
               { k: 'member', icon: Star, label: member ? 'Member ✓' : 'Join', hint: member ? 'You’re a Homie' : 'Become a member', tone: 'text-[#7aa2ff]' },
               { k: 'tts', icon: state?.ttsEnabled ? Volume2 : VolumeX, label: 'TTS', hint: state?.ttsEnabled ? 'On' : 'Off right now', tone: 'text-white/40' },
             ].map((a) => (
