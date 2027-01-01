@@ -404,29 +404,29 @@ const MembershipsPage = () => {
                   <span className="text-xs font-bold uppercase tracking-widest" style={{ color: '#23A55A' }}>Premium</span>
                 </div>
                 <h2 className="text-2xl font-extrabold text-white">Digital Nomad</h2>
-                <p className="text-sm mt-1" style={{ color: 'rgba(35,165,90,0.7)' }}>Everything in Homie + Discord, plus mentorship</p>
+                <p className="text-sm mt-1" style={{ color: '#4CC47F' }}>Everything in Homie + Discord, plus mentorship</p>
 
                 <div className="mt-5 flex items-end gap-1">
                   {billing === 'yearly' ? (
                     <>
                       <span className="text-5xl font-extrabold text-white">$840</span>
-                      <span className="text-sm mb-1.5" style={{ color: 'rgba(35,165,90,0.7)' }}>/ year</span>
+                      <span className="text-sm mb-1.5" style={{ color: '#4CC47F' }}>/ year</span>
                     </>
                   ) : (
                     <>
                       <span className="text-5xl font-extrabold text-white">$100</span>
-                      <span className="text-sm mb-1.5" style={{ color: 'rgba(35,165,90,0.7)' }}>/ month</span>
+                      <span className="text-sm mb-1.5" style={{ color: '#4CC47F' }}>/ month</span>
                     </>
                   )}
                 </div>
                 {billing === 'yearly'
                   ? <p className="text-xs font-semibold mt-1.5" style={{ color: '#23A55A' }}>Just $70/mo billed yearly — save $360</p>
-                  : <p className="text-xs font-medium mt-1.5" style={{ color: 'rgba(35,165,90,0.8)' }}>Full mentorship + course included</p>}
+                  : <p className="text-xs font-medium mt-1.5" style={{ color: '#4CC47F' }}>Full mentorship + course included</p>}
               </div>
 
               {/* Features */}
               <div className="p-6 flex-1">
-                <p className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: 'rgba(35,165,90,0.6)' }}>What's included</p>
+                <p className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: '#4CC47F' }}>What's included</p>
                 <ul className="space-y-3.5">
                   {NOMAD_FEATURES.map((f, i) => (
                     <FeatureRow key={i} {...f} light />

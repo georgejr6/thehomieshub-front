@@ -5,7 +5,7 @@ import { Loader2, ArrowUpRight, Info } from 'lucide-react';
 // Small "explain this" icon with a hover tooltip. Use to annotate any metric.
 export const InfoTip = ({ text, className = '' }) => (
   <span className={`relative inline-flex group/tip align-middle ${className}`}>
-    <Info className="w-3.5 h-3.5 text-white/30 hover:text-white/70 cursor-help" />
+    <Info className="w-3.5 h-3.5 text-white/55 hover:text-white/70 cursor-help" />
     <span className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-full mb-1.5 hidden group-hover/tip:block w-56 z-[60] rounded-lg border border-white/15 bg-black/95 px-2.5 py-1.5 text-[11px] leading-snug text-white/80 shadow-xl normal-case tracking-normal font-normal">
       {text}
     </span>
@@ -74,16 +74,16 @@ export const StatTile = ({
         </span>
       </div>
       <div className="mt-3 flex items-baseline gap-2">
-        <span className="text-4xl sm:text-5xl font-black tracking-tight text-white tabular-nums">
-          {loading ? <Loader2 className="w-7 h-7 animate-spin text-white/40" /> : value}
+        <span className={`${String(value ?? '').length > 6 ? 'text-2xl sm:text-3xl' : 'text-4xl sm:text-5xl'} font-black tracking-tight text-white tabular-nums`}>
+          {loading ? <Loader2 className="w-7 h-7 animate-spin text-white/55" /> : value}
         </span>
         {trend != null && !loading && (
           <span className={`text-xs font-semibold ${a.text}`}>{trend}</span>
         )}
       </div>
       <div className="mt-1.5 flex items-center justify-between">
-        {sub && <p className="text-xs text-white/45">{sub}</p>}
-        {clickable && <ArrowUpRight className="w-4 h-4 text-white/30 group-hover:text-white/70 transition-colors" />}
+        {sub && <p className="text-xs text-white/55">{sub}</p>}
+        {clickable && <ArrowUpRight className="w-4 h-4 text-white/55 group-hover:text-white/70 transition-colors" />}
       </div>
     </motion.button>
   );

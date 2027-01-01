@@ -52,7 +52,7 @@ const ytAgo = (d) => {
 };
 const ytAt = (h) => (h ? `${String(h).startsWith('@') ? '' : '@'}${h}` : '');
 
-const AccountSettingsPage = () => {
+const AccountSettingsPage = ({ activeTab: routeTab }) => {
   const { user, refreshMe } = useAuth();
   const { walletMode, exitWalletMode, connectedWallet, linkedAddress, linkToAccount, disconnectWallet } = useWallet();
   const [walletModalOpen, setWalletModalOpen] = useState(false);
@@ -67,7 +67,7 @@ const AccountSettingsPage = () => {
     const t = searchParams.get('tab');
     if (t && TABS.find(tb => tb.key === t)) return t;
     if (searchParams.get('billing') === 'success') return 'billing';
-    return 'account';
+    return TABS.find(tb => tb.key === routeTab) ? routeTab : 'account';
   })();
   const [activeTab, setActiveTab] = useState(initialTab);
 
@@ -696,7 +696,7 @@ const AccountSettingsPage = () => {
         </CardHeader>
         <CardContent className="space-y-4">
             {linkedAddress ? (
-              <div className="p-4 bg-secondary/50 rounded-lg flex items-center justify-between overflow-hidden">
+              <div className="p-4 bg-muted/40 rounded-lg flex items-center justify-between overflow-hidden">
                 <div className="flex flex-col overflow-hidden mr-4">
                     <span className="text-xs text-muted-foreground uppercase font-semibold">Linked wallet</span>
                     <span className="font-mono text-sm truncate" title={linkedAddress}>{shortAddr(linkedAddress)}</span>
@@ -709,7 +709,7 @@ const AccountSettingsPage = () => {
                 </Button>
               </div>
             ) : (
-              <div className="p-4 bg-secondary/50 rounded-lg text-sm text-muted-foreground">No wallet linked yet.</div>
+              <div className="p-4 bg-muted/40 rounded-lg text-sm text-muted-foreground">No wallet linked yet.</div>
             )}
 
             {connectedWallet && connectedWallet.address !== linkedAddress ? (

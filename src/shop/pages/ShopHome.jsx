@@ -138,7 +138,7 @@ function Hero({ fams, loading }) {
   return (
     <section className="relative overflow-hidden">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_70%_at_85%_10%,rgba(210,176,105,0.12),transparent_60%)]" />
-      <div className="relative mx-auto grid max-w-[1320px] items-center gap-10 px-4 pb-12 pt-8 sm:px-6 md:grid-cols-[1.05fr_1fr] md:gap-16 md:pb-20 md:pt-14 lg:px-10">
+      <div className="relative mx-auto grid max-w-[1320px] grid-cols-1 items-center gap-10 px-4 pb-12 pt-8 sm:px-6 md:grid-cols-[1.05fr_1fr] md:gap-16 md:pb-20 md:pt-14 lg:px-10">
         <div>
           <Eyebrow className="text-[#D2B069]/90">Drop 02 · From the streams</Eyebrow>
           <h1 className="font-display mt-5 text-[clamp(2.9rem,7.2vw,6.25rem)] leading-[0.9]">

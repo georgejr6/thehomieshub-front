@@ -201,12 +201,12 @@ const Header = ({
         {/* Get the app + YouTube + donate — desktop only */}
         <div className="hidden md:flex items-center gap-1">
           <GetAppPopover />
-          <a href="https://www.youtube.com/@TheHomiesHub_" target="_blank" rel="noopener noreferrer">
+          <a href="https://www.youtube.com/@TheHomiesHub_" target="_blank" rel="noopener noreferrer" aria-label="YouTube Channel">
             <Button variant="ghost" size="icon" className="text-[#FF0000] hover:text-[#FF0000] hover:bg-[#FF0000]/10" title="YouTube Channel">
               <YouTubeIcon className="h-5 w-5" />
             </Button>
           </a>
-          <a href="/donate">
+          <a href="/donate" aria-label="Donate">
             <Button variant="ghost" size="icon" className="text-[#22c55e] hover:text-[#22c55e] hover:bg-[#22c55e]/10" title="Donate">
               <DollarSign className="h-5 w-5" />
             </Button>
@@ -215,7 +215,7 @@ const Header = ({
 
         {/* Mobile Search Icon */}
         {isMobile && searchAccess.status !== 'hidden' && (
-            <Button variant="ghost" size="icon" onClick={() => navigate('/search')} disabled={searchAccess.status === 'blurred'}>
+            <Button variant="ghost" size="icon" aria-label="Search" onClick={() => navigate('/search')} disabled={searchAccess.status === 'blurred'}>
                 <Search className="h-5 w-5" />
             </Button>
         )}
@@ -223,7 +223,7 @@ const Header = ({
         {user ? <>
             {/* Wallet button visible on mobile now */}
             {walletAccess.status !== 'hidden' && (
-                <Button variant="ghost" size="icon" onClick={handleWalletClick} disabled={walletAccess.status === 'blurred'}>
+                <Button variant="ghost" size="icon" aria-label="Wallet" onClick={handleWalletClick} disabled={walletAccess.status === 'blurred'}>
                     <Wallet className="h-5 w-5" />
                 </Button>
             )}

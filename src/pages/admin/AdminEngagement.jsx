@@ -25,7 +25,7 @@ const ACTION_META = {
 };
 
 function ActionBars({ byAction }) {
-  if (!byAction?.length) return <p className="text-white/40 text-sm py-10 text-center">No engagement events in this window yet.</p>;
+  if (!byAction?.length) return <p className="text-white/55 text-sm py-10 text-center">No engagement events in this window yet.</p>;
   const max = Math.max(...byAction.map(a => a.count), 1);
   return (
     <div className="space-y-3">
@@ -36,7 +36,7 @@ function ActionBars({ byAction }) {
           <div key={a.action}>
             <div className="flex items-center justify-between text-sm mb-1">
               <span className="flex items-center gap-2 text-white/80"><Icon className="w-4 h-4 text-white/50" />{meta.label}</span>
-              <span className="font-semibold">{fmtN(a.count)} <span className="text-white/40 text-xs">· {fmtN(a.uniqueUsers)} people</span></span>
+              <span className="font-semibold">{fmtN(a.count)} <span className="text-white/55 text-xs">· {fmtN(a.uniqueUsers)} people</span></span>
             </div>
             <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
               <div className="h-full bg-primary rounded-full" style={{ width: `${Math.round((a.count / max) * 100)}%` }} />
@@ -110,7 +110,7 @@ const AdminEngagement = () => {
             <p className="text-sm font-semibold">All actions · {days}d</p>
             <InfoTip text="Every like/unlike, comment, follow/unfollow, share and search, with how many distinct people (accounts or anon IPs) did it." />
           </div>
-          {loading ? <div className="h-40 flex items-center justify-center"><Loader2 className="w-6 h-6 animate-spin text-white/40" /></div>
+          {loading ? <div className="h-40 flex items-center justify-center"><Loader2 className="w-6 h-6 animate-spin text-white/55" /></div>
             : <ActionBars byAction={engagement?.byAction} />}
         </GlassPanel>
 
@@ -120,8 +120,8 @@ const AdminEngagement = () => {
             <p className="text-sm font-semibold">How people share · {days}d</p>
             <InfoTip text="Which share path they used: the OS native share sheet, copying the link, or a specific platform button (Instagram, X, WhatsApp, etc.)." />
           </div>
-          {loading ? <div className="h-40 flex items-center justify-center"><Loader2 className="w-6 h-6 animate-spin text-white/40" /></div>
-            : !shares?.bySurface?.length ? <p className="text-white/40 text-sm py-10 text-center">No shares in this window.</p> : (
+          {loading ? <div className="h-40 flex items-center justify-center"><Loader2 className="w-6 h-6 animate-spin text-white/55" /></div>
+            : !shares?.bySurface?.length ? <p className="text-white/55 text-sm py-10 text-center">No shares in this window.</p> : (
             <div className="space-y-3">
               {shares.bySurface.map((s) => (
                 <div key={s.surface}>
@@ -146,14 +146,14 @@ const AdminEngagement = () => {
           <p className="text-sm font-semibold">Top pages by time spent · {days}d</p>
           <InfoTip text="Every route, including a specific /watch/:id or /profile/:username page, ranked by views. Avg time is real time-on-page (closed out on navigation, tab-hide, or unload)." />
         </div>
-        {loading ? <div className="flex justify-center py-12"><Loader2 className="h-6 w-6 animate-spin text-white/40" /></div>
-          : !pages?.pages?.length ? <p className="text-center text-white/40 py-12 text-sm">No pageviews in this window.</p> : (
+        {loading ? <div className="flex justify-center py-12"><Loader2 className="h-6 w-6 animate-spin text-white/55" /></div>
+          : !pages?.pages?.length ? <p className="text-center text-white/55 py-12 text-sm">No pageviews in this window.</p> : (
           <div className="divide-y divide-white/[0.06] max-h-[420px] overflow-y-auto">
             {pages.pages.map((p) => (
               <div key={p.path} className="flex items-center gap-3 px-4 py-2.5 text-sm">
                 <span className="flex-1 truncate font-mono text-xs text-white/70">{p.path}</span>
-                <span className="text-white/40 text-xs flex-shrink-0 w-24 text-right">{fmtN(p.views)} views</span>
-                <span className="text-white/40 text-xs flex-shrink-0 w-24 text-right">{fmtN(p.visitors)} visitors</span>
+                <span className="text-white/55 text-xs flex-shrink-0 w-24 text-right">{fmtN(p.views)} views</span>
+                <span className="text-white/55 text-xs flex-shrink-0 w-24 text-right">{fmtN(p.visitors)} visitors</span>
                 <span className="font-semibold text-primary flex-shrink-0 w-20 text-right">{fmtMs(p.avgDurationMs)}</span>
               </div>
             ))}
@@ -165,13 +165,13 @@ const AdminEngagement = () => {
         {/* top shared content */}
         <GlassPanel className="overflow-hidden">
           <p className="text-sm font-semibold px-4 py-3 border-b border-white/10">Most shared content · {days}d</p>
-          {loading ? <div className="flex justify-center py-12"><Loader2 className="h-6 w-6 animate-spin text-white/40" /></div>
-            : !shares?.topContent?.length ? <p className="text-center text-white/40 py-12 text-sm">Nothing shared yet.</p> : (
+          {loading ? <div className="flex justify-center py-12"><Loader2 className="h-6 w-6 animate-spin text-white/55" /></div>
+            : !shares?.topContent?.length ? <p className="text-center text-white/55 py-12 text-sm">Nothing shared yet.</p> : (
             <div className="divide-y divide-white/[0.06] max-h-96 overflow-y-auto">
               {shares.topContent.map((c) => (
                 <div key={c.id} className="flex items-center gap-2 px-4 py-2.5 text-sm">
                   <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-lg bg-white/[0.06] text-white/60 flex-shrink-0">{c.kind || '—'}</span>
-                  <span className="flex-1 truncate">{c.title || <span className="font-mono text-xs text-white/40">{c.id}</span>}</span>
+                  <span className="flex-1 truncate">{c.title || <span className="font-mono text-xs text-white/55">{c.id}</span>}</span>
                   <span className="font-semibold flex-shrink-0">{fmtN(c.shares)}×</span>
                 </div>
               ))}
@@ -185,8 +185,8 @@ const AdminEngagement = () => {
             <p className="text-sm font-semibold">Search queries · {days}d</p>
             <InfoTip text="What people typed, how many results came back on average, and how many times it came back with zero results -- a direct content-gap signal." />
           </div>
-          {loading ? <div className="flex justify-center py-12"><Loader2 className="h-6 w-6 animate-spin text-white/40" /></div>
-            : !searches?.queries?.length ? <p className="text-center text-white/40 py-12 text-sm">No searches yet.</p> : (
+          {loading ? <div className="flex justify-center py-12"><Loader2 className="h-6 w-6 animate-spin text-white/55" /></div>
+            : !searches?.queries?.length ? <p className="text-center text-white/55 py-12 text-sm">No searches yet.</p> : (
             <div className="divide-y divide-white/[0.06] max-h-96 overflow-y-auto">
               {searches.queries.map((q) => (
                 <div key={q.query} className="flex items-center gap-2 px-4 py-2.5 text-sm">
@@ -200,7 +200,7 @@ const AdminEngagement = () => {
         </GlassPanel>
       </div>
 
-      <div className="flex items-start gap-2 text-xs text-white/40 px-1">
+      <div className="flex items-start gap-2 text-xs text-white/55 px-1">
         <Info className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" />
         <p>
           Traffic source (Google/Instagram/YouTube/Direct/…) and platform (web vs iOS app vs Android app) already live under{' '}

@@ -584,7 +584,7 @@ const AppContent = React.memo(() => {
                 <Route path="purchase" element={<WalletIsolationMode activeTab="purchase" />} />
                 <Route path="earnings" element={<WalletIsolationMode activeTab="earnings" />} />
                 <Route path="transactions" element={<WalletIsolationMode activeTab="transactions" />} />
-                <Route path="moments" element={<WalletIsolationMode activeTab="moments" />} />
+                <Route path="moments" element={<Navigate to="/wallet" replace />} />
                 <Route path="settings" element={<WalletIsolationMode activeTab="settings" />} />
             </Route>
 

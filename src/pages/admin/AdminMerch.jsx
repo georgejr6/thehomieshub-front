@@ -13,7 +13,7 @@ import { usd, merchError } from '@/lib/merch';
 
 const STATUS_COLOR = {
   paid: 'text-amber-300', submitted: 'text-sky-300', shipped: 'text-emerald-300',
-  failed: 'text-rose-400', on_hold: 'text-amber-300', canceled: 'text-white/40',
+  failed: 'text-rose-400', on_hold: 'text-amber-300', canceled: 'text-white/55',
 };
 const fmt = (d) => (d ? new Date(d).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '—');
 
@@ -94,7 +94,7 @@ export default function AdminMerch() {
       )}
 
       <div>
-        <h3 className="mb-3 text-xs font-bold uppercase tracking-widest text-white/40">Products</h3>
+        <h3 className="mb-3 text-xs font-bold uppercase tracking-widest text-white/55">Products</h3>
         {!data ? <Loader2 className="h-5 w-5 animate-spin text-white/50" />
           : data.products.length === 0 ? <p className="text-sm text-white/50">No products yet. Create them in Printful, then Sync.</p>
             : (
@@ -107,7 +107,7 @@ export default function AdminMerch() {
                     <div className="min-w-0 flex-1 text-sm">
                       <p className="truncate font-semibold text-white">{p.name}</p>
                       <p className="text-white/50">{usd(p.minPriceCents)} · {p.variants} variants</p>
-                      <p className="text-xs text-white/40">
+                      <p className="text-xs text-white/55">
                         {!p.active ? 'Removed in Printful' : p.hidden ? 'Hidden' : <a href={`/shop/${p.slug}`} target="_blank" rel="noreferrer" className="inline-flex items-center hover:text-white">/shop/{p.slug} <ExternalLink className="ml-1 h-3 w-3" /></a>}
                       </p>
                       <div className="mt-2 flex items-center gap-2">
@@ -124,7 +124,7 @@ export default function AdminMerch() {
       </div>
 
       <div>
-        <h3 className="mb-3 text-xs font-bold uppercase tracking-widest text-white/40">Orders (latest 100)</h3>
+        <h3 className="mb-3 text-xs font-bold uppercase tracking-widest text-white/55">Orders (latest 100)</h3>
         {!data ? <Loader2 className="h-5 w-5 animate-spin text-white/50" />
           : data.orders.length === 0 ? <p className="text-sm text-white/50">No orders yet.</p>
             : (
@@ -134,12 +134,12 @@ export default function AdminMerch() {
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <p className="font-semibold text-white">#{o.number} · {usd(o.totalCents)}{o.discountCents > 0 && <span className="ml-2 text-xs font-normal text-white/50">({usd(o.discountCents)} off)</span>}</p>
                       <p className={`font-semibold uppercase tracking-wide ${STATUS_COLOR[o.status] || 'text-white/70'}`}>
-                        {o.status}{o.printfulStatus ? <span className="ml-2 font-normal normal-case text-white/40">Printful: {o.printfulStatus}</span> : null}
+                        {o.status}{o.printfulStatus ? <span className="ml-2 font-normal normal-case text-white/55">Printful: {o.printfulStatus}</span> : null}
                       </p>
                     </div>
                     <p className="text-white/50">{fmt(o.createdAt)} · {o.name || '—'}{o.city ? ` · ${o.city}, ${o.state || ''}` : ''}{o.email ? ` · ${o.email}` : ''}</p>
                     <p className="mt-1 text-white/70">{o.items.map((i) => `${i.name}${i.variantName ? ` (${i.variantName})` : ''} × ${i.quantity}`).join(', ')}</p>
-                    {o.printfulOrderId && <p className="text-xs text-white/40">Printful order {o.printfulOrderId}</p>}
+                    {o.printfulOrderId && <p className="text-xs text-white/55">Printful order {o.printfulOrderId}</p>}
                     {o.lastError && <p className="mt-1 text-rose-400">{o.lastError}</p>}
                     {o.shipments?.map((s, n) => (
                       <p key={n} className="mt-1 text-emerald-300">
